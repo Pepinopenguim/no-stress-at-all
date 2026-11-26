@@ -418,7 +418,7 @@ A matriz constitutiva elastoplástica $bold(D)_(e p)$ mantém a mesma estrutura 
 //    -> runge kutta
 //    -> passo automático
 
-Problemas altamente não-lineares podem apresentar, próximos da carga máxima, variações bruscas na rigidez, o que levará a erros na solução de elementos finitos se um procedimento padrão de Newton-Raphson for aplicado. Para lidar com essa complexidade, @Durand_2021_3D incorporam duas técnicas avançadas de solução numérica.
+Problemas altamente não-lineares podem apresentar, próximos da carga máxima, variações bruscas na rigidez, o que levará a erros na solução de elementos finitos se um procedimento padrão de Newton-Raphson for aplicado. Para lidar com essa complexidade, #prose(<Durand_2021_3D>) incorporam duas técnicas avançadas de solução numérica.
 
 - Runge-Kutta (Método de Ralston): Em vez de avaliar a matriz de rigidez global $bold(K)$ apenas no início de cada incremento, o método de Ralston faz duas avaliações: uma no início ($bold(K)_1 = bold(K)(bold(U)^n)$) e outra em um ponto intermediário do incremento ($bold(K)_2 = bold(K)(bold(U)^n + 2/3 Delta bold(U))$). A matriz de rigidez final é uma média ponderada:
 
@@ -554,7 +554,7 @@ Que representa a relação mecânica clássica entre tração, rigidez e desloca
 
 O início do dano interfacial é regido pelo critério de Tensão Nominal Máxima (_Maximum Nominal Stress Criterion_):
 
-$ max({ (<t_n>) / (t_n^0), (t_s) / (t_s^0), (t_t) / (t_t^0) }) = 1 $
+$ max({ (chevron.l t_n chevron.r) / (t_n^0), (t_s) / (t_s^0), (t_t) / (t_t^0) }) = 1 $
 
 Os autores observaram que modelos convencionais de dano plástico associados apenas ao atrito de Coulomb não conseguiam reproduzir o fenômeno de destacamento do concreto. A inserção dos elementos coesivos entre os elementos do UHPC permitiu que, ao atingirem o critério de ruptura, as superfícies coesivas falhassem e permitissem o escorregamento, lascamento e fraturamento livre do concreto, reproduzindo com precisão o lascamento e o efeito de cunha observados nos ensaios de arranque (push-out).
 
