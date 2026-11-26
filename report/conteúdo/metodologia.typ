@@ -63,9 +63,9 @@ A pesquisa é organizada em quatro etapas, cada uma correspondendo a um dos obje
       Sensibilidade normalizada #block(breakable: false)[$S = (Delta R \/ R) \/ (Delta p \/ p)$]],
       [Gráficos de sensibilidade e tabela de ranking],
       table.hline(),
-    )
+    ),
   ) <tab:rastreabilidade>
-]
+] 
 
 
 A pesquisa distingue três momentos quanto ao uso dos dados:
@@ -388,7 +388,7 @@ As condições de contorno refletem as condições do ensaio experimental, aplic
 Optou-se por controle de deslocamento nas placas de carregamento, para melhor simular os ensaios realizados por #prose(<palhares2018>) e @Lima2021, com deslocamento incremental de $25$ mm é suficiente para levar a laje à ruptura e capturar o ramo descendente. Diferentemente das simulações realizadas por #prose(<Palhares_2022>).
 
 == Procedimento de Análise Numérica
-A análise não linear é conduzida por controle de deslocamento, com deslocamento vertical prescrito de $u_z = -25$ mm nos pontos de controle das placas de carregamento, subdividido em $100$ incrementos, com saída de resultados a cada $2$ incrementos (total de $50$ quadros). O processo iterativo adota tolerância de convergência de $1$ kN (equivalente a $ approx 0,2%$ de $P_(max",exp")$) e controle automático de incremento, fator praticamente necessário para convergência do modelo, de modo que o passo é reduzido caso a convergência não seja atingida dentro do número máximo de iterações e ampliado nas fases de resposta suave. Esses parâmetros foram mantidos idênticos em todas as simulações, de modo que a comparação entre casos reflita apenas a variação das grandezas em estudo.
+A análise não linear é conduzida por controle de deslocamento, com deslocamento vertical prescrito de $u_z = -25$ mm nos pontos de controle das placas de carregamento, subdividido em $100$ incrementos, com saída de resultados a cada $2$ incrementos (total de $50$ quadros). O processo iterativo adota tolerância de convergência de $1$ kN (equivalente a $ approx 0.2%$ de $P_(max",exp")$) e controle automático de incremento, fator praticamente necessário para convergência do modelo, de modo que o passo é reduzido caso a convergência não seja atingida dentro do número máximo de iterações e ampliado nas fases de resposta suave. Esses parâmetros foram mantidos idênticos em todas as simulações, de modo que a comparação entre casos reflita apenas a variação das grandezas em estudo.
 
 No processo de iteração do MEF, aplica-se um processo de reaplicação da carga $R(u) = f_"ext" - f_"int"$ como forma de redirecionar a linha de tensão-deformação para um falor mais próximo da realidade. Esse processo é feito ao longo de um `span`de iterações, para não afetar bruscamente o resultado.
 

@@ -126,9 +126,9 @@ onde $k_"pb"$ é o coeficiente de aprimoramento do gradiente de punção ($1 <= 
   caption: [Exemplos de Perímetro de controle básico segundo o Eurocode 2:2023 ($0.5d_v$).]
 ) <fig_ec2_perimetro>
 
-Em relação ao ELS, a revisão de 2023 do Eurocode 2 (EN 1992-1-1:2023) o modelo europeu estabelece uma dependência direta entre o comportamento em serviço e a capacidade resistente última (ELU): a rotação da laje ($psi$) e o nível de deformação da armadura de flexão sob combinações de serviço governam a abertura da fissura crítica de cisalhamento no perímetro de controle a $0,5 d_v$, condicionando a eficiência do engrenamento dos agregados.
+Em relação ao ELS, a revisão de 2023 do Eurocode 2 (EN 1992-1-1:2023) o modelo europeu estabelece uma dependência direta entre o comportamento em serviço e a capacidade resistente última (ELU): a rotação da laje ($psi$) e o nível de deformação da armadura de flexão sob combinações de serviço governam a abertura da fissura crítica de cisalhamento no perímetro de controle a $0.5 d_v$, condicionando a eficiência do engrenamento dos agregados.
 
-Paralelemante, as verificações de ELS exigem o controle explícito da abertura de fissuras por flexão ($w_("lim")$ entre $0,2$ mm e $0,4$ mm, a depender da classe de exposição e durabilidade) e das deformações limites ($L\/250$ para aceitabilidade visual e $L\/500$ para a proteção de elementos não estruturais), avaliados por análise não linear ou tabelas de esbeltez que consideram a transição de rigidez para o Estádio II e os efeitos de enrijecimento à tração do concreto (_tension stiffening_).
+Paralelemante, as verificações de ELS exigem o controle explícito da abertura de fissuras por flexão ($w_("lim")$ entre $0.2$ mm e $0.4$ mm, a depender da classe de exposição e durabilidade) e das deformações limites ($L\/250$ para aceitabilidade visual e $L\/500$ para a proteção de elementos não estruturais), avaliados por análise não linear ou tabelas de esbeltez que consideram a transição de rigidez para o Estádio II e os efeitos de enrijecimento à tração do concreto (_tension stiffening_).
 
 Em relação ao ACI 318-25, a seção crítica é definida a $d\/2$ da face do pilar ou da área carregada. A tensão cisalhante atuante $v_u$ é calculada como a força concentrada dividida por $b_0 d$, e comparada à resistência $phi v_n$, onde $phi$ é o fator de redução de resistência. Para lajes sem armadura de cisalhamento, $v_n = v_c$, se não, $v_n = v_c + v_s$.
 
@@ -162,7 +162,7 @@ A aderência entre o aço e o concreto constitui o mecanismo físico e mecânico
 
 A transferência de tensões de aderência ao longo do comprimento de embutimento da barra desenvolve-se por meio da ação combinada de três mecanismos principais:
 
-+ Adesão Química (ou Pura): Decorre de ligações físico-químicas microscópicas formadas na interface entre os produtos de hidratação do cimento e a superfície do aço. Embora proporcione a rigidez inicial no estágio não fissurado, possui resistência bastante reduzida (da ordem de 0,1 MPa a 0,5 MPa) e degrada-se rapidamente logo aos primeiros microdeslocamentos relativos ($s &gt; 0$).
++ Adesão Química (ou Pura): Decorre de ligações físico-químicas microscópicas formadas na interface entre os produtos de hidratação do cimento e a superfície do aço. Embora proporcione a rigidez inicial no estágio não fissurado, possui resistência bastante reduzida (da ordem de 0.1 MPa a 0.5 MPa) e degrada-se rapidamente logo aos primeiros microdeslocamentos relativos ($s &gt; 0$).
 + Atrito Friccional: Resulta da resistência ao escorregamento tangencial gerada pela rugosidade superficial do aço e pelas tensões de compressão normais que atuam perpendicularmente à interface. Essas tensões normais surgem devido à retracção do concreto ao redor da barra, além da restrição oferecida pela armadura transversal ou pelo confinamento do concreto circundante.
 + Engrenamento Mecânico (_Interlocking_): Constitui o mecanismo predominantemente responsável pela capacidade resistente em barras nervuradas. À medida que a barra sofre tração, as nervuras pressionam a matriz de concreto contra as mísulas de concreto situadas entre as saliências do aço. Essa ação gera forças inclinadas em relação ao eixo da barra, as quais possuem uma componente longitudinal (responsável pelo equilíbrio cisalhante) e uma componente radial de compressão orientada para fora. 
 
@@ -306,7 +306,7 @@ A seguir, detalham-se as abordagens constitutivas adotadas no trabalho, constitu
 
 O texto de #prose(<Durand_2019>) apresenta um modelo bidimensional para elementos de interface modelados de acordo com a função de escoamento de Mohr-Coulomb. Além disso, os autores utilizam modelos de fratura não-lineares para representar o amolecimento (_softening_) da fratura ao longo de sua separação.
 
-O modelo adota uma superfície de escoamento baseada no critério de Mohr-Coulomb com aderência, conforme proposto por #prose(<Lens_2009>) A função de escoamento $f$ é definida no espaço de tensões normal ($sigma_n$) e cisalhante $tau$ como:
+O modelo adota uma superfície de escoamento baseada no critério de Mohr-Coulomb com aderência, conforme proposto por #prose(<Lens_2009>). A função de escoamento $f$ é definida no espaço de tensões normal ($sigma_n$) e cisalhante ($tau$) como:
 
 $
    f(sigma, sigma_max) = abs(tau) + (sigma_n - sigma_max) tan(phi) = 0 
@@ -317,7 +317,7 @@ $ <esc_f>
   caption: [Função de escoamento (sólida) e potencial plástico (tracejada) de acordo com #prose(<Lens_2009>)]
 )
 
-A função de potencial plástico ($g$), utilizada para determinar a direção do fluxo do material durante deformações plásticas, é definina por
+A função de potencial plástico ($g$), utilizada para determinar a direção do fluxo do material durante deformações plásticas, é definina por:
 
 $
   g(sigma, sigma_max) = cases(tau^2 - tau_max^2 = 0 " para " sigma_n <= 0, sigma_n^2 tan^2(phi) + tau^2 - tau_max^2 = 0 " para " sigma_n > 0) 
@@ -325,7 +325,7 @@ $
 
 // Hordijk
 
-Para representar o amolecimento da fratura, isto é, a translação da @esc_f para a esquerda, ao longo do eixo $sigma_n$, em relação à abertura da fissura $u_p$, os autores utilizaram a seguinte curva, definida #prose(<Hordijk1992>). que relaciona a abertura de tração com a tensão máxima do modelo:
+Para representar o amolecimento da fratura, isto é, a translação da @esc_f para a esquerda, ao longo do eixo $sigma_n$, em relação à abertura da fissura $u_p$, os autores utilizaram a seguinte curva, definida por #prose(<Hordijk1992>) que relaciona a abertura de tração com a tensão máxima do modelo:
 
 #figure(
   image("../figuras/amolecimento_hordjark.png", width: 60%),
@@ -339,20 +339,20 @@ Para representar o amolecimento da fratura, isto é, a translação da @esc_f pa
 
 //  $ D_(e p)$
 
-A matriz constitutiva elastoplástica $D_"ep"$ relaciona o incremento de tensão com o incremento de deslocamento relativo. Sua derivação parte da decomposição aditiva dos deslocamentos e da condição de consistência. A matriz final é expressa como: 
+Deste modo, a matriz constitutiva elastoplástica $D_"ep"$ relaciona o incremento de tensão com o incremento de deslocamento relativo. Sua derivação parte da decomposição aditiva dos deslocamentos e da condição de consistência. A matriz final é expressa como: 
 
 $ bold(D)_(e p) = bold(D)_e - (bold(D)_e bold(r) bold(v)^T bold(D)_e) / (bold(v)^T bold(D)_e bold(r) - bold(y) bold(m) norm(bold(r))) $ <eq_Dep>
 
 Onde $bold(D)_e$ é a matriz constitutiva elástica do elemento, $bold(v) = (partial f) / (partial sigma)$ e $bold(y) = (partial f) / (partial sigma_max)$ são derivadas da função de escoamento em função das tensões, $bold(r) = (partial g) / (partial sigma)$ é o fluxo plástico e $bold(m) = (partial sigma_max) / (partial u_p)$ é a derivada da tensão máxima em relação à abertura do elemento.
 
 // atualização de tensões e integração implícita
-Na análise não-linear de elementos finitos, e especialmente para um modelo matematicamente sensível como os elementos coesivos, a atualização de tensões é parte fundamental do processo iterativo. No modelo de #prose(<Durand_2019>), essa atualização dependerá do deslocamento relativo $Delta bold(w)$ de tal modo que, dado o valor da tensão na iteração atual $bold(sigma)^n$, a tensão de teste $bold(sigma)^(t r)$ será 
+Na análise não-linear de elementos finitos, e especialmente para um modelo matematicamente sensível como os elementos coesivos, a atualização de tensões é parte fundamental do processo iterativo. No modelo de #prose(<Durand_2019>), essa atualização dependerá do deslocamento relativo $Delta bold(w)$ de tal modo que, dado o valor da tensão na iteração atual $bold(sigma)^n$, a tensão de teste $bold(sigma)^(t r)$ será: 
 
 $
   bold(sigma)^(t r) = bold(sigma)^n + bold(D)_e Delta bold(w)
 $
 
-A tensão de teste apenas será válida se a condição de escoamento não for atingida, ou seja, se $f(bold(sigma)^(t r), sigma^n_"max") <= 0$. Neste caso o material ainda trabalhará como elástico, logo $bold(sigma)^(t r) = bold(sigma)^(n + 1)$. Caso contrário ($f(bold(sigma)^(t r), sigma^n_"max") > 0$), o incremento será elastoplástico e haverá fissuração, alterando o valor de $sigma_"max"^(n + 1)$. A @tens_update representa a atualização de tensões quando o material trabalha no regime elastoplástico. 
+A tensão de teste apenas será válida se a condição de escoamento não for atingida, ou seja, se $f(bold(sigma)^(t r), sigma^n_"max") <= 0$. Neste caso o material ainda trabalhará como elástico, logo $bold(sigma)^(t r) = bold(sigma)^(n + 1)$. Caso contrário ($f(bold(sigma)^(t r), sigma^n_"max") > 0$), o incremento será elastoplástico e haverá fissuração, alterando o valor de $sigma_"max"^(n + 1)$. A @tens_update representa a atualização de tensões quando o material trabalha no regime elastoplástico: 
 
 #figure(
   image("../figuras/atualiz_tensoes.png", width: 100%),
@@ -361,7 +361,7 @@ A tensão de teste apenas será válida se a condição de escoamento não for a
 
 ==== Modelo tridimensional <sec_cohesive_3d>
 
-Seguindo a aplicação e análise feita nos modelos coesivos em #prose(<Durand_2019>), que apresentou uma abordagem bidimensional do modelo, que se mostra uma limitação natural do modelo. Assim, para superar essa limitação, #prose(<Durand_2021_3D>) apresenta uma extensão tridimensioal do modelo constitutivo, que é a base utilizada nesse trabalho para analisar a punção em lajes lisas.
+Seguindo a aplicação e análise feita nos modelos coesivos em #prose(<Durand_2019>) apresenta uma formulação estritamente bidimensional. Assim, para superar essa limitação, #prose(<Durand_2021_3D>) apresenta uma extensão tridimensioal do modelo constitutivo, que é a base utilizada nesse trabalho para analisar a punção em lajes lisas.
 
 // extensão para o estado triaxial de tensões
 
@@ -443,11 +443,11 @@ O modelo 3D foi validado por #prose(<Durand_2021_3D>) por meio de ensaios de tra
 
 É importante destacar que o modelo 3D apresenta uma limitação em relação ao tipo de elemento de volume utilizado: #prose(<Durand_2021_3D>) observaram que elementos hexaédricos interferem no desenvolvimento das fissuras, tendendo a aumentar a carga de pico ou gerar múltiplas fissuras em regiões onde se esperava apenas uma. Por outro lado, elementos tetraédricos e piramidais proporcionaram padrões de fissuração mais realistas. Essa observação é particularmente relevante para o presente trabalho, pois a escolha do tipo de elemento de volume na malha da laje influenciará diretamente a qualidade dos resultados da simulação de punção.
 
-==== Modelagem da Aderência do Aço
+==== Modelagem da aderência do aço
 // problema de compatibilidade malha entre aço e concreto
 Segundo #prose(<Durand_2021>), a modelagem de armaduras em meios sólidos por elementos finitos apresenta duas problemáticas clássicas: A primeira, em relação à dificuldade de representar o elemento numericamente, isto é, sua relação geométrica com a discretização do problema, e a segunda, referente à definição de um modelo de interface adequado para modelar a ligação entre aço e concreto, incluindo o escorregamento. 
 
-Atualmente existem três abordagens para a abordar a geometria e influência das barras no concreto armado: 
+Atualmente existem três abordagens para a representar a geometria e influência das barras no concreto armado: 
 
 
 #figure(
@@ -568,11 +568,11 @@ A iniciação do dano na interface entre os concretos novo e antigo é governada
 
 $ ( (t_n) / (t_n^0) )^2 + ( (t_s) / (t_s^0) )^2 + ( (t_t) / (t_t^0) )^2 = 1 $
 
-Nesta formulação, $t_n$ representa a tensão nominal normal à interface, enquanto $t_s$ e $t_t$ correspondem às tensões nominais cisalhantes nas duas direções tangenciais ortogonais. Os termos $t_n^0 = t_s^0 = t_t^0 = 0,6 "MPa"$ definem as resistências nominais de pico (limiares de início de dano) nas respetivas direções.
+Nesta formulação, $t_n$ representa a tensão nominal normal à interface, enquanto $t_s$ e $t_t$ correspondem às tensões nominais cisalhantes nas duas direções tangenciais ortogonais. Os termos $t_n^0 = t_s^0 = t_t^0 = 0.6 "MPa"$ definem as resistências nominais de pico (limiares de início de dano) nas respetivas direções.
 
-A interface foi discretizada com elementos coesivos tridimensionais de espessura nula (COH3D8), enquanto o comportamento não linear do concreto foi representado pelo modelo de plasticidade com dano (Concrete Damaged Plasticity – CDP). Adicionalmente, o contato tangencial foi descrito por uma formulação de atrito do tipo penalty, com coeficiente de atrito de Coulomb de 0,6. Essa estratégia permitiu representar a evolução da transferência de esforços, inicialmente dominada pela adesão química e posteriormente governada pela atuação combinada do atrito e do engrenamento mecânico nas paredes das chaves de cisalhamento.
+A interface foi discretizada com elementos coesivos tridimensionais de espessura nula (COH3D8), enquanto o comportamento não linear do concreto foi representado pelo modelo de plasticidade com dano (Concrete Damaged Plasticity – CDP). Adicionalmente, o contato tangencial foi descrito por uma formulação de atrito do tipo penalty, com coeficiente de atrito de Coulomb de 0.6. Essa estratégia permitiu representar a evolução da transferência de esforços, inicialmente dominada pela adesão química e posteriormente governada pela atuação combinada do atrito e do engrenamento mecânico nas paredes das chaves de cisalhamento.
 
-O modelo numérico reproduziu os três modos de ruptura observados experimentalmente: falha dominada pela interface, falha mista entre interface e substrato e rasgamento da raiz da chave de cisalhamento. Os resultados também demonstraram que a geometria das chaves influencia significativamente a capacidade resistente à flexão, sendo a quantidade de chaves o parâmetro de maior sensibilidade, seguida pela profundidade, formato, altura e inclinação. A comparação entre as curvas carga-deslocamento experimentais e numéricas apresentou boa concordância para a maioria das configurações, com diferenças na carga de pico predominantemente inferiores a 2,5%, embora tenha sido observada uma discrepância de 37,1% para a configuração com altura de chave de 60 mm. Esses resultados demonstram a capacidade do modelo em representar a evolução do dano interfacial, a redistribuição de tensões e a alteração das trajetórias de fissuração em função da geometria das chaves de cisalhamento.
+O modelo numérico reproduziu os três modos de ruptura observados experimentalmente: falha dominada pela interface, falha mista entre interface e substrato e rasgamento da raiz da chave de cisalhamento. Os resultados também demonstraram que a geometria das chaves influencia significativamente a capacidade resistente à flexão, sendo a quantidade de chaves o parâmetro de maior sensibilidade, seguida pela profundidade, formato, altura e inclinação. A comparação entre as curvas carga-deslocamento experimentais e numéricas apresentou boa concordância para a maioria das configurações, com diferenças na carga de pico predominantemente inferiores a 2.5%, embora tenha sido observada uma discrepância de 37.1% para a configuração com altura de chave de 60 mm. Esses resultados demonstram a capacidade do modelo em representar a evolução do dano interfacial, a redistribuição de tensões e a alteração das trajetórias de fissuração em função da geometria das chaves de cisalhamento.
 
 
 Finalmente, #prose(<Gudzulic_2025>) simulam a propagação de fissuras discretas, a falha por cisalhamento em modo misto e o efeito de escala em vigas de concreto armado, combinando elementos de interface coesiva no concreto com elementos de acoplamento elastoplásticos de aderência na armadura.
@@ -650,7 +650,7 @@ A tese de #prose(<Lima2021>) englobou o programa experimental completo com 20 la
 
 Palhares observou que todas as lajes armadas romperam por punção com a superfície de ruptura cortando a região da armadura de cisalhamento. O padrão de fissuração iniciou com fissuras radiais a aproximadamente 25% da carga máxima e fissuras tangenciais a cerca de 70%.
 
-A alteração na ancoragem dos estribos não reduziu a resistência última à punção para a taxa testada ($rho_"sw" approx 0,13%$). A laje com ancoragem apenas na zona comprimida (FS-09) apresentou o melhor desempenho, indicando que estribos que não envolvem totalmente a armadura de flexão são uma opção construtiva viável e segura.
+A alteração na ancoragem dos estribos não reduziu a resistência última à punção para a taxa testada ($rho_"sw" approx 0.13%$). A laje com ancoragem apenas na zona comprimida (FS-09) apresentou o melhor desempenho, indicando que estribos que não envolvem totalmente a armadura de flexão são uma opção construtiva viável e segura.
 
 Lima expandiu a verificação para 20 modelos locais, organizados em 5 séries de concretagem. O autor confirmou que a ancoragem dita "parcial" (envolvendo apenas a armadura de flexão comprimida) oferece capacidade resistente igual ou superior à ancoragem completa. Esse resultado é de grande impacto prático, pois simplifica significativamente a montagem e o posicionamento das armaduras no canteiro de obras.
 
@@ -661,8 +661,8 @@ Ainda no contexto do ensaio experimental de punção em lajes lisas, @Barakat_20
   image("../figuras/bakarat_slab.png", width: 80%)
 )
 
-O autor observou que todas as lajes apresentaram ruptura frágil por punção. A sequência de fissuração iniciou-se com fissuras de flexão (entre 22% e 29% da carga de pico), seguidas por fissuras radiais partindo da face do pilar (entre 38% e 47% da carga) e culminou no surgimento de fissuras circunferenciais na carga máxima, formando o cone de punção característico. Não houve ruptura das barras de GFRP nem esmagamento do concreto à flexão. Também foi observado que o aumento da taxa de armadura de flexão de GFRP de 1,2% para 1,8% elevou a capacidade à punção em 19%, 27% e 24% para os concretos de 30 MPa, 60 MPa e 90 MPa, respectivamente. Ao dobrar a taxa para 2,4%, o aumento na capacidade à punção atingiu 40%, 34% e 37%. Além disso, taxas maiores aumentaram significativamente a rigidez pós-fissuração ($k_p$) e reduziram as flechas no vão. 
+O autor observou que todas as lajes apresentaram ruptura frágil por punção. A sequência de fissuração iniciou-se com fissuras de flexão (entre 22% e 29% da carga de pico), seguidas por fissuras radiais partindo da face do pilar (entre 38% e 47% da carga) e culminou no surgimento de fissuras circunferenciais na carga máxima, formando o cone de punção característico. Não houve ruptura das barras de GFRP nem esmagamento do concreto à flexão. Também foi observado que o aumento da taxa de armadura de flexão de GFRP de 1.2% para 1.8% elevou a capacidade à punção em 19%, 27% e 24% para os concretos de 30 MPa, 60 MPa e 90 MPa, respectivamente. Ao dobrar a taxa para 2.4%, o aumento na capacidade à punção atingiu 40%, 34% e 37%. Além disso, taxas maiores aumentaram significativamente a rigidez pós-fissuração ($k_p$) e reduziram as flechas no vão. 
 
-Também observou-se que as lajes armadas com aço convencional apresentaram resistência à punção entre 71% e 84% superior às suas correspondentes em GFRP com a mesma taxa (1,2%). Essa diferença decorre do menor módulo de elasticidade do GFRP (um quarto do módulo do aço), o que reduz a ação de pino, eleva a linha neutra e resulta em aberturas de fissuras mais amplas, diminuindo o engrenamento dos agregados.
+Também observou-se que as lajes armadas com aço convencional apresentaram resistência à punção entre 71% e 84% superior às suas correspondentes em GFRP com a mesma taxa (1.2%). Essa diferença decorre do menor módulo de elasticidade do GFRP (um quarto do módulo do aço), o que reduz a ação de pino, eleva a linha neutra e resulta em aberturas de fissuras mais amplas, diminuindo o engrenamento dos agregados.
 
-A norma ACI 440.11-22 mostrou-se excessivamente conservadora (razão média $V_"exp"/V_"pred" = 1,81$), principalmente por penalizar o efeito da rigidez axial em concretos de alta resistência. As normas CAN/CSA S806-12 (média $1,06$) e JSCE-97 (média $1,18$) apresentaram melhor precisão na estimativa da resistência resistente.
+A norma ACI 440.11-22 mostrou-se excessivamente conservadora (razão média $V_"exp"/V_"pred" = 1.81$), principalmente por penalizar o efeito da rigidez axial em concretos de alta resistência. As normas CAN/CSA S806-12 (média $1.06$) e JSCE-97 (média $1.18$) apresentaram melhor precisão na estimativa da resistência resistente.
