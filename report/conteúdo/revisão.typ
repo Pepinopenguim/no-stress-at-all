@@ -446,7 +446,7 @@ O modelo 3D foi validado por #prose(<Durand_2021_3D>) por meio de ensaios de tra
 // problema de compatibilidade malha entre aço e concreto
 Segundo #prose(<Durand_2021>), a modelagem de armaduras em meios sólidos por elementos finitos apresenta duas problemáticas clássicas: A primeira, em relação à dificuldade de representar o elemento numericamente, isto é, sua relação geométrica com a discretização do problema, e a segunda, referente à definição de um modelo de interface adequado para modelar a ligação entre aço e concreto, incluindo o escorregamento. 
 
-Atualmente existem três abordagens para a abordar a geometria e influência das barras no concreto armado: 
+Atualmente existem três abordagens para a analisar a geometria e influência das barras no concreto armado: 
 
 
 #figure(

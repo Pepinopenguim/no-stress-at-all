@@ -43,8 +43,6 @@
       let zct = 980
 
 
-      content((lh/2,bh/2,0), [this is a test])
-
       // --- Complete cuboid ---
       // Draws all six faces, including top, bottom,
       // front, back, left and right.
@@ -769,3 +767,123 @@
     painel-retangular((6.4, 0))
   })
 }
+
+
+#let cohesive-figure(length: 1cm) = cetz.canvas(length: length, {
+  import cetz.draw: *
+ 
+  // ---- View and geometry ----
+  let yaw = 35deg
+  let pitch = 18deg
+  let width = 1.4     // drawn thickness of the cohesive element
+  let height = 3.2    // distance from each tet apex to its interface face
+ 
+  // 3D -> (screen x, screen y, depth). Larger depth = closer to the viewer
+  let rotate-point(p) = {
+    let (x, y, z) = p
+    let xr = x * calc.cos(yaw) + z * calc.sin(yaw)
+    let zr = -x * calc.sin(yaw) + z * calc.cos(yaw)
+    (xr, y * calc.cos(pitch) - zr * calc.sin(pitch), y * calc.sin(pitch) + zr * calc.cos(pitch))
+  }
+  let project(p) = rotate-point(p).slice(0, 2)
+ 
+  // Triangular face in the y-z plane, placed at a given x
+  let face(x) = ((x, 1.9, 0), (x, -1.1, 1.7), (x, -1.1, -1.7))
+ 
+  let half = width / 2
+  let points = (
+    (-half - height, 0, 0),  // 0: tip of tet 1
+    ..face(-half),           // 1, 2, 3: shared with the layer
+    ..face(half),            // 4, 5, 6: shared with the layer
+    (half + height, 0, 0),   // 7: tip of tet 2
+  )
+ 
+  // ---- Vector helpers ----
+  let sub(a, b) = a.zip(b).map(((i, j)) => i - j)
+  let dot(a, b) = a.zip(b).map(((i, j)) => i * j).sum()
+  let cross(a, b) = (
+    a.at(1) * b.at(2) - a.at(2) * b.at(1),
+    a.at(2) * b.at(0) - a.at(0) * b.at(2),
+    a.at(0) * b.at(1) - a.at(1) * b.at(0),
+  )
+ 
+  // The three solids form one convex body, so a face is visible when its
+  // outward normal points to the viewer
+  let inside = (0, -0.1, 0)
+  let is-visible(f) = {
+    let (a, b, c) = f.slice(0, 3).map(i => points.at(i))
+    let n = cross(sub(b, a), sub(c, a))
+    if dot(n, sub(a, inside)) < 0 { n = n.map(v => -v) }
+    rotate-point(n).at(2) > 0
+  }
+ 
+  let tet1-faces = ((0, 1, 2), (0, 2, 3), (0, 3, 1))
+  let layer-faces = ((1, 2, 5, 4), (2, 3, 6, 5), (3, 1, 4, 6))
+  let tet2-faces = ((7, 4, 5), (7, 5, 6), (7, 6, 4))
+  let front = (tet1-faces + layer-faces + tet2-faces).filter(is-visible)
+ 
+  let polygon3(ids, ..style) = line(..ids.map(i => project(points.at(i))), close: true, ..style)
+ 
+  // ---- Faces ----
+  for f in tet1-faces + tet2-faces {
+    if front.contains(f) {
+      polygon3(f, fill: rgb(150, 175, 205, 55), stroke: none)
+    }
+  }
+  // Cohesive element: both triangular faces and its sides, in transparent gray
+  for f in ((1, 2, 3), (4, 5, 6)) {
+    polygon3(f, fill: rgb(110, 110, 110, 45), stroke: none)
+  }
+  for f in layer-faces {
+    polygon3(f, fill: rgb(110, 110, 110, if front.contains(f) { 90 } else { 30 }), stroke: none)
+  }
+ 
+  // ---- Edges: dashed when no visible face contains them ----
+  let edges = (
+    (0, 1), (0, 2), (0, 3),
+    (1, 2), (2, 3), (3, 1),
+    (4, 5), (5, 6), (6, 4),
+    (1, 4), (2, 5), (3, 6),
+    (7, 4), (7, 5), (7, 6),
+  )
+  let draw-edge((i, j), visible) = line(project(points.at(i)), project(points.at(j)),
+    stroke: if visible { 1.1pt + black }
+      else { (paint: gray, thickness: 0.8pt, dash: "dashed") })
+ 
+  for visible in (false, true) { // hidden edges first
+    for (i, j) in edges {
+      if front.any(f => f.contains(i) and f.contains(j)) == visible {
+        draw-edge((i, j), visible)
+      }
+    }
+  }
+ 
+  // ---- Nodes and numbers (offsets in screen units) ----
+  let number(i, value, offset, color) = {
+    let (x, y) = project(points.at(i))
+    content((x + offset.at(0), y + offset.at(1)),
+      text(size: 12pt, weight: "bold", fill: color)[#value])
+  }
+ 
+  // Tips: black nodes only
+  for (i, value, offset) in ((0, 1, (-0.35, 0)), (7, 8, (0.35, 0))) {
+    circle(project(points.at(i)), radius: 0.09, fill: black, stroke: none)
+    number(i, value, offset, black)
+  }
+ 
+  // Shared nodes: (point, black, black offset, red, red offset)
+  for (i, b, b-offset, r, r-offset) in (
+    (1, 2, (-0.3, 0.32),   1, (0.3, 0.38)),
+    (2, 3, (-0.3, -0.35),  2, (0.25, -0.42)),
+    (3, 4, (-0.12, 0.38),  3, (0.38, 0.32)),
+    (4, 5, (0.3, 0.32),    4, (-0.2, 0.42)),
+    (5, 6, (0.3, -0.35),   5, (-0.25, -0.42)),
+    (6, 7, (0.05, -0.42),   6, (-0.12, 0.4)),
+  ) {
+    // red centre inside a black ring: two nodes in the same position
+    circle(project(points.at(i)), radius: 0.12, fill: black, stroke: none)
+    circle(project(points.at(i)), radius: 0.065, fill: red, stroke: none)
+    number(i, b, b-offset, black)
+    number(i, r, r-offset, red)
+  }
+})

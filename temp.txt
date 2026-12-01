@@ -1,0 +1,2746 @@
+
+filename=report/conteúdo/análise.typ
+= Resultados Esperados
+
+A análise de resultados e a discussão constituem uma das partes centrais de um relatório de pesquisa, pois transformam os dados obtidos em conhecimento científico.  
+
+/ Análise de resultados: Consiste na apresentação sistemática dos dados coletados, por meio de tabelas, gráficos, figuras ou descrições quantitativas e qualitativas.  
+    O foco deve estar em organizar a informação de forma clara, objetiva e reprodutível.  
+    É importante indicar #underline[tendências, padrões, variações e eventuais inconsistências observadas]. 
+
+    As figuras ilustrativas devem ser elaboradas com qualidade gráfica, evitando imagens escaneadas ou de baixa resolução.  
+    Os gráficos precisam ser construídos de forma técnica e padronizada, mantendo coerência visual com o restante do documento e sempre acompanhados de títulos, legendas e unidades de medida. 
+
+/ Discussão: Corresponde à etapa interpretativa, na qual os #underline[resultados são confrontados com as hipóteses, modelos teóricos e trabalhos anteriores].
+    A discussão deve buscar explicar os achados, justificar divergências, destacar contribuições originais e indicar implicações práticas ou teóricas.
+    Também deve indicar limitações da pesquisa.  filename=report/conteúdo/apendices.typ
+= Apêndices e anexos
+
+/ Apêndices: São materiais elaborados pelo próprio autor que complementam o trabalho, mas não são indispensáveis para a compreensão do texto principal.  Servem para apresentar documentos, dados ou instrumentos criados no âmbito da pesquisa e que, se inseridos diretamente no corpo do texto, poderiam comprometer a clareza e a fluidez da leitura.  
+    Exemplos: questionários aplicados, roteiros de entrevistas, tabelas completas de resultados, descrições detalhadas de métodos desenvolvidos pelo pesquisador, códigos de programas criados, deduções matemáticas extensas, entre outros.  
+
+/ Anexos: São materiais não produzidos pelo pesquisador, mas incluídos para dar suporte, comprovar informações ou reforçar a fundamentação do trabalho. 
+    Exemplos: normas técnicas, legislações, manuais de equipamentos, mapas oficiais, artigos de outros autores, relatórios institucionais, documentos históricos.  
+filename=report/conteúdo/conclusões.typ
+
+//= Conclusões e considerações finais
+
+// Esta seção deve apresentar uma síntese dos principais achados da pesquisa, relacionando-os com os objetivos inicialmente propostos.
+// As conclusões devem ser claras, objetivas e fundamentadas nos resultados obtidos, evitando generalizações indevidas ou extrapolações não suportadas pelos dados.
+// Quando pertinente, podem ser incluídas recomendações para pesquisas futuras, aplicações práticas ou políticas públicas baseadas nos resultados do estudo.filename=report/conteúdo/cronograma.typ
+filename=report/conteúdo/helpers.typ
+#import "@preview/cetz:0.5.1"
+#import cetz.draw: *
+
+// Shorthands
+#let prose(key) = cite(form: "prose", key)
+#let year(key) = cite(form: "year", key)
+
+#let sum-arr(a, b) = {
+  a.zip(b).map(((x, y)) => x + y)
+}
+
+#let todo(body) = highlight()[#body]
+
+// figures and such
+
+#let bc-figure(length) = cetz.canvas(length: length, {
+
+
+    // Change these angles to rotate the model
+    ortho(x: 110deg, y: 180deg, z: 219deg, {
+
+      // --- Palette ---
+      let slab-top   = rgb("d8dce8")
+      let slab-bottom = rgb("aab3c5")
+      let slab-side  = rgb("b0bcd0")
+      let slab-edge  = rgb("6f7d99")
+      let slab-back  = rgb("8997b0")
+
+      let bc-simmetry-y = rgb("#95b2e1")
+      let bc-simmetry-x = rgb("#e8d2c4")
+      let bc-top = rgb("#a4e7a0")
+
+
+      let lw = 0.3pt
+
+      // --- Dimensions (mm) ---
+      let lh  = 1250
+      let bh  = 1250
+      let h   = 180
+
+      let lch = 150
+      let bch = 150
+      let zct = 980
+
+
+      content((lh/2,bh/2,0), [this is a test])
+
+      // --- Complete cuboid ---
+      // Draws all six faces, including top, bottom,
+      // front, back, left and right.
+      //
+      // `sides` is a 4-tuple of colors in the order (north, east, west, south):
+      //   north = +Y (back), east = +X (right), west = -X (left), south = -Y (front)
+      let box3(lo, hi, top, bottom, sides, ec) = {
+        let (x0, y0, z0) = lo
+        let (x1, y1, z1) = hi
+        let (n, e, w, s) = sides
+
+        let st = (paint: ec, thickness: lw)
+
+        // Bottom face (-Z)
+        line(
+          (x0,y0,z0), (x1,y0,z0),
+          (x1,y1,z0), (x0,y1,z0),
+          close: true,
+          fill: bottom,
+          stroke: st
+        )
+
+        // Top face (+Z)
+        line(
+          (x0,y0,z1), (x1,y0,z1),
+          (x1,y1,z1), (x0,y1,z1),
+          close: true,
+          fill: top,
+          stroke: st
+        )
+
+        // South face (-Y)
+        line(
+          (x0,y0,z0), (x1,y0,z0),
+          (x1,y0,z1), (x0,y0,z1),
+          close: true,
+          fill: s,
+          stroke: st
+        )
+
+        // North face (+Y)
+        line(
+          (x0,y1,z0), (x1,y1,z0),
+          (x1,y1,z1), (x0,y1,z1),
+          close: true,
+          fill: n,
+          stroke: st
+        )
+
+        // West face (-X)
+        line(
+          (x0,y0,z0), (x0,y1,z0),
+          (x0,y1,z1), (x0,y0,z1),
+          close: true,
+          fill: w,
+          stroke: st
+        )
+
+        // East face (+X)
+        line(
+          (x1,y0,z0), (x1,y1,z0),
+          (x1,y1,z1), (x1,y0,z1),
+          close: true,
+          fill: e,
+          stroke: st
+        )
+      }
+
+      // --- Slab ---
+      box3(
+        (0, 0, 0),
+        (lh, bh, h),
+        slab-top,
+        slab-bottom,
+        (slab-back, slab-side, bc-simmetry-y, bc-simmetry-x), // (N, E, W, S)
+        slab-edge
+      )
+
+      // --- Column ---
+      box3(
+        (0, 0, -zct/3),
+        (lch, bch, zct),
+        bc-top,
+        slab-bottom,
+        (slab-back, slab-side, bc-simmetry-y, bc-simmetry-x), // (N, E, W, S)
+        slab-edge
+      )
+      let xp1 = 1056.215
+      let yp1 = 384.431
+      let wp = 100
+      let hp = 20
+
+      on-layer(1, {
+        box3(
+        (xp1,yp1,h),
+        (xp1+wp,yp1+wp,h+hp),
+        slab-top,
+        slab-bottom,
+        (slab-back, slab-side, slab-side, slab-side),
+        slab-edge
+        )
+        box3(
+        (yp1,xp1,h),
+        (yp1+wp,xp1+wp,h+hp),
+        slab-top,
+        slab-bottom,
+        (slab-back, slab-side, slab-side, slab-side),
+        slab-edge
+        )
+
+      })
+
+      on-layer(2,{
+        line(
+          (xp1+wp/2,yp1+wp/2,h+hp+150),
+          (xp1+wp/2,yp1+wp/2,h+20),
+          mark: (start: "|", end: ">", fill: rgb("ff0000")),
+          stroke: (paint: rgb("ff0000"))
+        )
+        line(
+          (yp1+wp/2,xp1+wp/2,h+hp+150),
+          (yp1+wp/2,xp1+wp/2,h+20),
+          mark: (start: "|", end: ">", fill: rgb("ff0000")),
+          stroke: (paint: rgb("ff0000"))
+        )
+      })
+
+
+      on-layer(150, {
+        line((0,0,0),(bh*.2, 0, 0), mark: (end: "stealth"))
+        content((bh*.18, -60, 0), [$x$])
+        line((0,0,0),(0, lh*.2, 0), mark: (end: "stealth"))
+        content((-60, lh*.18, 0), [$y$])
+        line((0,0,0), (0,0,zct*.2), mark: (end: "stealth"))
+        content((0, 0, zct*.25), [$z$])
+      })
+
+      // Draw foreground content
+      on-layer(100, {
+        content(( lh/2,     -500,   h/2), text(fill:rgb("#961c18"))[$u_x = 0$])
+        content((    -500,  bh/2,   h/2), text(fill: rgb("0000ff"))[$u_y = 0$])
+        content((    0,     0, zct*1.2), text(fill: rgb("#055401"))[$u_x = u_y = 0$])
+        content((    0,     0, -zct/3*1.1), [$u_x = u_y = u_z = 0$])
+        content((    xp1,     yp1, h+hp+250), text(fill: rgb("ff0000"))[$u_z = -25"mm"$])
+        content((    yp1,     xp1, h+hp+250), text(fill: rgb("ff0000"))[$u_z = -25"mm"$])
+      })
+
+    })
+  })
+
+#let rebar = cetz.canvas(length: 1.5cm, {
+
+        import calc: pow
+        set-style(stroke: (paint:black, thickness:0.6pt), mark:(fill:black))
+        // let aux-line-style = (stroke: (paint: gray, thickness: 0.4pt))
+
+        scale(1.4)
+
+        let p1 = (0,0,0)
+        let p2 = (1,0,0)
+        let p3 = (0,1,0)
+        let p4 = (0.33,0.33,1)
+
+        let pa = (0.0, 0.5, 0.4)
+        let pb = (0.5, 0.15, 0.4)
+        let pc = cetz.vector.scale(cetz.vector.add(pa,pb), 0.5)
+
+        let bullet(p) = content(p, anchor:"center",  text(baseline:-0.8pt)[●])
+
+        perspective(x:-60deg, y:10deg, z:50deg, distance:1, sorted:false, {
+            scale(2.2)
+            set-style(stroke: (paint:black, thickness:0.6pt), mark:(fill:black, transform-shape:false, scale:0.9))
+
+            // rebar
+            line(pa, pb, stroke:(paint:blue, thickness:1.2pt))
+            bullet(pa)
+            bullet(pb)
+            bullet(pc)
+
+            content(pa, anchor:"north", padding:(x:0, y:0.1), text(gray)[$hat(bold(u))_1$])
+            content(pb, anchor:"north", padding:(x:0.05, y:0.1), text(gray)[$hat(bold(u))_2$])
+            content(pc, anchor:"north", padding:(x:0.05, y:0.1), text(gray)[$hat(bold(u))_3$])
+            content(pa, anchor:"south", padding:(x:0, y:0.1), text(blue)[$macron(bold(u))_1$])
+            content(pb, anchor:"south", padding:(x:0.05, y:0.1), text(blue)[$macron(bold(u))_2$])
+            content(pc, anchor:"south-east", padding:(x:-0.05, y:0.09), text(blue)[$macron(bold(u))_3$])
+
+            // bulk
+            line(p1, p2, p3, close:true, fill:gray.lighten(95%))
+            line(p1, p4)
+            line(p2, p4)
+            line(p3, p4)
+
+            bullet(p1)
+            bullet(p2)
+            bullet(p3)
+            bullet(p4)
+
+            content(p1, anchor:"north-east", padding:(x:0, y:0.1), $bold(u)_1$)
+            content(p2, anchor:"north-west", padding:(x:0, y:0), $bold(u)_2$)
+            content(p3, anchor:"north-east", padding:(x:0, y:0), $bold(u)_3$)
+            content(p4, anchor:"south-east", padding:(x:0.1, y:0), $bold(u)_4$)
+
+        })
+
+        line((-0.1,1.3), (0.4,2.3), stroke: 0.5pt, mark: (start: ">>", fill:black, scale:0.6), name:"l")
+        content("l.end", anchor:"west", padding:0.1, [Elemento de Barra])
+
+        line((0.45,0.3), (0.8,0.2), stroke: 0.5pt, mark: (start: ">>", fill:black, scale:0.6), name:"l")
+        content("l.end", anchor:"west", padding:0.1, [Elemento de Volume])
+
+
+    })
+
+
+#let fib-curve-tau(length) = cetz.canvas(length: length, {
+
+  import calc: pow
+
+  // Pull-out model parameters
+  let s1 = 1.2
+  let s2 = 2.5
+  let s3 = 5.2
+
+  let taumax = 3.5
+  let taubf = 0.7
+
+  // Axes
+  line((0, 0), (6.5, 0),
+    stroke: (paint: black, thickness: 1.3pt),
+    mark: (end: "stealth")
+  )
+  line((0, 0), (0, 4.5),
+    stroke: (paint: black, thickness: 1.3pt),
+    mark: (end: "stealth")
+  )
+
+  // Pull-out curve: initial nonlinear increase
+  let last = (0, 0)
+  for i in range(100) {
+    let si = s1 * i / 100
+    let yi = taumax * pow((si / s1), .3)
+    line(
+      last,
+      (si, yi),
+      stroke: (paint: red, thickness: 0.8pt)
+    )
+    last = (si, yi)
+  }
+
+
+  // Maximum bond stress plateau
+  line((s1, taumax), (s2, taumax),
+    stroke: (paint: red, thickness: 0.8pt)
+  )
+
+  // Descending branch
+  line((s2, taumax), (s3, taubf),
+    stroke: (paint: red, thickness: 0.8pt)
+  )
+
+  // Residual bond stress
+  line((s3, taubf), (6.3, taubf),
+    stroke: (paint: red, thickness: 0.8pt)
+  )
+
+  // Horizontal reference lines
+  for y in (taumax, taubf) {
+    line((0, y), (s3, y),
+      stroke: (paint: black, thickness: 0.6pt, dash: "dashed")
+    )
+  }
+
+  // Vertical reference lines
+  for x in (s1, s2, s3) {
+    line((x, 0), (x, if x == s3 {taubf} else {taumax}),
+      stroke: (paint: black, thickness: 0.6pt, dash: "dashed")
+    )
+  }
+
+  // Axis labels
+  content((6.75, 0), [$"slip"$ $s$],
+    anchor: "west"
+  )
+  content((0, 4.75), [$tau_b$],
+    anchor: "center"
+  )
+
+  // Stress labels
+  content((-0.08, taumax), [$tau_(b max)$],
+    anchor: "east"
+  )
+  content((-0.08, taubf), [$tau_("bf")$],
+    anchor: "east"
+  )
+
+  // Slip labels
+  content((s1, -0.35), [$s_1$],
+    anchor: "north"
+  )
+  content((s2, -0.35), [$s_2$],
+    anchor: "north"
+  )
+  content((s3, -0.35), [$s_3$],
+    anchor: "north"
+  )
+
+  // Legend
+  line((5.5, 2.7), (5.85, 2.7),
+    stroke: (paint: red, thickness: 0.8pt)
+  )
+  content((6, 2.7), [*pull-out*],
+    anchor: "west"
+  )
+
+})
+
+#let abnt-contours() = {
+  cetz.canvas(length: 0.85cm, {
+    import cetz.draw: *
+
+    // ------------------------------------------------------------
+    // Parâmetros
+    // ------------------------------------------------------------
+    let d2 = 0.85  // afastamento 2d a partir da face da coluna
+    let cinza = rgb("#9d9d9d")
+    let fino = 0.55pt
+    let cheio = 0.9pt
+    let tracejado = (paint: black, thickness: 0.75pt, dash: "dashed")
+    let tracejado-fino = (paint: black, thickness: fino, dash: "dashed")
+    let ponto = (paint: black, thickness: fino)
+
+    // ------------------------------------------------------------
+    // Álgebra vetorial 2D
+    // ------------------------------------------------------------
+    let add(a, b) = (a.at(0) + b.at(0), a.at(1) + b.at(1))
+    let sub(a, b) = (a.at(0) - b.at(0), a.at(1) - b.at(1))
+    let mul(a, k) = (a.at(0) * k, a.at(1) * k)
+    let cross(a, b) = a.at(0) * b.at(1) - a.at(1) * b.at(0)
+    let dot(a, b) = a.at(0) * b.at(0) + a.at(1) * b.at(1)
+    let norm(a) = {
+      let l = calc.sqrt(dot(a, a))
+      (a.at(0) / l, a.at(1) / l)
+    }
+
+    // ------------------------------------------------------------
+    // Acessórios
+    // ------------------------------------------------------------
+    let seta(a, b, escala: 0.45) = line(
+      a, b, mark: (end: "triangle", fill: black, scale: escala), stroke: ponto)
+    let cota(a, b) = { seta(a, b); seta(b, a) }
+    let extensao(a, b) = line(a, b, stroke: ponto)
+    let legenda(pos, body, size: 11pt) = content(pos, text(size: size)[#body])
+
+    // Seção cruciforme: braços 2L × 2s (polígono anti-horário)
+    let cruz(L, s) = (
+      (s, L), (-s, L), (-s, s), (-L, s), (-L, -s), (-s, -s),
+      (-s, -L), (s, -L), (s, -s), (L, -s), (L, s), (s, s),
+    )
+
+    // ============================================================
+    // (a) Seção circular → contorno concêntrico
+    // o = origem do painel; T(x, y) desloca o ponto para o painel
+    // ============================================================
+    let painel-circular(o) = {
+      let T(x, y) = (x + o.at(0), y + o.at(1))
+      let r = 0.8
+      circle(T(0, 0), radius: r + d2, stroke: tracejado)
+      circle(T(0, 0), radius: r, fill: cinza, stroke: cheio)
+
+      extensao(T(r, 1.55), T(r, 2.4))
+      extensao(T(r + d2, 1.55), T(r + d2, 2.4))
+      cota(T(r, 2.28), T(r + d2, 2.28))
+      legenda(T(r + d2 / 2, 2.7), $2d$)
+
+      seta(T(2.05, 0.75), T(calc.cos(30deg) * r, calc.sin(30deg) * r))
+      legenda(T(2.3, 0.85), $C$)
+      seta(T(2.35, -1.2), T(calc.cos(-40deg) * (r + d2), calc.sin(-40deg) * (r + d2)))
+      legenda(T(2.6, -1.32), $C'$)
+    }
+
+    // ============================================================
+    // (b) Seção retangular → contorno de cantos arredondados
+    // ============================================================
+    let painel-retangular(o) = {
+      let T(x, y) = (x + o.at(0), y + o.at(1))
+      let a = 1.0   // meia-largura da coluna
+      let b = 0.65  // meia-altura
+      rect(T(-a, -b), T(a, b), fill: cinza, stroke: cheio)
+      rect(T(-a - d2, -b - d2), T(a + d2, b + d2), radius: d2, stroke: tracejado)
+
+      extensao(T(a, b + 0.12), T(a, 2.1))
+      extensao(T(a + d2, b + d2 + 0.08), T(a + d2, 2.1))
+      cota(T(a, 1.98), T(a + d2, 1.98))
+      legenda(T(a + d2 / 2, 2.35), $2d$)
+
+      seta(T(2.25, -.5), T(a, -0.5))
+      legenda(T(2.55, -.5), $C$)
+      seta(T(2.35, .45), T(a + d2, 0.45))
+      legenda(T(2.7, .45), $C'$)
+
+      legenda(T(0.35, -2.45), [Perímetro])
+      legenda(T(0.6, -3.0), [crítico])
+      seta(T(0.3, -2.25), T(-a - d2 * calc.cos(45deg), -b - d2 * calc.sin(45deg)))
+    }
+
+    // ============================================================
+    // (c) Seção cruciforme → retas e arcos alternados
+    // ============================================================
+    let painel-cruciforme(o) = {
+      let T(x, y) = (x + o.at(0), y + o.at(1))
+      let L = 1.4   // meio-comprimento dos braços
+      let s = 0.4   // meia-espessura dos braços
+      let pts = cruz(L, s)
+
+      line(..pts.map(pt => add(pt, o)), close: true, fill: cinza, stroke: cheio)
+
+      let t = .8
+      //drawing straight lines
+      for (pt0, pt1) in (
+        ((L+t,- s), (L+t,+ s)),
+        ((-L - t,- s), (-L - t,+ s)),
+        ((-s,- L - t), (+s , - L - t )),
+        ((-s, L + t), (+s ,  L + t )),
+        ((L + t / calc.sqrt(2), s+ t / calc.sqrt(2)), (s + t / calc.sqrt(2), L + t / calc.sqrt(2))),
+        ((L + t / calc.sqrt(2), - s - t / calc.sqrt(2)), (s + t / calc.sqrt(2), - L - t / calc.sqrt(2))),
+        ((- L - t / calc.sqrt(2), s+ t / calc.sqrt(2)), (- s - t / calc.sqrt(2), L + t / calc.sqrt(2))),
+        ((- L - t / calc.sqrt(2), - s - t / calc.sqrt(2)), (- s - t / calc.sqrt(2), - L - t / calc.sqrt(2))),
+      ) {
+        line(add(pt0,o), add(pt1,o), stroke: tracejado)
+      }
+
+      for (c, start, delta) in (
+         ((L+t, s), 0deg, 45deg),
+         ((L+t, -s), 0deg, -45deg),
+         ((s, L + t), 90deg, -45deg),
+         ((-s, L + t), 90deg, +45deg),
+         ((s, -L - t), -90deg, +45deg),
+         ((-s, -L - t), -90deg, -45deg),
+         ((-L - t , -s ), 180deg, 45deg),
+         ((-L - t , +s ), 180deg, -45deg),
+       ) {
+         arc(add(o, c ), radius: t, start: start, delta: delta, stroke: tracejado)
+       }
+
+      seta(T(0, L), T(.4, L + t + .4))
+      legenda(T(.6, L + t + .6), $C$)
+      seta(T(2.4, -0.6), T(L + d2, -0.3))
+      legenda(T(2.7, -0.7), $C'$)
+
+      extensao(T(L + 0.05, s), T(L + d2 + 0.85, s))
+      extensao(T(L + 0.05, s + d2), T(L + d2 + 0.85, s + d2))
+      cota(T(L + d2 + 0.65, s), T(L + d2 + 0.65, s + d2))
+      legenda(T(L + d2 + 1.35, s + d2 / 2), $2d$)
+
+      extensao(T(-L, s + 0.05), T(-L, s + d2 + 0.75))
+      extensao(T(-L - d2, s + 0.05), T(-L - d2, s + d2 + 0.75))
+      cota(T(-L, s + d2 + 0.6), T(-L - d2, s + d2 + 0.6))
+      legenda(T(-L - d2 / 2, s + d2 + 1.05), $2d$)
+
+      line(T(-L, - s), T(-s,-L), stroke: tracejado)
+      cota(T((-L - s)/2, (-L - s)/2), T((-L - s)/2 - t * calc.cos(45deg),(-L - s)/2 - t * calc.sin(45deg)))
+      legenda(T((-L - s)/2, (-L - s)/2 - t*.75), [$2d$])
+
+      line(T(s, -L), T(s,- L - t), stroke: tracejado)
+      line(T(s, -L), T(s + t * calc.cos(45deg),- L - t * calc.sin(45deg)), stroke: tracejado)
+      legenda(T(s + t * calc.cos(45deg),- L - t * calc.sin(45deg) - .6), [Trecho curvo])
+
+
+      let w = (s + d2 + o.at(0), s + d2 + o.at(1)) // canto vivo do contorno
+      line(w, T(w.at(0) - o.at(0), s), stroke: tracejado-fino)
+      line(w, T(s, w.at(1) - o.at(1)), stroke: tracejado-fino)
+
+    }
+
+    // ============================================================
+    // Disposição horizontal: só a origem muda entre os painéis
+    // ============================================================
+    painel-circular((0, 0))
+    painel-retangular((6.4, 0))
+    painel-cruciforme((12.8, 0))
+  })
+}
+
+
+#let euro-contours() = {
+  cetz.canvas(length: 0.85cm, {
+    import cetz.draw: *
+
+    // ------------------------------------------------------------
+    // Parâmetros
+    // ------------------------------------------------------------
+    let d2 = 0.85  // afastamento 2d a partir da face da coluna
+    let cinza = rgb("#9d9d9d")
+    let fino = 0.55pt
+    let cheio = 0.9pt
+    let tracejado = (paint: black, thickness: 0.75pt, dash: "dashed")
+    let tracejado-fino = (paint: black, thickness: fino, dash: "dashed")
+    let ponto = (paint: black, thickness: fino)
+
+    // ------------------------------------------------------------
+    // Álgebra vetorial 2D
+    // ------------------------------------------------------------
+    let add(a, b) = (a.at(0) + b.at(0), a.at(1) + b.at(1))
+    let sub(a, b) = (a.at(0) - b.at(0), a.at(1) - b.at(1))
+    let mul(a, k) = (a.at(0) * k, a.at(1) * k)
+    let cross(a, b) = a.at(0) * b.at(1) - a.at(1) * b.at(0)
+    let dot(a, b) = a.at(0) * b.at(0) + a.at(1) * b.at(1)
+    let norm(a) = {
+      let l = calc.sqrt(dot(a, a))
+      (a.at(0) / l, a.at(1) / l)
+    }
+
+    // ------------------------------------------------------------
+    // Acessórios
+    // ------------------------------------------------------------
+    let seta(a, b, escala: 0.45) = line(
+      a, b, mark: (end: "triangle", fill: black, scale: escala), stroke: ponto)
+    let cota(a, b) = { seta(a, b); seta(b, a) }
+    let extensao(a, b) = line(a, b, stroke: ponto)
+    let legenda(pos, body, size: 11pt) = content(pos, text(size: size)[#body])
+
+    // Seção cruciforme: braços 2L × 2s (polígono anti-horário)
+    let tshape(L, s) = (
+      (-s, s), (-L, s), (-L, -s), (-s, -s),
+      (-s, -L), (s, -L), (s, -s), (L, -s), (L, s), (s, s),
+    )
+
+    // ============================================================
+    // (a) Seção circular → contorno concêntrico
+    // o = origem do painel; T(x, y) desloca o ponto para o painel
+    // ============================================================
+    let painel-circular(o) = {
+      let T(x, y) = (x + o.at(0), y + o.at(1))
+      let r = 0.8
+      circle(T(0, 0), radius: r + d2, stroke: tracejado)
+      circle(T(0, 0), radius: r, fill: cinza, stroke: cheio)
+
+      extensao(T(r, 1.55), T(r, 2.4))
+      extensao(T(r + d2, 1.55), T(r + d2, 2.4))
+      cota(T(r, 2.28), T(r + d2, 2.28))
+      legenda(T(r + d2 / 2, 2.7), $2d$)
+
+      seta(T(r + d2, 0), T(r + d2 + .75, 0))
+      legenda(T(r + d2 + 1.1, 0), $u_1$)
+    }
+
+    // ============================================================
+    // (b) Seção retangular → contorno de cantos arredondados
+    // ============================================================
+    let painel-retangular(o) = {
+      let T(x, y) = (x + o.at(0), y + o.at(1))
+      let a = 1.0   // meia-largura da coluna
+      let b = 0.65  // meia-altura
+      rect(T(-a, -b), T(a, b), fill: cinza, stroke: cheio)
+      rect(T(-a - d2, -b - d2), T(a + d2, b + d2), radius: d2, stroke: tracejado)
+
+      extensao(T(a, b + 0.12), T(a, 2.1))
+      extensao(T(a + d2, b + d2 + 0.08), T(a + d2, 2.1))
+      cota(T(a, 1.98), T(a + d2, 1.98))
+      legenda(T(a + d2 / 2, 2.35), $2d$)
+
+      seta(T(2.35, .45), T(a + d2, 0.45))
+      legenda(T(2.7, .45), $u_1$)
+      extensao(T(-a,b + d2), T(-a - 1.2*d2, b+ d2))
+      extensao(T(-a,-b - d2), T(-a - 1.2*d2, -b - d2))
+      cota(T(-a -1.2*d2, b + d2), T(-a - 1.2*d2, -b - d2))
+      legenda(T(-a - 1.5*d2, 0), [$b_1$])
+
+      extensao(T(-a - d2,-b ), T(-a - d2, -b - 1.4*d2))
+      extensao(T(a + d2,-b ), T(a + d2, -b - 1.4*d2))
+      cota(T(-a - d2, -b - 1.3*d2), T(a + d2, -b - 1.3*d2))
+      legenda(T(0, -b - 1.6*d2), [$b_2$])
+
+    }
+
+    // ============================================================
+    // (c) Seção cruciforme → retas e arcos alternados
+    // ============================================================
+    let painel-tforme(o) = {
+      let T(x, y) = (x + o.at(0), y + o.at(1))
+      let L = 1.4   // meio-comprimento dos braços
+      let s = 0.4   // meia-espessura dos braços
+      let pts = tshape(L, s)
+
+      line(..pts.map(pt => add(pt, o)), close: true, fill: cinza, stroke: cheio)
+
+      let t = .8
+      //drawing straight lines
+      for (pt0, pt1) in (
+        ((-L, s + t), (L, s + t)),
+        ((L+t,- s), (L+t,+ s)),
+        ((-L - t,- s), (-L - t,+ s)),
+        ((-s,- L - t), (+s , - L - t )),
+        ((L + t / calc.sqrt(2), - s - t / calc.sqrt(2)), (s + t / calc.sqrt(2), - L - t / calc.sqrt(2))),
+        ((- L - t / calc.sqrt(2), - s - t / calc.sqrt(2)), (- s - t / calc.sqrt(2), - L - t / calc.sqrt(2))),
+      ) {
+        line(add(pt0,o), add(pt1,o), stroke: tracejado)
+      }
+
+      for (c, start, delta) in (
+         ((L+t, s), 0deg, 90deg),
+         ((L+t, -s), 0deg, -45deg),
+         ((s, -L - t), -90deg, +45deg),
+         ((-s, -L - t), -90deg, -45deg),
+         ((-L - t , -s ), 180deg, 45deg),
+         ((-L - t , +s ), 180deg, -90deg),
+       ) {
+         arc(add(o, c ), radius: t, start: start, delta: delta, stroke: tracejado)
+       }
+
+      seta(T(2.4, -0.6), T(L + d2, -0.3))
+      legenda(T(2.7, -0.7), $u_1$)
+
+
+
+      line(T(-L, - s), T(-s,-L), stroke: tracejado)
+      cota(T((-L - s)/2, (-L - s)/2), T((-L - s)/2 - t * calc.cos(45deg),(-L - s)/2 - t * calc.sin(45deg)))
+      legenda(T((-L - s)/2, (-L - s)/2 - t*.75), [$2d$])
+
+
+    }
+
+    // ============================================================
+    // Disposição horizontal: só a origem muda entre os painéis
+    // ============================================================
+    painel-circular((0, 0))
+    painel-retangular((6.4, 0))
+    painel-tforme((12.8, 0))
+  })
+}
+
+
+#let aci-contours() = {
+  cetz.canvas(length: 0.85cm, {
+    import cetz.draw: *
+
+    // ------------------------------------------------------------
+    // Parâmetros
+    // ------------------------------------------------------------
+    let d2 = 0.85  // afastamento 2d a partir da face da coluna
+    let cinza = rgb("#9d9d9d")
+    let fino = 0.55pt
+    let cheio = 0.9pt
+    let tracejado = (paint: black, thickness: 0.75pt, dash: "dashed")
+    let tracejado-fino = (paint: black, thickness: fino, dash: "dashed")
+    let ponto = (paint: black, thickness: fino)
+
+    // ------------------------------------------------------------
+    // Álgebra vetorial 2D
+    // ------------------------------------------------------------
+    let add(a, b) = (a.at(0) + b.at(0), a.at(1) + b.at(1))
+    let sub(a, b) = (a.at(0) - b.at(0), a.at(1) - b.at(1))
+    let mul(a, k) = (a.at(0) * k, a.at(1) * k)
+    let cross(a, b) = a.at(0) * b.at(1) - a.at(1) * b.at(0)
+    let dot(a, b) = a.at(0) * b.at(0) + a.at(1) * b.at(1)
+    let norm(a) = {
+      let l = calc.sqrt(dot(a, a))
+      (a.at(0) / l, a.at(1) / l)
+    }
+
+    // ------------------------------------------------------------
+    // Acessórios
+    // ------------------------------------------------------------
+    let seta(a, b, escala: 0.45) = line(
+      a, b, mark: (end: "triangle", fill: black, scale: escala), stroke: ponto)
+    let cota(a, b) = { seta(a, b); seta(b, a) }
+    let extensao(a, b) = line(a, b, stroke: ponto)
+    let legenda(pos, body, size: 11pt) = content(pos, text(size: size)[#body])
+
+    // Seção cruciforme: braços 2L × 2s (polígono anti-horário)
+    let tshape(L, s) = (
+      (-s, s), (-L, s), (-L, -s), (-s, -s),
+      (-s, -L), (s, -L), (s, -s), (L, -s), (L, s), (s, s),
+    )
+
+    // ============================================================
+    // (a) Seção circular → contorno concêntrico
+    // o = origem do painel; T(x, y) desloca o ponto para o painel
+    // ============================================================
+    let painel-circular(o) = {
+      let T(x, y) = (x + o.at(0), y + o.at(1))
+      let r = 0.8
+      circle(T(0, 0), radius: r + d2, stroke: tracejado)
+      circle(T(0, 0), radius: r, fill: cinza, stroke: cheio)
+
+      extensao(T(r, 1.55), T(r, 2.4))
+      extensao(T(r + d2, 1.55), T(r + d2, 2.4))
+      cota(T(r, 2.28), T(r + d2, 2.28))
+      legenda(T(r + d2 / 2, 2.7), $d\/2$)
+
+      seta(T(-r - d2, 0), T(-r - d2 - .75, 0))
+      legenda(T(-r - d2 - 1.7, 0), align(center)[Seção Crítica \ $b_0$])
+    }
+
+    // ============================================================
+    // (b) Seção retangular → contorno de cantos arredondados
+    // ============================================================
+    let painel-retangular(o) = {
+      let T(x, y) = (x + o.at(0), y + o.at(1))
+      let a = 1.0   // meia-largura da coluna
+      let b = 1     // meia-altura
+      rect(T(-a, -b), T(a, b), fill: cinza, stroke: cheio)
+      rect(T(-a - d2, -b - d2), T(a + d2, b + d2), radius: 0, stroke: tracejado)
+
+      extensao(T(a, b + 0.12), T(a, 2.3))
+      extensao(T(a + d2, b + d2 + 0.08), T(a + d2, 2.3))
+      cota(T(a, 2.2), T(a + d2, 2.2))
+      legenda(T(a + d2 / 2, 2.65), $d\/2$)
+
+      seta(T(2.95, .45), T(a + d2, 0.45))
+      legenda(T(3.7, .45), align(center)[Seção Crítica \ $b_0$])
+      
+
+    }
+
+    
+
+    // ============================================================
+    // Disposição horizontal: só a origem muda entre os painéis
+    // ============================================================
+    painel-circular((0, 0))
+    painel-retangular((6.4, 0))
+  })
+}filename=report/conteúdo/introdução.typ
+#import "helpers.typ": todo, prose
+
+
+
+= Introdução
+
+    A falha por punção é um dos estados limites mais recorrentes em estruturas tradicionais de concreto armado, especialmente em lajes lisas. Seu comportamento é caracterizado pela concentração de cargas e reações em uma região de pequena área, em torno do pilar, que leva ao desenvolvimento de altos esforços de cisalhamento e alto risco de ruptura repentina.
+
+    Apesar disso, a adoção de lajes lisas, sistemas estruturais laminares apoiados diretamente em pilares, sem o auxílio de vigas, em estruturas cotidianas se provou um grande facilitador durante a fase de execução da obra, em função de um tempo de armação e concretagem reduzido, além da simplificação na aplicação de revestimento @Junior_2021. Essas economias provam-se suficientes para justificar a maior minuciosidade no cálculo, que prova-se muitas vezes de difícil previsibilidade. 
+
+    Uma das principais formas de se abordar o problema, portanto, está na análise numérica, tradicionalmente realizada por meio do Método dos Elementos Finitos (MEF). O MEF consiste na discretização do domínio contínuo em um conjunto de elementos interconectados por nós, sobre os quais se aplicam as equações constitutivas e as condições de contorno do problema. Essa abordagem permite aproximar a solução de problemas estruturais complexos, cujas soluções analíticas são inviáveis ou inexistentes, possibilitando a avaliação de tensões, deformações e deslocamentos em regiões críticas. No contexto da punção em lajes lisas, o MEF se destaca por permitir a análise do estado tridimensional de tensões na ligação laje-pilar e a simulação de diferentes cenários de carregamento e configurações geométricas, complementando os ensaios experimentais, que, embora fundamentais, apresentam elevado custo e limitações de escala. 
+    
+    Contudo, a precisão dos resultados numéricos está diretamente condicionada à escolha do modelo constitutivo, ao tipo de elemento finito e à qualidade da malha adotada, aspectos que serão discutidos ao longo deste trabalho.
+
+== Objetivos <sec:objetivos>
+
+  A presente pesquisa busca modelar numericamente experimentos sob efeitos de ruptura de punção por meio do Método dos Elementos Finitos, com a utilização de elementos coesivos. O objetivo central da pesquisa será analisar a eficiência do método, assim como definir parâmetros para o auxílio de simulações posteriores.
+
+  A simulação será realizada pela linguagem de programação _julia_, por meio do pacote _Serendip_. Os resultados obtidos serão diretamente comparados com as simulações realizadas por #prose(<Palhares_2022>), que utilizou o software _ABAQUS/CDPM_ para analisar o mesmo caso, assim como os resultados experimentais obtidos pelos ensaios de #prose(<Lima2021>).
+
+  Para que o objetivo central seja atingido de forma sistemática, define-se a pesquisa em cinco objetivos específicos, denominados pela @tab:resumo-objs:
+
+#figure(
+  caption: [Objetivos específicos da presente pesquisa],
+  table(
+  columns: (0.8fr, 2fr, 3fr),
+  align: (center, left, left),
+  inset: 8pt,
+  stroke: none,
+  table.hline(),
+  table.header(
+    [*Objetivo*],
+    [*Aspecto Analisado*],
+    [*Finalidade*],
+  ),
+  table.hline(),
+
+  [I],
+  [Refinamento da malha de elementos finitos],
+  [Avaliar a sensibilidade dos resultados ao tamanho dos elementos, verificando a convergência da curva carga-deslocamento, da carga de pico e do deslocamento correspondente.],table.hline(stroke: 0.8pt),
+
+  [II],
+  [Padrões de fissuração],
+  [Verificar a capacidade do modelo em reproduzir a evolução das fissuras, a localização da fissura diagonal e a geometria do tronco de punção, comparando os resultados numéricos e experimentais.],
+  table.hline(stroke: 0.8pt),
+
+  [III],
+  [Tensões na armadura],
+  [Avaliar a distribuição de tensões axiais e de aderência nas barras, verificando a representação do escoamento do aço e da perda de aderência nas proximidades do pilar.],
+  table.hline(stroke: 0.8pt),
+
+  [IV],
+  [Parâmetros do concreto],
+  [Investigar a influência da resistência à tração ($f_t$), energia de fratura ($G_F$), ângulo de atrito ($phi$) e parâmetro ($zeta$), identificando os parâmetros mais relevantes para a resposta estrutural.],
+  
+  table.hline(),
+)
+) <tab:resumo-objs>
+
+== Justificativa
+
+A ruptura por punção em lajes lisas é um fenômeno complexo, cuja previsão numérica representa um desafio devido à não linearidade do concreto e ao estado tridimensional de tensões na ligação laje-pilar. Nesse contexto, os elementos coesivos apresentam-se como uma alternativa aos modelos tradicionais de dano contínuo, permitindo representar explicitamente a formação e a propagação de fissuras, bem como o comportamento pós-ruptura. Associada à formulação de interface barra-sólido, essa abordagem também possibilita representar a interação entre armadura e concreto sem a necessidade de compatibilização das malhas @Durand_2021.
+
+Além disso, a modelagem numérica permite ampliar a investigação de diferentes configurações estruturais, reduzindo a dependência de ensaios experimentais, que apresentam custos elevados.
+
+Dessa forma, esta pesquisa busca avaliar a capacidade dos elementos coesivos de reproduzir o comportamento de lajes lisas submetidas à punção simétrica, considerando a resposta estrutural, a convergência numérica, a influência dos parâmetros constitutivos e a interação entre armadura e concreto. Espera-se contribuir para o aprimoramento da modelagem numérica e da previsão da resistência de ligações laje-pilar.filename=report/conteúdo/metodologia.typ
+
+#import "helpers.typ": todo, prose
+
+
+= Metodologia
+
+A metodologia adotada neste trabalho é organizada em quatro etapas complementares, alinhadas aos objetivos específicos. Inicialmente, realiza-se um estudo de convergência de malha, variando o tamanho base e o refinamento local na ligação laje-pilar, para definir a discretização adotada nas etapas seguintes. Na segunda etapa, comparam-se os padrões de fissuração numéricos com os observados experimentalmente. Na terceira etapa, verifica-se a distribuição de tensões na armadura e a representação do comportamento de aderência, comparando os resultados numéricos com os mapas experimentais e as leituras dos extensômetros (_strain gauges_). Finalmente, a quarta etapa consiste em uma análise de sensibilidade dos parâmetros do concreto coesivo — $f_t​$, $G_F​$, $ϕ$ e $zeta$ — sobre a carga de pico, a rigidez e o ramo de amolecimento.
+
+== Estratégia geral e etapas da pesquisa
+
+A pesquisa é organizada em quatro etapas, cada uma correspondendo a um dos objetivos específicos apresentados na @sec:objetivos. A @tab:rastreabilidade sintetiza essa correspondência, relacionando cada objetivo ao conjunto de casos simulados, às métricas de avaliação, e às entregas esperadas (figuras e tabelas) na Análise dos Resultados.
+
+#pagebreak()
+#rotate(-90deg, reflow: true)[
+  #figure(
+    caption: [Matriz de rastreabilidade entre objetivos específicos, casos simulados, métricas, e entregas.],
+    table(
+      columns: (0.4fr, 1.3fr, 1.3fr, 1.4fr, 1.3fr),
+      align: (center, left, left, left, left),
+      stroke: none,
+      inset: 6pt,
+      table.hline(),
+      table.header(
+        [*Obj.*], [Objetivo], [*Casos / variáveis*], [*Métricas*], [*Entrega*],
+      ),
+      table.hline(stroke: 0.8pt),
+
+      [I],
+      [Analisar a influência do refinamento da malha de elementos finitos na convergência das curvas carga-deslocamento.],
+      [Malhas M100-R3, M100-R5, M100-R7, M200-R3, M200-R5, M200-R7],
+      [
+        Curva carga-deslocamento,\
+        Carga de Pico $P_(max)$,\
+        Rigidez inicial $K_0$,\
+        Deslocamento de carga máxima $delta_(P_(max))$,\
+        Energia pós-pico,\
+        Tempo de processamento],
+      [Gráficos de convergência e tabela comparativa],
+      table.hline(stroke: 0.4pt),
+      
+      [II],
+      [Comparar os padrões de fissuração numéricos com os observados experimentalmente.],
+      [Modelo de referência e variantes selecionadas na etapa II],
+      [Mapas de abertura coesiva em pré-pico,pico e pós-pico;\
+      Ângulo da fissura diagonal;\
+      Geometria do tronco de punção],
+      [Mapas de fissuração e comparação com experimentos],
+      
+      table.hline(stroke: 0.4pt),
+      [III],
+      [Verificar a distribuição de tensões na armadura e a representação do comportamento de aderência.],
+      [Modelo de referência],
+      [Tensão axial e de aderência ao longo das barras;\
+      Carga de início de escoamento],
+      [Campos de tensão],
+      
+      table.hline(stroke: 0.4pt),
+      [IV],
+      [Avaliar a sensibilidade dos resultados aos parâmetros do concreto.],
+      [Variação de $f_t$, $G_F$, $phi$ e $zeta$ em torno do modelo de referência, mantida a malha escolhida na etapa I],
+      [$P_(max)$, $K_0$, $delta_(P_(max))$,\
+      Forma do ramo de amolecimento,\
+      Sensibilidade normalizada #block(breakable: false)[$S = (Delta R \/ R) \/ (Delta p \/ p)$]],
+      [Gráficos de sensibilidade e tabela de ranking],
+      table.hline(),
+    )
+  ) <tab:rastreabilidade>
+]
+
+
+A pesquisa distingue três momentos quanto ao uso dos dados:
+
++ _Calibração_: Definição do conjunto de parâmetros do modelo de referência a
+  partir das propriedades experimentais dos materiais @palhares2018 e das
+  diretrizes de #prose(<Durand_2019>) e #prose(<Durand_2021_3D>)#[;]
++ _Validação_: Comparação do modelo calibrado com os resultados experimentais
+  de #prose(label("palhares2018")) e #prose(<Lima2021>) e com a simulação numérica de #prose(<Palhares_2022>), sem novo ajuste de parâmetros;
++ _Análise de sensibilidade_: Variação sistemática de parâmetros em torno do modelo calibrado, para identificar sua influência relativa sobre a resposta estrutural.
+
+== Ferramentas computacionais utilizadas
+
+As ferramentas computacionais utilizadas neste trabalho são apresentadas a seguir, abrangendo a linguagem de programação adotada, o pacote de elementos finitos empregado, os recursos para geração de geometria e malha, a integração com bibliotecas geométricas e, por fim, as ferramentas de visualização e inspeção dos resultados.
+
+=== Linguagem de programação Julia
+
+A simulação numérica do presente trabalho é realizada inteiramente no ecossistema da linguagem Julia, uma linguagem dinâmica, de alto nível e multi-paradigma, concebida especificamente para computação científica e numérica, mas com desempenho comparável ao de linguagens estaticamente tipadas como C e Fortran @julia_docs. Seu diferencial reside na combinação de agilidade computacional, obtida por meio de compilação just-in-time (JIT) especializada e inferência de tipos, que geram código de máquina eficiente para cada combinação de tipos de argumentos, com multiple dispatch, um paradigma em que a função a ser executada é escolhida dinamicamente com base no tipo de todos os argumentos, e não apenas no receptor. Esse modelo de despacho permite que um único nome tenha implementações distintas e especializadas para diferentes assinaturas, o que apresenta o Julia como uma linguagem onde a reutilização e a extensibilidade de códigos são extremamente fáceis de serem implantadas, por permitirem novas combinações de tipos para modificar comportamentos existentes, além de permitir que pacotes independentes funcionem imediatamente à importação @Bezanson_2018.
+
+=== Pacote de elementos finitos Serendip
+
+O núcleo da análise é o Serendip, um pacote de elementos finitos escrito na linguagem de programação Julia, que permite ao usuário realizar análises bidimensionais e tridimensionais de problemas estáticos e dinâmicos, sendo atualmente mantido por Raul Durand, docente do curso de Engenharia Civil da Universidade de Brasília (UnB). Seu principal objetivo é oferecer uma plataforma versátil e objetiva para o desenvolvimento de novos algoritmos, tecnologias e modelos para o Método dos Elementos Finitos (MEF) @serendip_github.
+
+=== Geração de geometria e malha com Gmsh
+
+A geração de geometria e de malha é feita com o Gmsh, um gerador tridimensional de malhas de elementos finitos em código aberto, que busca apresentar uma ferramenta rápida, leve e simples de utilizar, com uso de entrada paramétrica e capacidades visuais flexíveis. A ferramenta é separada em quatro módulos — Geometria, Malha, Solucionador e Pós-processamento — que pode ser controlada com uma GUI (graphical user interface), linha de comando e arquivos de script. Além disso, o Gmsh disponibiliza uma API nativa para Julia, o que permite integrar a geração de malhas diretamente ao fluxo de simulação conduzido no Serendip @gmsh_docs.
+
+#figure(
+  caption: [Interface gráfica do `gmsh`. Fonte: @featool_gmsh_2017],
+  image("../figuras/gmsh_gui.webp", width: 80%)
+)
+
+=== Integração com OpenCASCADE Technology (OCCT)
+
+A integração entre essas ferramentas e o Serendip ocorre por meio das APIs disponíveis no ecossistema Julia. O Gmsh oferece uma API nativa em Julia, permitindo que a geometria e a malha sejam geradas de forma programática e importadas diretamente pelo Serendip. Já o OpenCASCADE Technology (OCCT), por ser primordialmente uma biblioteca C++, é acessado por wrappers ou bindings: no ecossistema Julia, existem iniciativas como o pacote OCCT_jll.jl, que fornece binários pré-compilados do OCCT, que podem ser acessados indiretamente por meio do Gmsh.jl, que expõe operações de geometria e fragmentação booleana do OCCT no fluxo de geração de malhas. A literatura científica relata o uso de OCCT como base para frameworks de prototipagem e inspeção de modelos CAD, evidenciando sua aplicabilidade em ferramentas de pesquisa que posteriormente podem ser integradas a diferentes ambientes de programação @slyadnev2017. Dessa forma, o Serendip pode se beneficiar de um kernel geométrico robusto sem depender de implementações nativas em Julia.
+
+=== Visualização e inspeção dos resultados com ParaView
+
+Por fim, a visualização e a inspeção dos resultados de simulação são realizadas no ParaView, uma aplicação de código aberto, multiplataforma e escalável para análise e visualização de dados científicos @paraview_readme, desenvolvida pela Kitware em colaboração com laboratórios como Los Alamos e Sandia, e construída sobre o Visualization Toolkit (VTK) como motor de processamento e renderização. No contexto de arquivos VTU — o formato XML de grade não estruturada do VTK —, o ParaView oferece suporte nativo por meio do XML Unstructured Grid Reader, que lê a extensão padrão .vtu e também séries de arquivos, permitindo carregar geometrias e campos de dados associados (pontos e células) para visualização direta. Na prática científica, isso faz do ParaView a ferramenta padrão para abrir e inspecionar resultados de simulação salvos em .vtu, frequentemente citado como o software de visualização recomendado para esse formato @ahrens2005.
+
+#figure(
+  caption: [Interface gráfica do `ParaView`, ilustrando a visualização de uma armadura e de resultados de simulação a título exemplificativo, sem relação com os resultados obtidos neste trabalho.],
+  image("../figuras/paraview_gui.jpg", width: 80%)
+)
+
+== Objeto de estudo
+
+O objeto de estudo é a laje lisa de referência ensaiada por #prose(<palhares2018>) e posteriormente modelada numericamente por #prose(<Palhares_2022>). Trata-se de uma laje quadrada de $2500 times 2500$ mm em planta, com espessura de $180$ mm, apoiada sobre um pilar central de seção quadrada $300 times 300$ mm. O pilar se estende $800$ mm acima e $600$ mm abaixo da laje, conforme as condições do ensaio original.
+
+A armadura de flexão é composta por barras de $16$ mm de diâmetro na face tracionada (inferior) e $10$ mm na face comprimida (superior), espaçadas a $155$ mm em ambas as direções ortogonais, resultando em uma taxa de armadura $rho approx 0.92 percent$. O cobrimento adotado é de $20$ mm. Nas bordas livres, ganchos em "U" de $16$ mm ancoram a armadura superior, impedindo o escorregamento excessivo. A laje não possui armadura de cisalhamento — condição intencional, para isolar o comportamento da punção pura.
+
+O carregamento é aplicado, na simulação, por oito placas de aço de $100 times 100 times 20$ mm, dispostas simetricamente em torno do pilar a uma distância radial de $1124$ mm do centro. No modelo numérico, aproveita-se a simetria dupla da geometria e do carregamento: apenas um quarto da laje é discretizado, com condições de contorno de simetria nos planos $x = 0$ e $y = 0$.
+
+#figure(
+  image("../figuras/geometria_base.pdf", width: 80%),
+  caption: [Geometria do modelo numérico: quarto de laje com pilar central (cinza escuro) e placas de carregamento (cinza claro).]
+) <fig_geometria>
+
+As armaduras foram distribuidas de acordo com o projeto. As barras de reforço de toda a estrutura foram modeladas como treliças no modelo de elementos finitos. 
+
+
+#import "@preview/cetz:0.5.1"
+#figure(
+  grid(
+    columns: (1fr, 0.65fr),
+    gutter: 1em,
+
+    // Left: reinforcement figure
+    image("../figuras/bars.pdf", width: 100%),
+
+    // Right: legend
+    cetz.canvas(length: 1cm, {
+      import cetz.draw: *
+
+      let colors = (
+        (rgb("#E67E00"), [Reforço superior $phi.alt 16$]),
+        (rgb("#B41E2D"), [Reforço inferior $phi.alt 10$]),
+        (rgb("#00734B"), [Ganchos em U $phi.alt 16$]),
+        (rgb("#005AAA"), [Reforço de Coluna $phi.alt 16$]),
+      )
+
+      content((0, 0), [
+        *Legenda*
+      ], anchor: "west")
+
+      for i in range(colors.len()) {
+        let (color, label) = colors.at(i)
+        let y = -1.0 - i * 0.6
+
+        line(
+          (0, y),
+          (0.8, y),
+          stroke: (paint: color, thickness: 2pt)
+        )
+
+        content(
+          (1.1, y),
+          label,
+          anchor: "west"
+        )
+      }
+    })
+  ),
+  caption: [Layout do reforço estrutural],
+)
+
+== Geração de malha e elementos coesivos
+
+A malha é gerada no `GeoModel` do `Serendip`, que utiliza funções base das bibliotecas `Gmsh.jl` e `OpenCASCADE`, a partir de uma descrição geométrica em blocos e de caminhos de armadura. Realiza-se aqui uma investigação paramétrica restrita a duas variáveis:
+
+- Tamanho base do elemento, $s$;
+- Tamanho do elemento na zona de refino, na região de ruptura laje-pilar, $s_r$.
+
+Adotam-se inicialmente $s in {100, 200} "mm"$ e $s_r in {s\/3, s\/5, s\/7}$. Assim, o refino local acompanha o tamanho base e evita que a comparação entre casos misture efeitos de tamanho global e tamanho local. A zona refinada é centrada em $[0, 0, h/2]$ e se estende por $2h$ na vertical, onde $h$ é a espessura da laje. Esse refino é essencial para capturar o gradiente de tensões na região onde o cone de punção se forma.
+
+Após a geração da malha de volume, os elementos coesivos são inseridos entre todos os elementos de volume adjacentes. Conforme a @sec_cohesive_3d, o modelo de #prose(<Durand_2021_3D>) adota uma abordagem discreta para a fratura: os elementos coesivos têm espessura nula e representam a interface potencial entre dois elementos de volume. A fissura só se desenvolve onde o estado de tensões atinge o critério de escoamento do modelo constitutivo coesivo, de modo que a localização da fissura é determinada pela física do problema, não pela topologia da malha. O caso final será escolhido pela melhor relação entre precisão dos resultados — carga de pico, rigidez inicial, queda pós-pico e formação do cone de punção — e tempo de processamento, e não simplesmente pela malha mais refinada.
+
+#figure(
+  caption: [Casos de Malhas propostas para o estudo.],
+  table(
+    columns: (1fr, .5fr, .5fr, .5fr),
+    align: (center, center, center, center, center),
+    stroke: none,
+    table.hline(),
+    table.header(
+      [Caso],
+      [$s$ (mm)],
+      [$s_r$ (mm)],
+      [Número de Nós],
+    ),
+    table.hline(stroke: 0.8pt),
+    [M100-R3], [100], [$s\/3 = 33.3$], [$approx 33k$],
+    [M100-R5], [100], [$s\/5 = 20.0$], [$approx 43k$],
+    [M100-R7], [100], [$s\/7 = 14.3$], [$approx 54k$],
+    table.hline(stroke: 0.6pt),
+    [M200-R3], [200], [$s\/3 = 66.7$], [9057],
+    [M200-R5], [200], [$s\/5 = 40.0$], [10401],
+    [M200-R7], [200], [$s\/7 = 28.6$], [12947],
+    table.hline(),
+  )
+)
+
+#figure(
+  image("../figuras/M200R7.pdf", width: 80%),
+  caption: [Malha M200-R7 com refinamento na ligação laje-pilar e inserção de elementos coesivos.]
+) <fig_malha>
+
+== Modelos constitutivos
+
+A escolha dos modelos constitutivos adotados na simulação busca representar o comportamento dos materiais, evitando redundâncias numéricas. A filosofia central do modelo de #prose(<Durand_2021_3D>) é concentrar toda a não linearidade do concreto nos elementos coesivos. Dessa forma, o volume de concreto atua apenas transmitindo tensões entre fissuras. Essa separação evita a dupla contagem de não linearidade que ocorreria ao se combinar um modelo de dano contínuo no volume com elementos coesivos na interface. Os modelos e suas respectivas propriedades são detalhados a seguir.
+
+#let Ec = 21.551
+#let nu = 0.2
+#let ft = 1.8
+#let GF = 0.134
+#let alpha_c = 5
+
+#let Es1 = 196.9
+#let fy1 = 549
+#let Es2 = 126.6
+#let fy2 = 515
+
+#let Eplate = 900
+
+#let taumax = 13.7
+#let taures = 5.5
+#let s1 = 1
+#let s2 = 1.1
+#let s3 = 16
+#let alpha_aco = 0.58
+
+=== Concreto (Comportamento Volumétrico)
+
+O volume (_bulk_) de concreto é modelado como elástico linear. Essa escolha segue as recomendações apresentadas por #prose(<Durand_2019>) e #prose(<Durand_2021_3D>), na qual a degradação do material e a propagação de fissuras são tratadas exclusivamente pelos elementos coesivos inseridos nas interfaces. Essa abordagem também é observada em #prose(<Gudzulic_2025>). Deste modo, como o problema é predominantemente dominado pela flexão e cisalhamento, assume-se a hipótese que a linearidade do concreto não teria efeito considerável no resultado global. Assim, o volume permanece íntegro e sua resposta mecânica depende apenas do módulo de elasticidade e do coeficiente de Poisson.
+
+#figure(placement: none,
+  caption: [Propriedades do concreto de volume.],
+  align(center)[
+    #table(
+      columns: (3),
+      align: (center, center, center),
+      stroke: none,
+      table.hline(),
+      table.header([*Parâmetro*], [*Símbolo*], [*Valor*]),
+      table.hline(stroke: 0.8pt),
+      [Módulo de elasticidade], [$E_c$], [$#Ec$ GPa],
+      [Coeficiente de Poisson], [$nu$], [$#nu$],
+      table.hline(),
+    )
+  ]
+)<tab_conc_vol>
+
+=== Concreto (Elementos de Interface)
+Os elementos coesivos utilizam o critério de Mohr-Coulomb para governar a abertura e o deslizamento das fissuras. Os parâmetros foram calibrados seguindo as diretrizes de #prose(<Durand_2019>) e #prose(<Durand_2021_3D>). Adota-se a resistência à tração ($f_t$) e a energia de fratura ($G_F$). A tangente do ângulo de atrito, $tan(55 °)$, é consistente com a faixa experimental de 54° a 57° reportada pelos autores. Por fim, o parâmetro $zeta$ controla os deslocamentos elásticos relativos na interface.
+
+#figure(placement: none,
+  caption: [Propriedades do concreto coesivo.],
+  align(center)[
+    #table(
+      columns: (3),
+      align: (center, center, center),
+      stroke: none,
+      table.hline(),
+      table.header([*Parâmetro*], [*Símbolo*], [*Valor*]),
+      table.hline(stroke: 0.8pt),
+      [Resistência à tração], [$f_t$], [$#ft$ MPa],
+      [Energia de fratura], [$G_F$], [$#GF$ kN/m],
+      [Tangente do ângulo de atrito], [$tan(55°)$], [$approx 1.43$],
+      [Fator de deslocamento elástico], [$zeta$], [$#alpha_c$],
+      table.hline(),
+    )
+  ]
+)<tab_conc_coes>
+
+=== Armadura
+Para as barras de aço, adota-se o critério de Von Mises com elastoplasticidade perfeita. A escolha deste modelo se deve à sua ampla validação para o escoamento de metais dúcteis e à sua simplicidade numérica. A calibração das tensões de escoamento ($f_y$) e dos módulos de elasticidade ($E_s$) foi realizada com base nos valores experimentais reportados por @palhares2018, distinguindo as armaduras de 16 mm e 10 mm.
+
+#figure(placement: none,
+  caption: [Propriedades das armaduras.],
+  align(center)[
+    #table(
+      columns: (4),
+      align: (center, center, center, center),
+      stroke: none,
+      table.hline(),
+      table.header([*Armadura*], [*Parâmetro*], [*Símbolo*], [*Valor*]),
+      table.hline(stroke: 0.8pt),
+      table.cell(rowspan: 2)[$phi.alt 16$], [Módulo de elasticidade], [$E_s$], [$#Es1$ GPa],
+      [Tensão de escoamento], [$f_y$], [$#fy1$ MPa],
+      table.hline(stroke: 0.4pt),
+      table.cell(rowspan: 2)[$phi.alt 10$], [Módulo de elasticidade], [$E_s$], [$#Es2$ GPa #footnote[
+  O módulo de elasticidade da armadura de $phi.alt 10$ ($E_s = 126.6$ GPa) foi adotado conforme o relatório experimental de @palhares2018 e deve ser confrontado com valores usuais de projeto (~200 GPa) para barras de aço CA-50.
+]],
+      [Tensão de escoamento], [$f_y$], [$#fy2$ MPa],
+      table.hline(),
+    )
+  ]
+)<tab_armadura>
+
+
+=== Placa de carga
+A placa de carga foi modelada como elástica linear com um módulo de elasticidade artificialmente elevado. O objetivo desta escolha é fazer com que a placa se comporte como um corpo rígido, garantindo que a carga aplicada seja distribuída de forma perfeitamente uniforme sobre a superfície do concreto, sem deformações locais significativas que pudessem distorcer os resultados.
+
+#figure(placement: none,
+  caption: [Propriedades da placa de carga.],
+  align(center)[
+    #table(
+      columns: (3),
+      align: (center, center, center),
+      stroke: none,
+      table.hline(),
+      table.header([*Parâmetro*], [*Símbolo*], [*Valor*]),
+      table.hline(stroke: 0.8pt),
+      [Módulo de elasticidade], [$E$], [$#Eplate$ GPa],
+      table.hline(),
+    )
+  ]
+)<tab_placa>
+
+=== Interface aço-concreto
+A interação entre a armadura e o concreto é descrita pelo modelo _CEB bond-slip_ (aderência-deslizamento). Este modelo é escolhido por capturar com precisão as fases de aderência e permitir a recuperação das tensões de aderência ao longo do comprimento de ancoragem. Os parâmetros adotados buscam representar o comportamento de barras nervuradas em condições normais de ancoragem, conforme implementado no pacote Serendip.
+
+#figure(placement: none,
+  caption: [Propriedades da interface aço-concreto (CEB bond-slip).],
+  align(center)[
+    #table(
+      columns: (3),
+      align: (center, center, center),
+      stroke: none,
+      table.hline(),
+      table.header([*Parâmetro*], [*Símbolo*], [*Valor*]),
+      table.hline(stroke: 0.8pt),
+      [Tensão máxima de aderência], [$tau_(b max)$], [$#taumax$ MPa],
+      [Tensão residual de aderência], [$tau_(b f)$], [$#taures$ MPa],
+      [Deslizamento inicial], [$s_1$], [$#s1$ mm],
+      [Deslizamento de pico], [$s_2$], [$#s2$ mm],
+      [Deslizamento residual], [$s_3$], [$#s3$ mm],
+      [Fator de forma], [$alpha$], [$#alpha_aco$],
+      table.hline(),
+    )
+  ]
+)<tab_bond_slip>
+
+
+== Condições de contorno e carregamento
+
+As condições de contorno refletem as condições do ensaio experimental, aplicadas na placas de carregamento, e a simetria do modelo, com deslocamento vertical e paralelo ao eixo de simetria livres. A @fig:cc apresenta as condições de contorno para a geometria apresentada, enquanto a @tab:cc as descreve.
+
+#import "helpers.typ": bc-figure
+#figure(
+  caption: [Condições de contorno aplicadas no modelo numérico],
+  bc-figure(0.006cm)
+)<fig:cc>
+
+
+
+#figure(placement: none,
+  caption: [Condições de contorno e carregamento adotados na simulação.],
+  align(center)[
+    #table(
+      columns: (3),
+      align: (center, center, left),
+      stroke: none,
+      table.hline(),
+      table.header(
+        [*Região*], [*Condição*], [*Descrição*]
+      ),
+      table.hline(stroke: 0.8pt),
+      
+      [Base do pilar], [$u_x = u_y = u_z = 0$], [Apoio fixo, correspondente à fixação do pilar na mesa de ensaio],
+      [Topo do pilar ], [$u_x = u_y = 0" "$#footnote[Diferentemente de #prose(<Palhares_2022>), escolheu-se não fixar o topo do pilar em $u_z = 0$ para melhor representar as condições de ensaio. Porém, não se espera que esse fator altere o resultado consideravelmente.]], [Restrição lateral, correspondente ao quadro metálico de reação do ensaio],
+      [Planos de simetria], [$u_x = 0$ em $x = 0$ \ $u_y = 0$ em $y = 0$], [Restrição de deslocamento normal aos planos de corte],
+      [Placas de carregamento], [$u_z = -25$ mm \ (incremental)], [Deslocamento prescrito nos pontos de controle das placas],
+      
+      table.hline(),
+    )
+  ]
+)<tab:cc>
+
+Optou-se por controle de deslocamento nas placas de carregamento, para melhor simular os ensaios realizados por #prose(<palhares2018>) e @Lima2021, com deslocamento incremental de $25$ mm é suficiente para levar a laje à ruptura e capturar o ramo descendente. Diferentemente das simulações realizadas por #prose(<Palhares_2022>).
+
+== Procedimento de Análise Numérica
+A análise não linear é conduzida por controle de deslocamento, com deslocamento vertical prescrito de $u_z = -25$ mm nos pontos de controle das placas de carregamento, subdividido em $100$ incrementos, com saída de resultados a cada $2$ incrementos (total de $50$ quadros). O processo iterativo adota tolerância de convergência de $1$ kN (equivalente a $ approx 0,2%$ de $P_(max",exp")$) e controle automático de incremento, fator praticamente necessário para convergência do modelo, de modo que o passo é reduzido caso a convergência não seja atingida dentro do número máximo de iterações e ampliado nas fases de resposta suave. Esses parâmetros foram mantidos idênticos em todas as simulações, de modo que a comparação entre casos reflita apenas a variação das grandezas em estudo.
+
+No processo de iteração do MEF, aplica-se um processo de reaplicação da carga $R(u) = f_"ext" - f_"int"$, reduzindo o desvio da curva de equilíbrio. Esse processo é feito ao longo de um `span` de iterações, para não afetar bruscamente o resultado.
+
+
+== Pós-processamento
+
+O pós-processamento da análise numérica é organizado em três etapas complementares: 
++ Extração e organização dos dados de saída gerados pelo Serendip;
++ Visualização tridimensional dos campos de deslocamento, tensão e dano no ParaView; 
++ Visualização qualitativa do padrão de fissuras, comparação do ângulo do cone de punção com os resultados experimentais e numéricos.
++ Geração dos gráficos de comparação com os resultados experimentais de #prose(<palhares2018>) e #prose(<Lima2021>), além dos resultados numéricos obtidos por #prose(<Palhares_2022>).
+
+= Resultados esperados
+
+Os resultados esperados são organizados segundo os quatro objetivos e se apoiam nos ensaios de #prose(<palhares2018>) e #prose(<Lima2021>), nas simulações de #prose(<Palhares_2022>) e nas diretrizes de modelagem coesiva de #prose(<Durand_2019>) e #prose(<Durand_2021_3D>). Eventuais desvios serão discutidos na Análise dos Resultados. A @tab:resumo-esp sintetiza as expectativas ao final da seção.
+
+== Convergência de malha
+
+Espera-se que a rigidez inicial $K_0$ se mostre pouco sensível ao refinamento, uma vez que, na fase elástica, a resposta é governada pelo concreto de volume e pela armadura, cujos elementos apresentam convergência mais rápida do que os elementos coesivos. Espera-se que a carga de pico $P_(max)$ estabilize a partir de determinado refinamento, mas que o deslocamento de pico $delta_(P_(max))$, o ramo de amolecimento e a energia pós-pico permaneçam sensíveis a refinamentos adicionais, comportamento consistente com a literatura de modelos coesivos. A presença do comprimento representativo $h$ no modelo de @Durand_2021_3D deve reduzir, mas não eliminar, essa dependência.
+
+Em termos práticos, espera-se que os casos M200 apresentem custo computacional substancialmente menor, porém com variação do formato das fissuras, isto é, formação de fissuras menos "lineares", enquanto os casos M100 apresentem maior estabilidade nesse quesito. A escolha final deverá recair sobre a malha que concilie convergência das métricas da curva e custo computacional, com preferência pela malha mais grosseira que atenda às tolerâncias.
+
+
+
+== Padrões de fissuração
+
+Espera-se que o modelo coesivo reproduza a sequência de fissuração observada
+experimentalmente: fissuras radiais de flexão na face tracionada, seguidas
+de fissuras circunferenciais e, por fim, da fissura diagonal que define o
+tronco de punção. Diferentemente da abordagem contínua de @Palhares_2022,
+que representa o dano de forma distribuída, espera-se que o modelo coesivo
+capture a fissura diagonal como descontinuidade explícita, permitindo
+identificar sua localização, orientação e extensão.
+
+Espera-se que o ângulo do tronco de punção se situe na faixa tipicamente
+observada em lajes lisas sem armadura de cisalhamento (aproximadamente
+$25 degree$ a $45 degree$ em relação à face inferior da laje), e que a
+geometria do cone formado numericamente seja comparável à observada nos
+ensaios de @palhares2018 e @Lima2021. Espera-se, ainda, que a comparação
+com os mapas de @Palhares_2022 evidencie a vantagem do modelo coesivo em
+representar a descontinuidade, ainda que a resposta global seja semelhante.
+
+== Tensões na armadura
+Espera-se que o modelo capture o escoamento da armadura de flexão nas regiões próximas ao pilar, consistente com o comportamento observado nos ensaios de @palhares2018, em que a armadura inferior atinge o escoamento antes da ruptura por punção. Espera-se que os campos de tensão de aderência ao longo das barras apresentem concentração nas proximidades do pilar, compatível com o efeito de ancoragem e com o efeito pino, e que a perda de aderência se manifeste nas regiões onde a fissuração radial é mais intensa.
+
+A comparação com as leituras dos (_strain gauges_) deverá indicar se o modelo reproduz qualitativamente a distribuição de tensões axiais, ainda que quantitativamente possa haver desvios decorrentes da idealização da interface aço-concreto. Espera-se, também, concordância qualitativa com os resultados de #prose(<Palhares_2022>), que utilizou modelo de aderência equivalente no ABAQUS.
+
+== Sensibilidade dos parâmetros do concreto
+
+Espera-se que $f_t$ e $G_F$ exerçam influência dominante sobre a resposta, com $f_t$ controlando o início da fissuração e não-linearidade da análise, por determinar o início da fissuração e $G_F$ controlando o ramo de amolecimento e a energia pós-pico. Espera-se que o ângulo de atrito $phi$ apresente influência secundária sobre $P_(max)$, com efeito mais perceptível no modo misto, em que a componente de atrito contribui para a transmissão de esforços na interface coesiva. Espera-se, por fim, que $zeta$ apresente influência na rigidez inicial do problema, atuando sobretudo nos deslocamentos elásticos relativos na interface'. Assim, expectativa é que $f_t$ apresente os impactos significativos nos resultados, seguido por $G_F$, $phi$ e então, $zeta$, com $G_F$ assumindo a liderança quando se considera a energia pós-pico. Os parâmetros identificados como dominantes deverão ser objeto de calibração cuidadosa na etapa de validação; os demais podem ser fixados nos valores de referência sem prejuízo significativo.
+
+== Síntese
+
+A @tab:resumo-esp sintetiza as expectativas por objetivo, com uma indicação
+do grau de confiança e da base principal de cada hipótese.
+
+#figure(
+  caption: [Síntese dos resultados esperados por objetivo específico.],
+  table(
+    columns: (0.3fr, 2fr, 1.6fr),
+    align: (center, left, center, left),
+    stroke: none,
+    inset: 6pt,
+    table.hline(),
+    table.header(
+      [*Obj.*], [*Resultado esperado*], [*Base principal*],
+    ),
+    table.hline(stroke: 0.8pt),
+
+    [I],
+    [$K_0$ pouco sensível ao refinamento; $P_(max)$ estável a partir de R5, em ambos os casos; pós-pico e energia sensíveis ao refinamento],
+    [Teoria de modelos coesivos; @Durand_2021_3D],
+
+    table.hline(stroke: 0.4pt),
+
+    [II],
+    [Fissura diagonal explícita, com ângulo entre $25 degree$ e
+     $45 degree$; sequência de fissuração coerente com os ensaios],
+    [@palhares2018; @Lima2021; @Palhares_2022],
+    table.hline(stroke: 0.4pt),
+
+    [III],
+    [Escoamento da armadura próximo ao pilar; concentração de aderência;
+     perda de aderência em regiões fissuradas],
+    [@palhares2018; @Palhares_2022],
+
+    table.hline(stroke: 0.4pt),
+
+    [IV],
+    [$f_t$ e $G_F$ dominantes; $phi$ secundário; $ζ$ de baixa
+     influência sobre a resposta global],
+    [@Durand_2019; @Durand_2021_3D],
+    
+    table.hline(),
+  )
+) <tab:resumo-esp>
+
+== Limitações esperadas
+
+
+Entre as limitações reconhecidas do modelo, adota-se comportamento volumétrico simplificado em compressão, cujo efeito esperado é mínimo, e considera-se o concreto como homogêneo e isotrópico, hipótese clássica e inerente ao MEF. A fissuração é restrita aos elementos coesivos, de modo que o volume permanece contínuo e sem dano distribuído, enquanto as armaduras são representadas por elementos de barra, sem consideração explícita do efeito de pino; alternativamente, elementos de viga poderiam ser empregados para capturar esse mecanismo, sob o risco de possível aumento articial da rigidez.
+
+Do ponto de vista constitutivo e paramétrico, o modelo fib adotado é simplificado e não considera a variação das tensões confinantes, aspecto que pode ter impacto mais relevante na resposta. Além disso, os parâmetros sugeridos são provenientes de ensaios sem confinamento, já no concreto, a resistência à tração e demais variáveis foram obtidas da literatura, e não de calibração específica para o caso em estudo.filename=report/conteúdo/redação.typ
+filename=report/conteúdo/revisão.typ
+// #import "/utils/todo.typ": TODO
+#import "helpers.typ": todo, prose
+= Revisão bibliográfica
+
+O presente capítulo apresenta uma revisão atualizada do contexto atual da engenharia estrutural no que se refere à punção de lajes lisas. Depois, será apresentada uma introdução básica ao método dos elementos finitos, focada em aspectos interessantes para o caso simulado. Então, serão observados os modelos matemáticos utilizados na simulação. Por fim, será observado o estado da arte na simulação numérica e experimental de punção.
+
+
+== Punção em Lajes Lisas
+
+As lajes lisas são sistemas estruturais laminares apoiados exclusivamente por pilares. O acúmulo de esforços e tensões, especialmente em torno da conexão laje-pilar, causa uma região de grande potencial de ruptura. De acordo com #prose(<melges1995>), o acúmulo de tensões nessa região pode ser extremo a ponto da ruptura ocorrer antes do escoamento do aço, caracterizando uma ruptura frágil. 
+
+Apesar disso, a conveniência na sua execução justifica seu uso, especialmente em função da: supressão de vigas, que simplifica a execução em obra do concreto armado, obtendo-se uma execução mais ágil do projeto, redução de formas, além da economia de materiais e mão de obra; redução do pé-direito, fator que aumenta o número de pavimentos a serem executados para uma mesma altura; Simplificação do projeto de ventilação, iluminação e resistência à incêndios, por diminuição dos obstáculos e assim, concentração de calor @palhares2018.
+
+A ruptura por punção é um evento potencialmente catastrófico, por ocorrer de forma frágil, sem aviso prévio, pode desencadear o colapso progressivo da estrutura, uma vez que a redistribuição de esforços resultante é direcionada a regiões que não foram dimensionadas para absorvê-la. Casos históricos incluem o colapso parcial do edifício Pipers Row Multi-Storey Car Park (Reino Unido, 1997) e do Skyline Plaza (EUA, 1973), ambos associados a falhas em ligações laje-pilar @palhares2018.
+
+#figure(
+  grid(
+    columns: 2,
+    column-gutter: 1cm,
+    image("../figuras/skyline.png", height: 20%),
+    image("../figuras/wolverhampton.jpg", height: 20%),
+  ),
+  caption: [
+    Acidentes históricos de ruptura por punção em lajes lisas.
+    (a) Colapso parcial do Pipers Row Multi-Storey Car Park,
+    Wolverhampton, Reino Unido, 1997.
+    (b) Colapso do Skyline Plaza, Virgínia, EUA, 1973.
+  ]
+)
+
+
+Sob carregamento crescente, a região da ligação laje-pilar desenvolve um estado triaxial de tensões no qual a componente cisalhante predomina. Quando a resistência à tração diagonal do concreto é atingida, inicia-se a formação de uma fissura inclinada que, propagando-se da face tracionada em direção à face comprimida, delimita um sólido aproximadamente cônico ao redor do pilar — o chamado tronco de cone de punção @melges1995.
+
+A superfície de ruptura inclina-se tipicamente entre $25 degree$ e $30 degree$ em relação ao plano da laje, conforme observado experimentalmente por #prose(<regan1981>) e confirmado por #prose(<palhares2018>). A extensão horizontal dessa superfície é da ordem de $2 d$ a $3 d$, onde $d$ é a altura útil da laje.
+
+#figure(
+  image("../figuras/tronco_puncao.png", width: 70%),
+  caption: [Formação do tronco de cone de punção ao redor do pilar. @palhares2018]
+) <fig_tronco_cone>
+
+Do ponto de vista mecânico, a resistência à punção mobiliza diferentes mecanismos: a contribuição do concreto íntegro na zona comprimida, o engrenamento dos agregados nas fissuras inclinadas, o efeito de pino das barras de flexão e, quando presente, a contribuição da armadura de cisalhamento @Sacramento_2012. A falha ocorre quando a soma dessas parcelas é superada pela demanda cisalhante atuante na seção crítica.
+
+// #figure(
+//   image("../figuras/mecanismos_resistencia.png", width: 70%),
+//   caption: [Mecanismos de resistência à punção: concreto íntegro, engrenamento de agregados, efeito de pino e armadura de cisalhamento. #todo[substituir por figura própria ou adaptada de @palhares2018]]
+// ) <fig_mecanismos>
+
+=== Modos de ruptura e fissuração
+
+A fissuração de lajes lisas submetidas à punção segue uma sequência característica. As primeiras fissuras a surgir são as radiais, que partem do contorno do pilar em direção às bordas da laje; elas marcam o fim da fase elástica do comportamento e o início da não linearidade global @melges1995. Com o aumento do carregamento, o padrão radial se intensifica. Apenas nos estágios finais, imediatamente antes da ruptura, surgem as fissuras tangenciais, que delimitam o contorno do cone de punção @regan1981.
+
+// #figure(
+//   image("../figuras/fissuracao_radial_tangencial.png", width: 70%),
+//   caption: [Padrão de fissuração: fissuras radiais (fase inicial) e tangenciais (imediatamente antes da ruptura). #todo[substituir por figura própria ou adaptada de @melges1995]]
+// ) <fig_fissuracao>
+
+A depender da taxa de armadura de flexão e das condições de contorno, três modos de ruptura podem ser identificados:
+
+- Punção pura, ruptura frágil, sem escoamento da armadura de flexão, com formação clara do tronco de cone;
+- Flexo-punção, ruptura mista, em que parte da armadura de flexão escoa antes do colapso, conferindo alguma ductilidade;
+- Flexão pura, ruptura dúctil, com ampla fissuração, típica de lajes com baixa taxa de armadura de flexão.
+
+Para o caso de lajes lisas usuais, a punção pura é o modo predominante e o mais crítico, por ocorrer subitamente @Sacramento_2012.
+
+
+=== Parâmetros que influenciam na resistência à punção
+
+Diversos parâmetros governam a resistência à punção de lajes lisas, atuando de forma acoplada.
+
+A resistência à compressão do concreto $f_c$ é o primeiro deles: a capacidade resistente cresce com $f_c$, mas a relação não é linear — formulações normativas adotam proporcionalidade com $f_c^(1\/3)$ (EN 1992-1-1:2023 e ABNT NBR 6118:2026) ou com $sqrt(f_c)$ (ACI 318-25). #prose(<melges1995>) relata que a relação não linear já havia sido observada por Graf na década de 1930, sendo que a adoção da raiz quadrada tende a superestimar a influência em concretos de alta resistência. 
+
+A taxa de armadura de flexão $rho$ controla a abertura das fissuras de flexão: quanto maior $rho$, menor a abertura, o que melhora o engrenamento dos agregados e o efeito de pino, elevando a capacidade resistente @regan1981. 
+
+A geometria e dimensão do pilar determinam a distribuição de tensões na ligação: pilares circulares apresentam resistência cerca de $15 percent$ superior à de pilares quadrados de área equivalente, em razão da concentração de tensões nos cantos dos pilares retangulares @regan1981, e pilares alongados (relação entre lados maior que $2$) produzem ruptura mais abrupta, com cone de punção menor e menor resistência @melges1995.
+
+  O efeito de escala (_size effect_) é outro fator central: a resistência nominal ao cisalhamento diminui com o aumento da altura útil, uma vez que lajes mais espessas apresentam maior heterogeneidade do concreto e menor eficiência da armadura de flexão no controle da abertura de fissuras ao longo de toda a seção fissurada @melges1995. Esse efeito é incorporado nas formulações normativas por coeficientes que majoram a resistência para lajes de menor altura útil @cen_en1992_2023 @abnt_nbr6118_2026. 
+
+Por fim, a armadura de cisalhamento é a forma mais eficiente de elevar a resistência à punção, uma vez que as demais alternativas — aumento da seção do pilar, da espessura da laje, da taxa de armadura de flexão ou da resistência do concreto — são, em geral, economicamente desfavoráveis ou arquitetonicamente indesejáveis @palhares2018. Diferentes tipos já foram investigados (estribos fechados, estribos abertos, estribos inclinados, barras dobradas e conectores tipo pino), sendo os estribos fechados e os _studs_ os mais utilizados na prática; a eficiência da armadura depende diretamente das condições de ancoragem na armadura de flexão @palhares2018 @Lima2021.
+
+=== Dimensionamento normativo
+
+O dimensionamento à punção é tratado de forma distinta pelas três principais normas de projeto de estruturas de concreto: a ABNT NBR 6118:2023, o Eurocode 2 (EN 1992-1-1:2023) e o ACI 318-25. Embora compartilhem o conceito de superfície de controle, um perímetro crítico ao redor do pilar onde a tensão cisalhante atuante é comparada a uma resistência, as normas diferem na localização desse perímetro, nas expressões de resistência e no tratamento da armadura de cisalhamento. Esta seção apresenta os critérios de cada norma, com destaque para as revisões recentes.
+
+A ABNT NBR 6118:2023 trata o dimensionamento à punção na _Seção 19.5_. O modelo verifica a tensão cisalhante em até três contornos críticos, definidos no entorno da força concentrada:
+
+- Contorno C: o próprio perímetro do pilar. Verifica-se, de forma indireta, a compressão diagonal do concreto, por meio da tensão cisalhante atuante $tau_(S d)$ comparada à resistência $tau_(R d 2)$:
+
+$
+tau_(S d) <= tau_(R d 2) = 0.27 alpha_v f_(c d)
+$
+
+Para $alpha_v = 1 - f_(c k)\/250$, onde $f_(c k)$ é a resistência característica do concreto.
+
+- Contorno C': afastado $2d$ da face do pilar. Verifica-se a tração diagonal, associada à resistência do concreto à punção. A resistência é dada por:
+
+$
+tau_(R d 1) = 0.13 (1 + sqrt(20\/d)) (100 rho f_(c k))^(1\/3)
+$
+
+onde $rho$ é a taxa geométrica de armadura de flexão aderente.
+
+- Contorno C'': afastado $2d$ da última camada de armadura de cisalhamento. Verifica-se apenas quando há armadura transversal, para garantir que a ruína não ocorra fora da região armada. Nota-se que em casos onde a estabilidade global da estrutura depende da resistência da laje à punção, a armadura será obrigatória.
+#import "helpers.typ": abnt-contours
+#figure(
+  abnt-contours(),
+  caption: [Contornos críticos C e C' segundo a ABNT NBR 6118:2023.]
+) <fig_nbr_contornos>
+
+Quando a resistência no contorno C' é insuficiente, a norma permite o uso de armadura de cisalhamento. Nesse caso, a resistência é acrescida da parcela contribuída pela armadura, e a tensão resistente $tau_(R d 3)$ passa a incluir um termo proporcional a $(A_(s w) f_(y w d)) / (u_1 d)$, onde $A_(s w)$ é a área da armadura por camada, $f_(y w d)$ é a resistência de cálculo da armadura (limitada a 300 MPa para conectores e 250 MPa para estribos) e $u_1$ é o perímetro crítico.
+
+No que se refere ao Estados Limite de Serviço (ELS), o comportamento das lajes deve assegurar condições adequadas de utilização, funcionalidade e durabilidade da estrutura, considerando principalmente o controle de deformações excessivas e da fissuração. Sob ações de serviço, a laje pode apresentar regiões não fissuradas (Estádio I) e regiões fissuradas (Estádio II), conforme a intensidade e a distribuição dos momentos fletores atuantes. Essa condição influencia a rigidez à flexão da laje e, consequentemente, sua distribuição de esforços e deformações. Além disso, a fissuração por flexão nas proximidades dos pilares é um aspecto relevante na análise do comportamento da ligação laje-pilar, uma vez que pode influenciar os mecanismos de transferência de esforços e a resistência à punção.
+
+O Eurocode 2:2023 introduziu uma revisão profunda no dimensionamento à punção, substituindo as formulações empíricas da versão de 2004 por um modelo mecânico baseado na _Critical Shear Crack Theory_ (CSCT). A principal mudança geométrica é a redefinição do perímetro de controle básico: enquanto a versão de 2004 adotava $2d$ a partir da face do pilar, a versão de 2023 adota $0.5d_v$ (onde $d_v$ é a altura útil efetiva).
+
+A verificação é organizada na Seção 8.4 do código. De modo similar à norma brasileira, a resistência ao puncionamento deve ser verificada na face do pilar (perímetro $u_0$) e no perímetro de controle $u_1$ (a $0.5d_v$), e, caso haja armadura de cisalhamento, em um perímetro adicional $u_"out"$ onde a armadura já não é necessária.
+
+A resistência do concreto sem armadura, $τ_"Rd,c"$, é expressa por:
+
+$ τ_"Rd,c" = 0.6 / γ_V k_(p b) (100 ρ_l f_(c k) d_(d g) / d_v)^(1/3) <= 0.5/γ_V sqrt(f_"ck") $
+
+onde $k_"pb"$ é o coeficiente de aprimoramento do gradiente de punção ($1 <= k_"pb" <= 2.5$), $d_(d g)$ é o parâmetro que descreve a rugosidade da fissura, $rho_l$ é a taxa geométrica de armadura longitudinal de flexão, e $gamma_V$ é o coeficiente parcial de segurança para a resistência ao cisalhamento.
+#import "helpers.typ": euro-contours
+#figure(
+  euro-contours(),
+  caption: [Exemplos de Perímetro de controle básico segundo o Eurocode 2:2023 ($0.5d_v$).]
+) <fig_ec2_perimetro>
+
+Em relação ao ELS, a revisão de 2023 do Eurocode 2 (EN 1992-1-1:2023) o modelo europeu estabelece uma dependência direta entre o comportamento em serviço e a capacidade resistente última (ELU): a rotação da laje ($psi$) e o nível de deformação da armadura de flexão sob combinações de serviço governam a abertura da fissura crítica de cisalhamento no perímetro de controle a $0,5 d_v$, condicionando a eficiência do engrenamento dos agregados.
+
+Paralelemante, as verificações de ELS exigem o controle explícito da abertura de fissuras por flexão ($w_("lim")$ entre $0,2$ mm e $0,4$ mm, a depender da classe de exposição e durabilidade) e das deformações limites ($L\/250$ para aceitabilidade visual e $L\/500$ para a proteção de elementos não estruturais), avaliados por análise não linear ou tabelas de esbeltez que consideram a transição de rigidez para o Estádio II e os efeitos de enrijecimento à tração do concreto (_tension stiffening_).
+
+Em relação ao ACI 318-25, a seção crítica é definida a $d\/2$ da face do pilar ou da área carregada. A tensão cisalhante atuante $v_u$ é calculada como a força concentrada dividida por $b_0 d$, e comparada à resistência $phi v_n$, onde $phi$ é o fator de redução de resistência. Para lajes sem armadura de cisalhamento, $v_n = v_c$, se não, $v_n = v_c + v_s$.
+
+A resistência do concreto é definida pela expressão:
+
+$
+v_c = min cases(
+  4 lambda lambda_s sqrt(f_c'),
+  (2 + 4/β) lambda lambda_s sqrt(f_c'),
+  (2 + (α_s d) / b_0) lambda lambda_s sqrt(f_c'),
+)
+$
+
+onde $β$ é a razão entre as dimensões do pilar, $λ$ é o fator de concreto leve, $λ_s$ é o fator de efeito de escala (_size effect_) e $α_s$ depende da posição do pilar.
+
+#import "helpers.typ": aci-contours
+#figure(
+  caption: [Perímetro crítico $b_0$ a $d\/2$ da face do pilar segundo o ACI 318-25.],
+  aci-contours()
+)
+
+
+No que se refere ao ELS, o @aci_318_25 adota uma abordagem desacoplada e indireta para o comportamento de lajes sob punção. O código norte-americano não estabelece uma verificação direta de tensões cisalhantes por punção em nível de serviço, concentrando a análise de cisalhamento bidirecional exclusivamente no Estado Limite Último (ELU) na seção crítica supracitada. No ELS, o desempenho da laje é garantido de maneira indireta pela prescrição de espessuras mínimas empíricas ($h_("min")$), que dispensam a verificação explícita de deformações sob cargas gravitacionais usuais. Quando a espessura da laje é inferior a esse limite, exige-se o cálculo explícito das flechas imediatas e diferidas no tempo com base no momento de inércia efetivo ($I_e$), de modo que essas garantam a aceitabilidade visual e a integridade de elementos não estruturais acoplados. Adicionalmente, o controle da fissuração na região dos apoios, onde ocorrem os picos de momento negativo simultâneos às solicitações de punção, é realizado pelo detalhamento e limitação do espaçamento das armaduras longitudinais de flexão.
+
+
+Deste modo, observa-se que a ABNT NBR 6118 e o Eurocode 2 compartilham a filosofia de múltiplos contornos críticos, enquanto o ACI 318-25 adota um contorno único a $d\/2$. A revisão de 2023 do Eurocode 2 aproxima o perímetro de controle da face do pilar, tornando a verificação mais rigorosa na região de altas tensões cisalhantes, e substitui as expressões empíricas por um modelo mecânico.
+
+== Aderência Aço-Concreto
+
+A aderência entre o aço e o concreto constitui o mecanismo físico e mecânico fundamental que possibilita o funcionamento compósito das estruturas de concreto armado @Junior_2021. Sem a adequada transferência de esforços na interface entre as barras de armadura e a matriz circundante de concreto, seria impossível garantir a integridade estrutural tanto no Estado Limite de Serviço (ELS), no controle de fissuração, deformações e no fenômeno de enrijecimento à tração (_tension stiffening_), quanto no Estado Limite Último (ELU), no tocante à ancoragem de barras, emendas por trespasse e à capacidade de rotação de rótulas plásticas.
+
+A transferência de tensões de aderência ao longo do comprimento de embutimento da barra desenvolve-se por meio da ação combinada de três mecanismos principais:
+
++ Adesão Química (ou Pura): Decorre de ligações físico-químicas microscópicas formadas na interface entre os produtos de hidratação do cimento e a superfície do aço. Embora proporcione a rigidez inicial no estágio não fissurado, possui resistência bastante reduzida (da ordem de 0,1 MPa a 0,5 MPa) e degrada-se rapidamente logo aos primeiros microdeslocamentos relativos ($s &gt; 0$).
++ Atrito Friccional: Resulta da resistência ao escorregamento tangencial gerada pela rugosidade superficial do aço e pelas tensões de compressão normais que atuam perpendicularmente à interface. Essas tensões normais surgem devido à retracção do concreto ao redor da barra, além da restrição oferecida pela armadura transversal ou pelo confinamento do concreto circundante.
++ Engrenamento Mecânico (_Interlocking_): Constitui o mecanismo predominantemente responsável pela capacidade resistente em barras nervuradas. À medida que a barra sofre tração, as nervuras pressionam a matriz de concreto contra as mísulas de concreto situadas entre as saliências do aço. Essa ação gera forças inclinadas em relação ao eixo da barra, as quais possuem uma componente longitudinal (responsável pelo equilíbrio cisalhante) e uma componente radial de compressão orientada para fora. 
+
+#figure(
+  caption: [Mecanismos de transferência de esforços entre o concreto e aço. (a) Adesão química; (b) Atrito Friccional; e (c) Aderência mecânica. Fonte: @Brantschen2016],
+  image("../figuras/bond_kinds.png", width: 100%),
+)
+
+A resposta última da ligação aço-concreto é condicionada pelo modo de falha da interface, governado principalmente pelo nível de confinamento do concreto e pelas dimensões do cobrimento:
+- Ruptura por Arrancamento (_Pull-out failure_): Ocorre em seções com elevado confinamento (grande cobrimento $c/d_b$, presença de armadura transversal densa ou tensões de compressão transversais). Nesse cenário, as mísulas de concreto entre as nervuras são progressivamente cisalhadas, resultando em uma curva tensão-deslizamento dúctil com patamar de plastificação e tensão residual de atrito.
+- Ruptura por Fendilhamento (_Splitting failure_): Ocorre em elementos com reduzido cobrimento de concreto ou sem armadura transversal de confinamento. As componentes radiais de força geradas pelo engrenamento mecânico induzem tensões de tração anulares (efeito de cunha) na massa de concreto ao redor da barra @melges1995. Ao ser atingida a resistência à tração do concreto, formam-se fissuras longitudinais de fendilhamento ao longo da armadura, provocando a perda brusca e frágil da capacidade de aderência antes que o patamar de arrancamento seja alcançado @palhares2018 @Lima2021.
+
+A formulação analítica do comportamento local de aderência é comumente representada pela relação entre a tensão cisalhante de aderência ($tau_b$) e o deslizamento relativo ($s$). O #prose(<fib2020modelcode>) define a seguinte relação entre deslizamento e tensão de aderência:
+
+$
+tau_b (s) =
+cases(
+  tau_"bmax" (s / s_1)^α & "em" 0 <= s <= s_1,
+  tau_"bmax" & "em" s_1 <= s <= s_2,
+  tau_"bmax" - (tau_"bmax" - tau_"bf") (s - s_2)/(s_3 - s_2) & "em" s_2 <= s <= s_3,
+  tau_"bf" & "em" s_3 < s,
+)
+
+$ <eq:fib_bond_slip>
+
+
+Assim, o envelope monotônico é definido por uma curva em quatro trechos: ascendente, patamar, descendente e residual, que podem ser observados na @fig:fib_bond_slip.
+#import "helpers.typ": fib-curve-tau
+#figure(
+  fib-curve-tau(1.2cm),
+  caption: [Relação analítica entre tensão de aderência e deslizamento (carregamento monotônico) @fib2020modelcode]
+) <fig:fib_bond_slip>
+
+Para a @fig:fib_bond_slip e a @eq:fib_bond_slip, $tau_"bmax"$ é a tensão máxima de aderência, atingida ao final do trecho ascendente e mantida durante o patamar; $tau_"bf"$ é a tensão residual de atrito após o colapso da aderência. Os deslocamentos $s_1$, $s_2$ e $s_3$ delimitam os quatro trechos da curva: $s_1$ marca o fim do trecho ascendente (pico), $s_2$ o fim do patamar (início do descendente) e $s_3$ o ponto em que a tensão residual $tau_"bf"$ é atingida. 
+
+Em carregamentos cíclicos ou alternados, modelos como os de #prose(<Murcia_Delso_2013>) incorporam o encurtamento do envelope monotônico e o fenômeno de estrangulamento (_pinching_) devido à degradação do dano na interface. Para o deslizamento de barras decorrentes da punção em lajes lisas, no entanto, apenas o caso de arrancamento é interessante.
+
+== O Método dos Elementos Finitos (MEF)
+
+//#todo[Após realizar algumas simulações, revisar este texto para descrever partes do processo de elementos finitos que causaram problema / são interessantes.]
+
+
+O Método dos elementos finitos é um método de solução numérica para problemas de valor de contorno usado amplamente e históricamente na engenharia civil. A discretização converte a análise geométrica em uma análise de um conjunto finito de elementos, conectados por nós, que substituem o domínio contínio com um modelo discreto adequado para análise numérica. A qualidade dessa aproximação depende diretamente da malha adotada (a união dos elementos em nós, linhas, faces e volumes) e dos modelos constitutivos (que representam as propriedades físicas do material). 
+
+#figure(
+  image("../figuras/discretization.png", width: 80%),
+  caption: [Discretização de um modelo geométrico CAD em uma malha de elementos finitos. Fonte: Durand (2025), Notas de aula.]
+)
+
+A base do método está no relacionamento desses elementos, e como as forças neles impostas definem a rigidez global da estrutura. Para a simulação de rupturas, observada na presente pesquisa, a interface desses elementos será a base da propagação de fraturas, e definirão o formato das mesmas ao longo da simulação1.
+
+Para um problema estático, o equilíbrio pode ser descrito como um _boundary value problem_ (problema de valor de contorno) na sua forma forte:
+
+$
+  cases(bold(nabla dot sigma + b = 0) in Omega , bold(u = u_D) in Gamma_D, bold(sigma dot n = t)in Gamma_N "")
+$
+
+A forma forte é composta pela equação diferencial de equilíbrio no domínio $Omega$ e pelas condições de contorno essenciais e naturais, prescritas nas parcelas $Gamma_D$ e $Gamma_N$, respectivamente. Nessa formulação, $sigma$ representa o tensor de tensões, $b$ são as forças de volume, $u_D$ são os deslocamentos prescritos, $t$ são as trações aplicadas e $n$ é o vetor normal unitário à superfície de contorno. A equação diferencial estabelece o equilíbrio local do corpo, enquanto as condições de contorno definem os deslocamentos e as trações em suas respectivas regiões.
+
+
+Por meio da forma forte, deriva-se a forma fraca, que resulta na equação governante do MEF:
+
+$
+  integral_Omega bold(B)^T bold(D) bold(B) dif Omega_" " bold(U) = 
+  integral_(Gamma_N) bold(N)^T bold(t) dif Gamma_N + 
+  integral_(Omega) bold(N)^T bold(b) dif Gamma_Omega 
+$
+
+Ou, de forma compacta:
+
+$
+  bold(K) bold(U) = bold(F)_N + bold(F)_Omega = bold(F)
+$
+
+A forma fraca define a relação entre a matriz de rigidez global ($bold(K)$), os deslocamentos aplicados e decorrentes ($bold(U)$) com as forças existentes no problema ($bold(F)$). Em problemas elásticos, essa equação é válida e objetiva de se obter, em pequenos deslocamentos, mas torna-se inadequada para problemas não-lineares, como o concreto em ruptura.
+
+Para o problema de punção em lajes lisas. a não-linearidade ocorre principalmente em função do material, pela ocorrência de fraturas, escoamento do aço, coesão (e deslizamento) entre armadura e o concreto, dentre outros fatores. Nesses casos, a equação de equilíbrio deve ser reescrita em função do resíduo ($bold(R)(bold(u))$) entre as forças internas ($bold(f)_"int"$) e externas ($bold(f)_"ext"$) do sistema:
+
+$ 
+  bold(R)(bold(u)) = bold(f)_"ext" - bold(f)_"int" (bold(u)) = 0
+$
+
+As forças internas dependem do estado atual do material, e por isso o sistema não pode ser resolvido diretamente. A solução é obtida de forma incremental e iterativa, pelo método de Newton-Raphson: aplica-se a carga em pequenos passos e, em cada passo, corrige-se a solução até que o resíduo seja suficientemente pequeno. Essa correção ocorre pela alteração da rigidez interna do material, ditada pelo modelo constitutivo apropriado.
+
+Em problemas com amolecimento acentuado, no caso da punção, a matriz tangente pode se tornar indefinida e o método pode falhar. Nesses casos, técnicas de continuação (como _arc-length_ e métodos de passo automático) e esquemas de integração implícita, como os adotados em #prose(<Durand_2019>) e #prose(<Durand_2021_3D>), são necessários para acompanhar o caminho de equilíbrio após o pico de carga.
+
+== Elementos Coesivos
+
+Esta seção busca introduzir a evolução histórica dos modelos coesivos. Então, serão apresentados os modelos centrais da presente pesquisa, bidimensionais e tridimensionais. Por fim, será apresentado o modelo de interface barra-sólido, utilizado para simular a aderência das barras em relação ao concreto.
+
+=== Contexto histórico e Evolução
+
+A evolução dos elementos coesivos pode ser definida em quatro marcos principais, desde a concepção da zona coesiva até a consolidação como ferramenta numérica para fratura em concreto.
+
+A ideia fundamental de que a fratura é precedida por uma zona não linear de ponta de fissura, capaz de transmitir tensões, foi introduzida de forma independente por #prose(<Dugdale_1960>) e #prose(<Barenblatt_1962>). Dugdale analisou o escoamento em chapas de aço, e propôs que a zona plástica na ponta da fissura pudesse ser representada por tensões coesivas iguais à tensão de escoamento do material. Barenblatt, por sua vez, formulou o conceito para materiais parcialmente frágeis, tratando a zona coesiva como uma região de tensões de coesão que se anulam quando as superfícies se separam completamente . Esses trabalhos estabeleceram a base conceitual do que hoje se chama de cohesive zone model (CZM).
+
+A aplicação da zona coesiva ao concreto foi realizada por #prose(<Hillerborg_1976>), com o _Fictitious Crack Model_ (FCM). A diferença essencial em relação aos metais é que, no concreto, a zona de processo de fratura não é pequena em comparação com a estrutura; ela pode ser da ordem da dimensão global do corpo. Por isso, o modelo de Hillerborg introduziu uma relação tensão-abertura da fissura ($σ–w$) que governa a transferência de tensões ao longo da fissura, com uma curva de amolecimento que se inicia na resistência à tração do concreto e decai até zero para uma abertura crítica, introduzindo a energia de fratura $G_F$. Esse foi um dos primeiros modelos de fratura não linear para concreto que incorporou explicitamente a zona de processo de fratura (FPZ). Em paralelo, #prose(<Bazant_1983>) desenvolveram formulações complementares de fratura não linear para concreto, frequentemente citadas em conjunto com o FCM.
+
+#figure(
+  caption: [Hipóteses apresentadas por #prose(<Hillerborg_1976>) para a relação tensão-abertura],
+  image("../figuras/softening_curve_76.png")
+)
+
+A transição do conceito mecânico para uma ferramenta computacional robusta ocorreu com o trabalho de #prose(<Needleman_1987>), que implementou um elemento coesivo de modo I em um código de elementos finitos para estudar a separação entre partículas e matriz. Needleman introduziu uma descrição fenomenológica baseada em um potencial de separação, do qual derivam as leis de tração-separação. A partir desse trabalho, as leis coesivas passaram a ser amplamente utilizadas em modelos numéricos de materiais e estruturas. Nas décadas seguintes, diferentes formas de leis de tração-separação foram propostas (p. ex. @Hordijk1992), cada uma adequada a diferentes materiais e modos de fratura.
+
+Um marco na consolidação do _CZM_ como abordagem geral foi a revisão de  #prose(<Elices_2002>). Os autores revisaram o modelo da zona de processo coesiva, destacando sua capacidade de lidar com a zona não linear à frente da ponta da fissura e de prever o comportamento de estruturas não fissuradas, incluindo entalhes rombos, uma limitação comum de modelos de fratura clássicos. O trabalho também mostrou que o _CZM_, originalmente aplicado ao concreto e compósitos cimentícios, podia ser estendido com sucesso a outros materiais.
+
+=== Formulação
+
+A modelagem de elementos quase-frágeis possui duas principais vertentes, a de fratura distribuida, onde a influência da fratura é espalhada ao longo do elemento finito (p. ex. Modelos de Dano) e fratura discreta, onde fratura, ou seu potencial, é representada por elemento de interface próprio. 
+
+Os elementos coesivos se inserem no contexto de abordagens discretas da ruptura, no estudo da mecânica da fratura. Eles fornecem a lei constitutiva local que governa a perda de rigidez na fissura, alimentando o resíduo e a matriz tangente global a cada iteração. O elemento é iniciado com espessura nula, sendo sujeito às variações nas tensões do problema. Quando as condições do modelo constitutivo forem atingidas, haverá o início da ruptura na interface entre os elementos. 
+
+#figure(
+  image("../figuras/interface_element.png", width: 90%),
+  caption: [Elemento de interface de 8 nós (a) Em coordenadas globais (b) em coordenadas locais. Fonte: @Durand_2021_3D]
+)
+
+Essa dependência do modelo constitutivo faz parte da natureza dos elementos coesivos, e sua formulação deve ser eficiente e suficientemente representativa do material frágil sendo analisado. 
+
+No contexto da simulação de punção em lajes lisas, os elementos coesivos apresentam características que fazem dessa uma metodologia de simulação interessante para precisão nos resultados, em função da natureza localizada, discreta e mista do fenômeno. 
+
+A punção é um modo de falha localizado na ligação laje-pilar, que pode ocorrer de forma frágil, sem aviso prévio significativo. Essa característica favorece abordagens que representem a ruptura como uma descontinuidade explícita. Os elementos coesivos fornecem exatamente essa representação, onde a fissura é discretizada de forma própria, permitindo acompanhar a abertura e o deslizamento ao longo do desenvolvimento da fratura. Modelos de dano contínuo, por outro lado, distribuem a fissuração pelo volume do elemento, o que dificulta a distinção entre o dano difuso e a fissura crítica que efetivamente governa a punção.
+
+Outro fator contribuinte se dá pelo fato de que a superfície de ruptura por punção forma um tronco de cone inclinado, no qual a fissura diagonal é submetida, simultaneamente, a abertura (modo I) e cisalhamento (modo II). Pode-se formular o elemento coesivo para esse comportamento misto, com uma superfície de escoamento do tipo Mohr-Coulomb que incorpora a contribuição cisalhante e o ângulo de atrito. Essa capacidade é essencial, pois a fissura de punção envolve transferência de tensões cisalhantes ao longo da interface, algo que leis coesivas puramente modo I não capturariam.
+
+Uma das críticas frequentes aos modelos de dano contínuo aplicados à punção é a alta sensibilidade à malha, sendo necessário observá-la na análise de resultados @Palhares_2022, a resposta numérica varia com o refinamento, e a localização da banda de dano pode ser artificialmente difusa. A zona coesiva, ao concentrar a inelasticidade em uma interface, evita a singularidade de tensão que surgiria em uma fissura aguda e permite cálculos com malhas relativamente grosseiras, uma vez que os gradientes de deformação elevados são substituídos pelo salto de deslocamento na interface. Embora a malha ainda influencie a resposta, a dependência tende a ser menor, voltada principalmente ao formato e caminho realizado pelas fissuras, quando comparado aos modelos de dano distribuído.
+
+Finalmente, o modelo considera a influência da energia de fratura do concreto e curva de amolecimento pós-pico, fatores que governam a punção. Após a carga máxima, a fissura diagonal se desenvolve com transferência decrescente de tensões. Os elementos coesivos incorporam explicitamente a curva de amolecimento, e o parâmetro $G_F$, permitindo representar o ramo descendente da curva carga-deslocamento, que é justamente a região em que modelos de dano contínuo podem apresentar instabilidades numéricas e perda de objetividade.
+
+
+Em síntese, os elementos coesivos são adequados à punção ao alinhar a representação numérica à física do fenômeno: uma fissura discreta, em modo misto, com amolecimento e energia de fratura bem definidos, que interage com a armadura por meio de uma interface aderente. 
+
+== Modelos Constitutivos
+
+Modelos constitutivos estabelecem as relações matemáticas fundamentais entre o estado de tensões e as deformações ou aberturas resultantes nos materiais, permitindo representar o comportamento não linear e a degradação de rigidez ao longo do carregamento. No âmbito do Método dos Elementos Finitos com elementos coesivos de interface, essas leis regem os critérios de início de fissuração, as superfícies de plastificação e o amolecimento pós-pico do concreto. 
+
+A seguir, detalham-se as abordagens constitutivas adotadas no trabalho, constituindo o modelo bidimensional uma introdução, para aplicação de seu equivalente tridimensional na presente análise.
+
+=== O modelo bidimensional
+
+O artigo de #prose(<Durand_2019>) apresenta um modelo bidimensional para elementos de interface modelados de acordo com a função de escoamento de Mohr-Coulomb. Além disso, os autores utilizam modelos de fratura não-lineares para representar o amolecimento (_softening_) da fratura ao longo de sua separação.
+
+O modelo adota uma superfície de escoamento baseada no critério de Mohr-Coulomb com aderência, conforme proposto por #prose(<Lens_2009>) A função de escoamento $f$ é definida no espaço de tensões normal ($sigma_n$) e cisalhante $tau$ como:
+
+$
+   f(sigma, sigma_max) = abs(tau) + (sigma_n - sigma_max) tan(phi) = 0 
+$ <esc_f>
+
+#figure(
+  image("../figuras/lens_modelo_const.png", width: 65%),
+  caption: [Função de escoamento (sólida) e potencial plástico (tracejada) de acordo com #prose(<Lens_2009>)]
+)
+
+A função de potencial plástico ($g$), utilizada para determinar a direção do fluxo do material durante deformações plásticas, é definina por
+
+$
+  g(sigma, sigma_max) = cases(tau^2 - tau_max^2 = 0 " para " sigma_n <= 0, sigma_n^2 tan^2(phi) + tau^2 - tau_max^2 = 0 " para " sigma_n > 0) 
+$
+
+// Hordijk
+
+Para representar o amolecimento da fratura, isto é, a translação da @esc_f para a esquerda, ao longo do eixo $sigma_n$, em relação à abertura da fissura $u_p$, os autores utilizaram a seguinte curva, definida #prose(<Hordijk1992>). que relaciona a abertura de tração com a tensão máxima do modelo:
+
+#figure(
+  image("../figuras/amolecimento_hordjark.png", width: 60%),
+  caption: [Curva de amolecimento @Hordijk1992.] 
+) <hordijk>
+
+#figure(
+  image("../figuras/amolecimento_modelo.png"),
+  caption: [Função de Escoamento (a) $u_p = 0$, (b) $u_c > u_p > 0$, (c) $u_p = u_c$ Fonte: @Durand_2019]
+)
+
+//  $ D_(e p)$
+
+A matriz constitutiva elastoplástica $D_"ep"$ relaciona o incremento de tensão com o incremento de deslocamento relativo. Sua derivação parte da decomposição aditiva dos deslocamentos e da condição de consistência. A matriz final é expressa como: 
+
+$ bold(D)_(e p) = bold(D)_e - (bold(D)_e bold(r) bold(v)^T bold(D)_e) / (bold(v)^T bold(D)_e bold(r) - bold(y) bold(m) norm(bold(r))) $ <eq_Dep>
+
+Onde $bold(D)_e$ é a matriz constitutiva elástica do elemento, $bold(v) = (partial f) / (partial sigma)$ e $bold(y) = (partial f) / (partial sigma_max)$ são derivadas da função de escoamento em função das tensões, $bold(r) = (partial g) / (partial sigma)$ é o fluxo plástico e $bold(m) = (partial sigma_max) / (partial u_p)$ é a derivada da tensão máxima em relação à abertura do elemento.
+
+// atualização de tensões e integração implícita
+Na análise não-linear de elementos finitos, e especialmente para um modelo matematicamente sensível como os elementos coesivos, a atualização de tensões é parte fundamental do processo iterativo. No modelo de #prose(<Durand_2019>), essa atualização dependerá do deslocamento relativo $Delta bold(w)$ de tal modo que, dado o valor da tensão na iteração atual $bold(sigma)^n$, a tensão de teste $bold(sigma)^(t r)$ será 
+
+$
+  bold(sigma)^(t r) = bold(sigma)^n + bold(D)_e Delta bold(w)
+$
+
+A tensão de teste apenas será válida se a condição de escoamento não for atingida, ou seja, se $f(bold(sigma)^(t r), sigma^n_"max") <= 0$. Neste caso o material ainda trabalhará como elástico, logo $bold(sigma)^(t r) = bold(sigma)^(n + 1)$. Caso contrário ($f(bold(sigma)^(t r), sigma^n_"max") > 0$), o incremento será elastoplástico e haverá fissuração, alterando o valor de $sigma_"max"^(n + 1)$. A @tens_update representa a atualização de tensões quando o material trabalha no regime elastoplástico. 
+
+#figure(
+  image("../figuras/atualiz_tensoes.png", width: 100%),
+  caption: [Atualização de tensões Fonte: @Durand_2019.]
+) <tens_update>
+
+=== Modelo tridimensional <sec_cohesive_3d>
+
+Seguindo a aplicação e análise feita nos modelos coesivos em #prose(<Durand_2019>), que apresentou uma abordagem bidimensional do modelo, que se mostra uma limitação natural do modelo. Assim, para superar essa limitação, #prose(<Durand_2021_3D>) apresenta uma extensão tridimensioal do modelo constitutivo, que é a base utilizada nesse trabalho para analisar a punção em lajes lisas.
+
+// extensão para o estado triaxial de tensões
+
+A extensão para o modelo tridimensioal parte da substituição do elemento de interface de quatro nós (2D) por um elemento quadrilateral de oito nós com espessura nula. onsequentemente, o estado de tensões no ponto de integração deixa de ser representado por duas componentes ($sigma_n$ e $tau$) e passa a incluir duas componentes cisalhantes ortogonais no plano da fissura ($tau_s$ e $tau_t$). O vetor de tensões locais passa a ser:
+
+$
+  bold(sigma) = chevron.l sigma_n, tau_s, tau_t chevron.r
+$
+
+Esse fator também afetará a função de escoamento, que sofrerá influência do esforço cisalhante resultante:
+
+$
+  f(bold(sigma), sigma_max) = sqrt(tau_s^2 + tau_t^2) + (sigma_n - sigma_max) tan(phi) = 0
+$
+
+Assim como no modelo anterior, a variável $sigma_max$ representa a resistência à tração atual do material e é responsável por simular a perda de resistência por fissuração. O deslocamento plástico relativo efetivo, que governa a evolução de $sigma_max$, também é generalizado para o estado triaxial:
+
+$
+  u_p = integral_0^t
+  norm(dot(bold(w))_p) d t
+  = integral_0^t
+  sqrt(dot(w)_(n p)^2
+  +
+  dot(w)_(s p)^2 + dot(w)_(t p)^2) d t
+$
+
+Onde $dot(bold(w)_p)$ é o vetor que contém a taxa de deslocamento plástico relativo em coordenadas locais $chevron.l n, s, t chevron.r$. A curva de amolecimento utilizada é a mesma da @hordijk.
+
+// formulação potencial plástico 3D
+
+Para formulação da matriz constitutiva no fluxo plástico, adota-se uma regra não associada, similar ao modelo 2D. Na compressão, o fluxo plástico depende puramente dos esforços cisalhantes, e na tração, considera-se a influência da tensão e do ângulo de atrito. A função de potencial plástico $g$ assume a forma:
+
+$
+  g(bold(sigma), sigma_max) = cases(
+    tau_s^2 + tau_t^2 - tau_max^2 = 0 & "para " sigma_n <= 0,
+    sigma_n^2 tan^2(phi) + tau_s^2 + tau_t^2 - tau_max^2 = 0 & "para " sigma_n > 0
+  )
+$
+
+As derivadas necessárias para o cálculo da matriz elastoplástica $bold(D)_(e p)$ são generalizadas para o vetor tridimensional. O vetor normal à superfície de escoamento $bold(v)$ e o vetor de fluxo plástico $bold(r)$ passam a ter três componentes:
+
+$
+  bold(v) = ((partial f)/(partial sigma_n), (partial f)/(partial tau_s), (partial f)/(partial tau_t)) = (tan(phi), tau_s / sqrt(tau_s^2 + tau_t^2), tau_t / sqrt(tau_s^2 + tau_t^2))
+$
+
+$
+  bold(r) = ((partial g)/(partial sigma_n), (partial g)/(partial tau_s), (partial g)/(partial tau_t)) = (2 sigma_n tan^2(phi), 2 tau_s, 2 tau_t) quad "para " sigma_n > 0
+$
+
+A matriz constitutiva elastoplástica $bold(D)_(e p)$ mantém a mesma estrutura da @eq_Dep, porém agora operando com vetores de três componentes. 
+
+
+// técnicas de solução numérica
+//    -> runge kutta
+//    -> passo automático
+
+Problemas altamente não-lineares podem apresentar, próximos da carga máxima, variações bruscas na rigidez, o que levará a erros na solução de elementos finitos se um procedimento padrão de Newton-Raphson for aplicado. Para lidar com essa complexidade, @Durand_2021_3D incorporam duas técnicas avançadas de solução numérica.
+
+- Runge-Kutta (Método de Ralston): Em vez de avaliar a matriz de rigidez global $bold(K)$ apenas no início de cada incremento, o método de Ralston faz duas avaliações: uma no início ($bold(K)_1 = bold(K)(bold(U)^n)$) e outra em um ponto intermediário do incremento ($bold(K)_2 = bold(K)(bold(U)^n + 2/3 Delta bold(U))$). A matriz de rigidez final é uma média ponderada:
+
+$
+  tilde(bold(K)) = 1/4 bold(K)_1 + 3/4 bold(K)_2
+$
+
+Essa aproximação melhora significativamente a acurácia da solução e reduz o número de iterações necessárias para a convergência.
+
+- Passo Automático (Automatic Stepping): O tamanho do incremento de carga $Delta T$ é ajustado dinamicamente com base no erro de truncamento $e r r = norm(Delta bold(F)_"ext" - Delta bold(F)_"int")$. Se o incremento converge com sucesso, o passo é aumentado; se falha, é reduzido. O fator de escala $q$ é definido como:
+
+$
+  q = (1 + tanh(log_10 (t o l) / (e r r)))
+$
+
+O novo passo é calculado como $Delta T^(n+1) = q Delta T^n$, com limites para evitar passos muito pequenos ($0.2$) ou muito grandes ($0.9$). Essa técnica permite que a análise avance de forma eficiente nas regiões estáveis e desacelere automaticamente próximo ao pico de carga e no ramo de amolecimento.
+
+
+// aplicação
+
+O modelo 3D foi validado por #prose(<Durand_2021_3D>) por meio de ensaios de tração e cisalhamento puros (patch tests) e, posteriormente, aplicado à simulação de experimentos clássicos da literatura, como vigas entalhadas submetidas à torção e placas com duplo entalhe em modo misto. Os resultados demonstraram boa concordância com as curvas experimentais de carga-CMOD, incluindo o ramo de amolecimento, e padrões de fissuração compatíveis com os observados experimentalmente.
+
+É importante destacar que o modelo 3D apresenta uma limitação em relação ao tipo de elemento de volume utilizado: #prose(<Durand_2021_3D>) observaram que elementos hexaédricos interferem no desenvolvimento das fissuras, tendendo a aumentar a carga de pico ou gerar múltiplas fissuras em regiões onde se esperava apenas uma. Por outro lado, elementos tetraédricos e piramidais proporcionaram padrões de fissuração mais realistas. Essa observação é particularmente relevante para o presente trabalho, pois a escolha do tipo de elemento de volume na malha da laje influenciará diretamente a qualidade dos resultados da simulação de punção.
+
+=== Modelagem da Armadura
+// problema de compatibilidade malha entre aço e concreto
+Segundo #prose(<Durand_2021>), a modelagem de armaduras em meios sólidos por elementos finitos apresenta duas problemáticas clássicas: A primeira, em relação à dificuldade de representar o elemento numericamente, isto é, sua relação geométrica com a discretização do problema, e a segunda, referente à definição de um modelo de interface adequado para modelar a ligação entre aço e concreto, incluindo o escorregamento. 
+
+Atualmente existem três abordagens para a abordar a geometria e influência das barras no concreto armado: 
+
+
+#figure(
+  caption: [Abordagens para aplicação de barras em concreto armado no MEF],
+  table(
+  columns: (2),
+  align: (left, left),
+  inset: 8pt,
+  stroke: none,
+  table.hline(),
+  table.header(
+    [*Abordagem*],
+    [*Características*],
+  ),
+  table.hline(stroke: 0.8pt),
+  [*Distribuída*],
+  [
+    Assume uma rigidez equivalente para o elemento de volume, incorporando a contribuição da barra. Entretanto, necessita da hipótese de aderência perfeita, além de dificultar a recuperação de tensões específicas ao aço.
+  ],
+  table.hline(stroke: 0.8pt),
+  [*Embutida*],
+  [
+    Representa a barra como um elemento próprio, inserido no interior do elemento de volume. Essa abordagem apresenta maior esforço computacional e maior complexidade na aplicação de condições de contorno.
+  ],
+  table.hline(stroke: 0.8pt),
+  [*Discreta*],
+  [
+    Depende implicitamente da malha, uma vez que representa seus elementos ao longo dos contatos entre elementos. Isso afeta diretamente a distribuição dos nós ao longo do volume e, consequentemente, o comportamento de fissuração do concreto.
+  ],
+  table.hline(),
+)
+)
+
+#figure(
+  caption: [Representação dos modelos (a) distribuídos, (b) embutido e (c) discretos @hipolito2016aplicacao],
+  image("../figuras/modelos_barras.png")
+) <fig:modelos_barras>
+
+
+Para superar essas limitações, especialmente em simulações tridimensionais, o modelo apresentado por #prose(<Durand_2021>) utiliza um elemento discreto com acoplamento, de interface contínuo barra-sólido (_rod-solid interface element_) que dispensa a compatibilidade de malha e permite a aplicação direta de condições de contorno nos nós da barra. Diferentemente do modelo embutido apresentado na @fig:modelos_barras (b), o elemento é formulado a partir de pontos de controle virtuais interiores ao elemento de volume, localizados, inicialmente, nas mesmas coordenadas espaciais dos nós da barra. 
+
+#figure(
+  caption: [Modelo de Elemento discreto com acoplamento @hipolito2016aplicacao.],
+  image("../figuras/modelos_barras_semi-embutido.png", width: 55%)
+)
+
+A partir desses pontos, calcula-se o deslocamento relativo entre barra e sólido por interpolação das funções de forma do elemento de volume, obtendo-se o vetor de deslocamentos relativos $tilde(bold(w))$ em coordenadas locais alinhadas com a barra. Para simulações tridimensionais, será adodotado o elemento expresso pela @fig:interface_tetra.
+
+#import "helpers.typ": rebar
+
+#figure(
+  rebar,
+  caption: [Elemento de interface de barra de 3 nós, embutido em um elemento tetrahétrico de 4 nós.]
+) <fig:interface_tetra>
+
+A matriz $tilde(bold(B))$ relaciona os deslocamentos nodais do sólido e da barra aos deslocamentos relativos no ponto de integração, e a matriz de rigidez do elemento é obtida por integração numérica ao longo do comprimento da barra. Diferentemente de elementos de mola pontuais, as forças de contato são distribuídas continuamente ao longo do comprimento, o que permite recuperar a distribuição de tensões de aderência nos pontos de integração de forma análoga a elementos finitos convencionais.
+
+Para o comportamento constitutivo da interface, #prose(<Durand_2021>) adota um modelo que combina o envelope monotônico do _fib Model Code_ @fib2020modelcode com o modelo cíclico de #prose(<Murcia_Delso_2013>).
+
+Complementarmente, o elemento de restrição de ponta controla o deslocamento relativo na extremidade da armadura, cobrindo duas situações: pontas ancoradas, de deslocamento nulo, adotando-se penalidade, e pontas não ancoradas, que impedem apenas a penetração da barra no sólido. Para o caso de lajes lisas, esse elemento é particularmente útil para representar a ancoragem das barras de flexão nas extremidades da laje, onde ganchos em "U" impedem o escorregamento excessivo.
+
+Para o presente trabalho, a contribuição de #prose(<Durand_2021>) é fundamental: o elemento de interface barra-sólido permite representar a armadura de flexão da laje sem a necessidade de compatibilizar a malha do concreto com a posição das barras, o que viabiliza a geração automática da malha e a variação do layout de armadura sem remalhamento. A aplicação ao caso da laje lisa de #prose(<palhares2018>) é, portanto, direta: as barras de flexão (superior e inferior) e os ganchos em "U" podem ser discretizados como elementos de barra curva, conectados ao concreto por meio dos elementos de interface, com o envelope monotônico do fib governando a aderência.
+
+
+== Estado da Arte
+Este capítulo apresenta o estado atual das simulações numéricas de punção, com enfoque especial no Método dos Elementos Finitos (MEF). No contexto da modelagem numérica, observa-se que grande parte dos estudos que empregam elementos coesivos os utiliza para representar interfaces específicas entre materiais, não necessariamente para modelar diretamente a fissura diagonal característica do fenômeno da punção, como proposto na presente pesquisa.
+
+Inicialmente, será abordado o trabalho de #prose(<Schimanowski_2025>), que apresenta uma extensa revisão da aplicação do MEF na simulação do fenômeno da punção em diferentes contextos. Será dada especial atenção às lajes lisas, buscando compreender como sua modelagem numérica evoluiu ao longo do tempo.
+
+Em seguida, serão apresentadas pesquisas contemporâneas no contexto da aplicação de elementos coesivos, análise de punção pelo MEF e ensaios experimentais de punção em lajes lisas, em que serão revisados os trabalhos de #prose(<palhares2018>) e #prose(<Lima2021>).
+
+=== Modelagem numérica
+
+De acordo com #prose(<Schimanowski_2025>), a modelagem numérica da punção em lajes tem evoluído significativamente nas últimas décadas, impulsionada pela necessidade de prever um modo de falha que é abrupto e potencialmente catastrófico. Em sua pesquisa, #prose(<Schimanowski_2025>) apresentam uma revisão extensiva e sistemática do estado da arte sobre a simulação numérica da punção, analisando a produção científica de alta qualidade até o início de 2025.
+
+#figure(
+  caption: [Publicações científicas de alta qualidade em punção ao longo dos anos. Em azul, publicações de análise numérica, em cinza, número total de publicações realizadas. Fonte: @Schimanowski_2025],
+  image("../figuras/punshing_shear_papers_over_time.png", width: 75%)
+)
+
+Os autores destacam que, embora os estudos experimentais ainda dominem o campo, as investigações numéricas via Método dos Elementos Finitos (MEF) cresceram exponencialmente na última década. Esse avanço é justificado pelo custo significativamente menor das simulações em relação aos ensaios, pela capacidade de avaliar múltiplos parâmetros rapidamente e pela possibilidade de explorar cenários críticos antes da implementação em projeto. Contudo, a revisão ressalta que a modelagem numérica da punção é um desafio complexo, exigindo conhecimento aprofundado de programação, teorias constitutivas e do próprio MEF, além de cuidadosa definição de condições de contorno, malhas e métodos de solução.
+
+Para organizar a vasta literatura, #prose(<Schimanowski_2025>) dividem os estudos numéricos em oito cenários principais. O caso mais simples e fundamental, que também é tema de análise da presente pesquisa, que serve de base para a validação da maioria dos modelos, é o de punção simétrica em lajes lisas de concreto armado convencional, sem aberturas ou armadura de cisalhamento. Nesse contexto, os pesquisadores avaliam a sensibilidade dos resultados a diferentes tipos de elementos (sólidos 3D, cascas, axissimétricos), modelos constitutivos (desde elásticos até dano plástico e fissuração distribuída) e estratégias de modelagem da armadura (embutida, discreta ou distribuída). A revisão aponta que, embora a carga de ruptura seja geralmente bem capturada, a rigidez inicial e a carga de fissuração ainda apresentam desvios em relação aos dados experimentais. Além disso, grande parte dos modelos adota a hipótese de aderência perfeita entre aço e concreto, o que é uma limitação, dado que a interação na interface é um fator crítico para o comportamento pós-pico.
+
+A partir desse caso base, a revisão avança para cenários mais complexos e representativos da prática real. Destaca-se o crescimento dos estudos sobre punção assimétrica, incluindo carregamentos excêntricos, momentos desbalanceados e ligações de borda e canto, que são mais críticos, mas historicamente menos estudados que as ligações internas. Outros temas em evidência incluem a punção sob carregamentos cíclicos e sísmicos, a influência de aberturas próximas ao pilar, o uso de materiais alternativos (como concretos leves e compósitos reforçados com fibras), técnicas de reforço estrutural e diferentes configurações de armadura de cisalhamento. Os autores também abordam cenários complexos, como o colapso progressivo, lajes protendidas, lajes nervuradas, painéis sanduíche e tabuleiros de pontes.
+
+Por fim, identificam-se lacunas importantes na literatura e apontam direções promissoras para pesquisas futuras. Os principais desafios transversais que persistem na modelagem numérica são a sensibilidade dos resultados ao modelo constitutivo (frequentemente acompanhada de dependência de malha), a representação precisa da interação entre concreto e armadura (incluindo o escorregamento e a perda de aderência) e o alto custo computacional de análises com malhas refinadas. Como perspectivas futuras, os autores sugerem a simulação sob condições dinâmicas (sísmicas), a análise de lajes com novos materiais (concreto leve, compósitos reforçados com fibras), o desenvolvimento e a avaliação de sistemas avançados de reforço ao cisalhamento, e a exploração da punção em sistemas estruturais complexos, como lajes nervuradas, painéis sanduíche e lajes com núcleos vazados.
+
+No contexto da simulação numérica com elementos coesivos, destacam-se: #prose(<Gudzulic_2025>) formulam um modelo de fratura discreta para estruturas de concreto armado com elementos de interface coesiva de espessura nula, acoplando armadura elastoplástica e aderência, e investigam sensibilidade paramétrica e efeito de escala; #prose(<Yang2024>) desenvolvem um elemento de interface coesivo-friccional 3D para simular o debonding fibra-matriz em concreto reforçado com fibras de aço; #prose(<Viegas2025>) propõem elementos de interface de alta razão de aspecto para fratura dinâmica mesoescalar do concreto; e outros trabalhos recentes aplicam o modelo de zona coesiva a problemas de fratura por compressão mesoescalar e ao _debonding_ entre FRP e concreto. 
+
+Em conjunto, esses estudos mostram que a combinação de FEM com elementos coesivos ou de interface tem sido empregada tanto para compreender mecanismos locais de fratura e aderência quanto para reproduzir o comportamento global de ligações estruturais, o que fornece base metodológica para o tratamento da punção por meio da fratura discreta.
+
+
+=== Aplicação de Elementos Coesivos na Modelagem Discreta de Interfaces e Fratura
+
+No contexto da modelagem numérica via MEF, a aplicação de elementos coesivos permite representar descontinuidades discretas, transferência de esforços em modo misto (Abertura Modo I e Cisalhamento Modo II) e mecanismos de atrito/engrenamento sem a dependência de malha inerente aos modelos de dano contínuo distribuído. A atual seção apresenta, três pesquisas contemporâneas mas abrangentes que aplicam essa metodologia, realizadas por #prose(<Xu_2025>), #prose(<Liu_2022>) e #prose(<Gudzulic_2025>).
+
+Em seu texto, #prose(<Xu_2025>) avaliam a capacidade de aderência e a resposta de arranque (_push-out_) em colunas curtas de tubo de aço preenchido com Concreto de Ultra-Alto Desempenho (UHPCFST). Elementos coesivos 3D (`COH3D8`) são alocados na interface tubo-UHPC e inseridos em lote entre elementos sólidos de UHPC (`C3D8R`) para simular o lascamento e descolamento da matriz.
+
+A relação tração-separação elástica linear inicial (não acoplada) é expressa por:
+
+$ vec(t_n, t_s, t_t) = mat(K_"nn", 0, 0; 0, K_"ss", 0; 0, 0, K_"tt") vec(delta_n, delta_s, delta_t) $
+
+Que representa a relação mecânica clássica entre tração, rigidez e deslocamentos para um corpo. Na notação, $< n, s, t> $ representam, respectivamente, a direção normal e as duas tangenciais.
+
+O início do dano interfacial é regido pelo critério de Tensão Nominal Máxima (_Maximum Nominal Stress Criterion_):
+
+$ max({ (<t_n>) / (t_n^0), (t_s) / (t_s^0), (t_t) / (t_t^0) }) = 1 $
+
+Os autores observaram que modelos convencionais de dano plástico associados apenas ao atrito de Coulomb não conseguiam reproduzir o fenômeno de destacamento do concreto. A inserção dos elementos coesivos entre os elementos do UHPC permitiu que, ao atingirem o critério de ruptura, as superfícies coesivas falhassem e permitissem o escorregamento, lascamento e fraturamento livre do concreto, reproduzindo com precisão o lascamento e o efeito de cunha observados nos ensaios de arranque (push-out).
+
+Além disso, a calibração dos parâmetros constitutivos dos elementos coesivos (rigidez $K_n, K_s, K_t$, tensões de pico de 20% a 40% da resistência e energia de fratura) resultou em uma excelente concordância com as curvas experimentais, com erros inferiores a 5% para a carga de escoamento e para a capacidade última de aderência. 
+
+A simulação coesiva evidenciou claramente a transição do comportamento interfacial: na fase não danificada, a resposta é governada pela rigidez elástica dos elementos coesivos. Após a degradação total das tensões coesivas, a transferência de carga passa a ser mantida exclusivamente pelo atrito e pelo confinamento mecânico exercido pelo tubo de aço.
+
+Com uma abordagem similar, #prose(<Liu_2022>) investigam a transferência de esforços e os mecanismos de fraturamento na interface entre concreto pré-moldado antigo (C30) e concreto moldado posteriormente no local (C35), em vigas com diferentes configurações geométricas de chaves de cisalhamento, submetidas à flexão em quatro pontos.
+
+A iniciação do dano na interface entre os concretos novo e antigo é governada pelo critério Quadrático de Tensão Nominal (Quadratic Nominal Stress Damage Criterion – Quads Damage):
+
+$ ( (t_n) / (t_n^0) )^2 + ( (t_s) / (t_s^0) )^2 + ( (t_t) / (t_t^0) )^2 = 1 $
+
+Nesta formulação, $t_n$ representa a tensão nominal normal à interface, enquanto $t_s$ e $t_t$ correspondem às tensões nominais cisalhantes nas duas direções tangenciais ortogonais. Os termos $t_n^0 = t_s^0 = t_t^0 = 0,6 "MPa"$ definem as resistências nominais de pico (limiares de início de dano) nas respetivas direções.
+
+A interface foi discretizada com elementos coesivos tridimensionais de espessura nula (COH3D8), enquanto o comportamento não linear do concreto foi representado pelo modelo de plasticidade com dano (Concrete Damaged Plasticity – CDP). Adicionalmente, o contato tangencial foi descrito por uma formulação de atrito do tipo penalty, com coeficiente de atrito de Coulomb de 0,6. Essa estratégia permitiu representar a evolução da transferência de esforços, inicialmente dominada pela adesão química e posteriormente governada pela atuação combinada do atrito e do engrenamento mecânico nas paredes das chaves de cisalhamento.
+
+O modelo numérico reproduziu os três modos de ruptura observados experimentalmente: falha dominada pela interface, falha mista entre interface e substrato e rasgamento da raiz da chave de cisalhamento. Os resultados também demonstraram que a geometria das chaves influencia significativamente a capacidade resistente à flexão, sendo a quantidade de chaves o parâmetro de maior sensibilidade, seguida pela profundidade, formato, altura e inclinação. A comparação entre as curvas carga-deslocamento experimentais e numéricas apresentou boa concordância para a maioria das configurações, com diferenças na carga de pico predominantemente inferiores a 2,5%, embora tenha sido observada uma discrepância de 37,1% para a configuração com altura de chave de 60 mm. Esses resultados demonstram a capacidade do modelo em representar a evolução do dano interfacial, a redistribuição de tensões e a alteração das trajetórias de fissuração em função da geometria das chaves de cisalhamento.
+
+
+Finalmente, #prose(<Gudzulic_2025>) simulam a propagação de fissuras discretas, a falha por cisalhamento em modo misto e o efeito de escala em vigas de concreto armado, combinando elementos de interface coesiva no concreto com elementos de acoplamento elastoplásticos de aderência na armadura.
+
+#figure(
+  caption: [ Superfície de fratura coesiva com dilatância apresentada por #prose(<Gudzulic_2025>)],
+  image("../figuras/camacho_ortiz_model.png", width: 80%)
+)
+
+A superfície de ruína coesiva-friccional estende o modelo de #prose(<Snozzi_2012>), incorporando o efeito de dilatância induzida pela rugosidade e o atrito entre as faces da fissura, que caracteriza a superfície de falha de #prose(<Camacho_1996>):
+
+$
+  F
+  =
+  sqrt(
+    (1/β^2 norm(bold(t)_T)^2 + chevron.l t'_(x') chevron.r^2_+)
+    /
+    (q_c^2)
+  )
+  -
+  1
+  =
+  0
+$
+
+Na equação, $F$ é a função da superfície de falha coesiva, $β = f_s / f_t$ é a razão entre as resistências ao cisalhamento e à tração, $bold(t)_T$ é o vetor de trações tangenciais no plano da fissura, $t'_(x')$ é a tração normal à fissura, $chevron.l t'_(x') chevron.r_+$ representa a parte positiva de $t'_(x')$ pelo operador de Macaulay e $q_c$ é a função de amolecimento coesivo que descreve a evolução da resistência residual.
+
+A função de escoamento é dada por
+
+$
+  f_μ(bold(t)'_μ) = norm(bold(t)'_μ) - μ|chevron.l t'_(x') chevron.r^2_+| <= 0
+$
+
+Nesta expressão, $f_μ$ é a função de escoamento por atrito, $bold(t)'_μ$ é o vetor de tração tangencial de atrito atuante nas faces da fissura, $μ$ é o coeficiente de atrito de Coulomb e $chevron.l -t'_(x') chevron.r_+$ é a parte positiva da tensão normal compressiva efetiva entre as faces da fissura, de modo que o termo $μ|chevron.l -t'_(x') chevron.r_+|$ representa a resistência friccional mobilizada.
+
+Os resultados obtidos por #prose(<Gudzulic_2025>) demonstraram que a combinação de elementos de interface coesiva no concreto com elementos de acoplamento elastoplásticos de aderência foi capaz de reproduzir a formação de fissuras, os modos de falha e a capacidade resistente de vigas de concreto armado em diferentes escalas geométricas. A inclusão da dilatância induzida pela rugosidade mostrou-se relevante para capturar mecanismos de falha dominados por cisalhamento e o confinamento passivo mobilizado pela armadura. O modelo também reproduziu o efeito de escala na resistência nominal ao cisalhamento, em boa concordância com os ensaios de referência, e a abordagem discreta evitou a necessidade de limitadores de localização típicos de modelos contínuos, embora a sensibilidade de malha tenha sido analisada separadamente.
+
+
+
+=== Estudos Numéricos de Punção em Lajes Lisas Utilizando o Método dos Elementos Finitos (MEF)
+
+A análise numérica via Método dos Elementos Finitos (MEF) consolidou-se como uma ferramenta indispensável para a investigação do fenômeno de punção em ligações laje-pilar. Por se tratar de uma ruína frágil governada por um estado tridimensional e altamente complexo de tensões na vizinhança do apoio, a simulação computacional permite acessar distribuições internas de tensões, deformações na massa de concreto e na armadura, além do desenvolvimento progressivo do dano que seriam de difícil ou impossível instrumentação em ensaios de laboratório.
+
+Como destacado por #prose(<Schimanowski_2025>), embora os estudos experimentais ainda sejam preponderantes, o volume de pesquisas dedicadas à simulação numérica da punção cresceu de forma expressiva na última década. Esse avanço é impulsionado pelo custo marginal reduzido das análises paramétricas em comparação às campanhas físicas, aliado ao desenvolvimento de modelos constitutivos não lineares mais sofisticados e ao aumento da capacidade de processamento computacional.
+
+
+Nas simulações tridimensionais da ligação laje-pilar via MEF, a representação da não linearidade física do concreto é predominantemente efetuada por meio de modelos contínuos baseados na mecânica do dano e na plasticidade, especialmente o Modelo _Concrete Damaged Plasticity_ (CDP), implementado de forma pioneira e amplamente difundido no código comercial ABAQUS, o CDP combina a plasticidade isotrópica com a degradação de rigidez por dano escalar à compressão ($d_c$) e à tração ($d_t$). 
+
+No trabalho de #prose(<Genikomsou_2015>), o modelo CDP foi rigorosamente calibrado para investigar a punção simétrica em lajes lisas. Foi demonstrado que o comportamento numérico é fortemente sensível ao ângulo de dilatância do concreto ($psi$), ao parâmetro de viscosidade ($mu$) utilizado na regularização viscoplástica para estabilização numérica, e ao modelo de amolecimento por tração. A adoção da lei bilinear de Petersson ancorada na energia de fratura do concreto ($G_F$) provou ser determinante para evitar a dependência excessiva do refinamento da malha.
+
+ Estendendo essa metodologia, #prose(<Milligan_2020>) aplicaram o modelo CDP para avaliar a influência do índice de retangularidade de pilares na resistência e na rotação da laje, evidenciando a concentração heterogênea de tensões cisalhantes nos cantos de apoios alongados. Paralelemante, investigações comparativas entre o modelo CDP (ABAQUS) e o modelo `Cementitious2` do _software_ ATENA — este último baseado na teoria da banda de fissuras (_crack band theory_) com amolecimento exponencial e superfície de plastificação de Menetrey-Willam — demonstraram que ambas as abordagens capturam com precisão a curva carga-deslocamento e a transição do modo de falha com a variação da taxa de armadura longitudinal ($rho$).
+
+Trabalhos como o de #prose(<Gouda_2025>) aplicaram esquemas iterativos de Newton-Raphson para simular o carregamento em etapas (nível de serviço, ciclos de carga e incremento até a ruína) em ligações de borda, avaliando a perda de capacidade resistente decorrente do momento fletor transferido e comparando as estimativas numéricas com as prescrições do ACI 318-19.
+
+Em situações não contempladas pelas normas de projeto convencionais — como lajes apoiadas em pilares em "L" ou de canto reentrante —, simulações tridimensionais via ATENA (empregando elementos sólidos `CSIsoBrick` e elementos de treliça `CCIsoTruss` para o aço) demonstraram excelente capacidade preditiva @albuquerque2015punção. As análises numéricas permitiram mapear os picos de tensão no canto reentrante e validar critérios de convergência baseados no equilíbrio de forças e na energia relativa.
+
+
+
+=== Estudos experimentais sobre o comportamento à punção de lajes lisas
+
+A investigação experimental de lajes lisas de concreto armado desempenha um papel indispensável na compreensão dos mecanismos físicos de falha, e no desenvolvimento das formulações normativas. É com base nos resultados experimentais que se analisam padrões, criam-se hipóteses e desenvolvem-se modelos numéricos. Por se tratar de um fenômeno localizado e com elevado grau de triaxialidade de tensões na ligação laje-pilar, a realização de ensaios em escala real ou reduzida permite observar a progressão do dano, perda de rigidez e geometria da superfície de ruína.
+
+Devido às dimensões e complexidade de um pavimento completo, a prática experimental adota a simplificação de isolar a região do pilar delimitada pela linha de momentos fletores nulos. O elemento de ensaio típico consiste em uma laje quadrada ou circular apoiada sobre um trecho de pilar central (_stub column_), estendendo-se superior e inferiormente à laje.
+
+No contexto dos modelos numéricos desenvolvidos na presente pesquisa, adota-se como _benchmark_ a campanha experimental realizada por #prose(<palhares2018>) e #prose(<Lima2021>) no Laboratório de Estruturas da Universidade de Brasília (UnB), com  foco central na eficiência e no tipo de ancoragem da armadura de cisalhamento (estribos fechados em cruz) nas barras de flexão. A laje de referência possui dimensão de $2500 times 2500$ mm, com espessura total de 180 mm e altura útil $d approx 144$ mm, apoiada sobre um pilar central quadrado de $300 times 300$ mm. 
+
+#figure(
+  caption: [Esquema do sistema de Ensaios utilizado por Palhares (2018) e Lima (2021).],
+  image("../figuras/lima_palhares_laje.png", width: 75%)
+)
+
+A tese de #prose(<Lima2021>) englobou o programa experimental completo com 20 lajes lisas, divididas em 5 séries de 4 lajes cada. A dissertação de #prose(<palhares2018>) concentrou-se especificamente nos ensaios e análises detalhadas da Série 3 desse mesmo programa.
+
+Palhares observou que todas as lajes armadas romperam por punção com a superfície de ruptura cortando a região da armadura de cisalhamento. O padrão de fissuração iniciou com fissuras radiais a aproximadamente 25% da carga máxima e fissuras tangenciais a cerca de 70%.
+
+A alteração na ancoragem dos estribos não reduziu a resistência última à punção para a taxa testada ($rho_"sw" approx 0,13%$). A laje com ancoragem apenas na zona comprimida (FS-09) apresentou o melhor desempenho, indicando que estribos que não envolvem totalmente a armadura de flexão são uma opção construtiva viável e segura.
+
+Lima expandiu a verificação para 20 modelos locais, organizados em 5 séries de concretagem. O autor confirmou que a ancoragem dita "parcial" (envolvendo apenas a armadura de flexão comprimida) oferece capacidade resistente igual ou superior à ancoragem completa. Esse resultado é de grande impacto prático, pois simplifica significativamente a montagem e o posicionamento das armaduras no canteiro de obras.
+
+Ainda no contexto do ensaio experimental de punção em lajes lisas, @Barakat_2025 investigou o comportamento de lajes lisas de concreto armado reforçadas com barras não metálicas de polímero reforçado com fibra de vidro (GFRP), com objetivo de avaliar sua influência, junto com a resistência à compressão do concreto e taxa de armadura na rigidez e fissuração das lajes, além de confrontar os resultados experimentais com as previsões de normas internacionais (ACI 440.11-22, JSCE-97 e CAN/CSA S806-12).
+
+#figure(
+  caption: [Geometria e reforço para os ensaios realizados por @Barakat_2025],
+  image("../figuras/bakarat_slab.png", width: 70%)
+)
+
+O autor observou que todas as lajes apresentaram ruptura frágil por punção. A sequência de fissuração iniciou-se com fissuras de flexão (entre 22% e 29% da carga de pico), seguidas por fissuras radiais partindo da face do pilar (entre 38% e 47% da carga) e culminou no surgimento de fissuras circunferenciais na carga máxima, formando o cone de punção característico. Não houve ruptura das barras de GFRP nem esmagamento do concreto à flexão. Também foi observado que o aumento da taxa de armadura de flexão de GFRP de 1,2% para 1,8% elevou a capacidade à punção em 19%, 27% e 24% para os concretos de 30 MPa, 60 MPa e 90 MPa, respectivamente. Ao dobrar a taxa para 2,4%, o aumento na capacidade à punção atingiu 40%, 34% e 37%. Além disso, taxas maiores aumentaram significativamente a rigidez pós-fissuração ($k_p$) e reduziram as flechas no vão. 
+
+Também observou-se que as lajes armadas com aço convencional apresentaram resistência à punção entre 71% e 84% superior às suas correspondentes em GFRP com a mesma taxa (1,2%). Essa diferença decorre do menor módulo de elasticidade do GFRP (um quarto do módulo do aço), o que reduz a ação de pino, eleva a linha neutra e resulta em aberturas de fissuras mais amplas, diminuindo o engrenamento dos agregados.
+
+A norma ACI 440.11-22 mostrou-se excessivamente conservadora (razão média $V_"exp"/V_"pred" = 1,81$), principalmente por penalizar o efeito da rigidez axial em concretos de alta resistência. As normas CAN/CSA S806-12 (média $1,06$) e JSCE-97 (média $1,18$) apresentaram melhor precisão na estimativa da resistência resistente.
+
+No contexto de ensaios experimentais em casos variados, além do carregamento simétrico, destacam-se alguns estudos.
+
+A pesquisa de #prose(<Andrade2025SBPEC>) analisa a influência da atualização da norma brasileira ABNT NBR 6118:2023 para a previsão da resistência à punção de ligações laje-pilar de borda sem armadura, submetidas a momentos desbalanceados. No artigo, os autores observaram um um conservadorismo da norma brasileira, no que se refere ao cálculo da resistência, sendo a norma atual mais conservadora que a anterior. O estudo concluiu que esse aumento não representou necessariamente uma melhoria na precisão das previsões, uma vez que também houve crescimento da dispersão dos resultados.
+
+#prose(<Ebeido_2025>) também analisa a punção em momentos desbalanceados. Deste modo, sua pesquisa observa a perfomance da conexão laje-pilar, e compara os resultados com seis normas de _design_ distintas (ACI 318-19; ECP 203-2020; AS 3600-2009; FIB-MC-2010; BS 8110-1:1997; e EN 1992-1-1:2004), assim como dois métodos propostos na literatura @Elshafey2011 @Issa2021. 
+
+#figure(
+  caption: [Geometrias típicas e dimensões para os ensaios realizados por #prose(<Ebeido_2025>). (a) Lajes S1 a S5 (b) Lajes S6 e S7. Fonte: @Ebeido_2025],
+  grid(columns: 2, 
+  column-gutter: 1cm,
+  image("../figuras/ebeido_test.png"),
+  image("../figuras/ebeido_test2.png"),
+  [(a)],
+  [(b)],
+  )
+)
+
+Os ensaios de #prose(<Ebeido_2025>) indicam que o FIB-MC-2010 fornece as previsões mais próximas do experimental, enquanto o ACI 318-19 é o mais conservador, possivelmente por desconsiderar a contribuição da armadura de flexão; já o BS 8110-1:1997 (_British Standard_) necessita de atualização, sobretudo quanto ao limite $f_"cu" <= 40 "MPa"$. O método simplificado do ECP 203 (_Egyptian Code_) mostra-se não conservador para excentricidades elevadas ($e > 300$ mm) e na presença de vigas de borda, enquanto o AS 3600-2009 (_Australian Standard_) superestima a capacidade de ligações com _spandrel beams_. Entre os métodos propostos, o de #prose(<Elshafey2011>) não é adequado para ligações de borda, e o de #prose(<Issa2021>) melhora as previsões do ACI e do ECP exato, mas não deve ser combinado ao ECP simplificado. Na prática, recomenda-se o método exato do ECP 203 para altos momentos desbalanceados e a consideração de vigas de borda com seção inferior a três vezes a espessura da laje, ainda que tais vigas possam não impedir a ruptura por punção.
+
+Outro estudo, de #prose(<Su_2025>), tem como objetivo investigar experimental e teoricamente o reforço à punção de ligações laje-pilar em lajes lisas por meio da incorporação localizada de _Engineered Cementitious Composites_ (ECC) na região do pilar. Distingue-se por analisar sistematicamente, sob carregamento concêntrico em oito ligações, não apenas a área da zona de ECC, mas também a taxa de armadura de flexão e o tipo e a dosagem de fibras (PE e híbrida aço/PE), além de propor uma modificação do coeficiente $k$ do perímetro crítico para seções de punção que se formam fora da zona de ECC.
+
+#figure(
+  caption: [Detalhes das conexões nos ensaios realizados por #prose(<Su_2025>). (a) Conexão de RC (_Reinforced Concrete_) (b) Conexão melhorada com ECC (c) Configurações de reforço (mm) Fonte: @Su_2025],
+  grid(
+    rows: 2,
+    row-gutter: .4cm,
+    image("../figuras/su_test.png"),
+    grid(
+      columns: 3,
+      column-gutter: 4.8cm,
+      [(a)],
+      [(b)],
+      [(c)],
+    )
+  )
+)
+
+Foi observado que todas as ligações romperam por punção, mas as reforçadas com ECC apresentaram ductilidade significativamente superior. Além disso, as superfícies de ruptura formaram-se fora da zona de ECC, ampliando o perímetro e elevando o ângulo crítico do cone de punção para $30 degree$–$50 degree$.
+
+Finalmente, destaca-se estudo de #prose(<Siqueira2025SBPEC>), que invertiga experimentalmente o comportamento de punção de ligações laje-pilar em cantos reentrantes, configuração não contemplada pelas normas brasileiras, e pouco explorada na literatura. Distingue-se por ensaiar oito lajes lisas variando a excentricidade da carga, a taxa de armadura de flexão e a presença de armadura de torção nas bordas, além de adaptar as prescrições da NBR 6118:2023, do ACI 318-19 e do Eurocode 2:2023 à geometria de canto reentrante.
+
+Foi observado que baixas taxas de armadura ($rho approx 0.7%$) e maiores excentricidades reduzem a resistência ao cisalhamento. Todas as normas foram conservadoras, com a NBR 6118 apresentando a melhor correlação com os ensaios ( $V_R\/V_"calc" = 1.11 $), e a precisão das previsões aumenta com a redução da excentricidade. Os autores concluem que a ausência de diretrizes específicas para cantos reentrantes é uma limitação relevante e recomendam sua inclusão em futuras revisões da NBR 6118.filename=report/presentation.typ
+#import "unb-slide-template.typ": *
+
+#show: unb-slides.with(
+    título: "Modelagem Numérica da Punção em Lajes de concreto armado usando elementos finitos",
+    subtítulo: none,
+    autor: "Vítor Luís Costa Azevedo",
+    aspecto: "4-3",          // "4-3" tradicional ou "16-9" widescreen
+)
+
+// ❱❱❱ Sumário
+#slide("Sumário")[
+    - Introdução
+    - Objetivos
+    - Metodologia
+    - Resultados
+    - Considerações Finais
+]
+
+// ❱❱❱ Seção
+#slide-seção("Introdução", subtítulo: "Contextualização")
+
+// ❱❱❱ Slide de conteúdo
+#slide("Introdução")[
+    - Frases curtas, no máximo ~6 linhas por bloco
+    - Corpo em 20 pt (norma: mínimo 18 pt)
+    - Máximo ~7 palavras por linha
+
+    #v(4mm)
+    Lembrete: usar a regra 6×7 para legibilidade.
+]
+
+// ❱❱❱ Duas colunas
+#slide-duas-colunas("Metodologia",
+    [
+        *Etapas:*
+        - Revisão bibliográfica
+        - Modelagem
+    ],
+    [
+        *Ferramentas:*
+        - Software A
+        - Software B
+    ]
+)
+
+#slide-final(mensagem: "Obrigado!", contato: "email@unb.br")filename=report/rascunho.typ
+For each topic
++ A one-sentence summary (core claim)
++ 3-5 supporting bullet points
++ A paragraph expanding each bullet
++ Key references to cite
++ Open questions / uncertainties
+
+
+= Sobre Elementos Finitos
+
+O método dos elementos finitos consiste em uma abordagem numérica baseada na discretização de uma estrutura sólida, e os esforços nela aplicados, em nós, barras e faces. As características físicas de cada elemento afetam a rigidez global da estrutura. Análises diferentes de uma mesma estrutura são definidas pelas condições de contorno a ela aplicadas, sejam essas forças, temperatura, deslocamentos, etc. A análise de elementos finitos mais básica se resumirá em obter a rigidez e as condições de contorno da estrutura, então resolver o sistema linear $epsilon K = F$
+
+[Schimanowski, 2025]
+
+
+= Sobre elementos de contato para simular rachaduras5
+
+= Sobre Punção
+
+filename=report/report.typ
+#import "unb-templante.typ": *
+
+
+// ❱❱❱ Dados para os pretextuais e bibliografia
+
+#show: relatório.with(
+    título: "Modelagem Numérica da Punção em Lajes de Concreto Armado usando Elementos Finitos",
+    subtítulo: "MONOGRAFIA DE PROJETO FINAL EM ENGENHARIA CIVIL 1",
+    tipo: "TCC",
+    programa: "Programa de Pós-Graduação em Estruturas e Construção Civil",
+    departamento: "Departamento de Engenharia Civil e Ambiental",
+    faculdade: "Faculdade de Tecnologia",
+    autor: "Vítor Luís Costa Azevedo",
+    orientador: "Raul Durand Farfan",
+    coorientador: none,
+    data: datetime(day:3, month:12, year:2026),
+    bibliografia: "ref.bib",
+    estilo: "abnt-2023.csl",
+)
+
+// ❱❱❱ Arquivos de conteúdo
+
+#include "conteúdo/introdução.typ"
+#include "conteúdo/revisão.typ"
+#include "conteúdo/metodologia.typ"
+#include "conteúdo/redação.typ"
+//#include "conteúdo/análise.typ"
+//#include "conteúdo/conclusões.typ"
+//#include "conteúdo/cronograma.typ"
+
+// ❱❱❱ Apêndices e anexos
+
+#show: adendos
+//#include("conteúdo/apendices.typ")
+
+// A bibliografia é gerada a partir dos arquivos `.bib` e `.csl` especificados na função `relatório`.
+
+filename=report/unb-slide-template.typ
+// ============================================================================
+//  Template de apresentação de slides — Universidade de Brasília
+//
+//  NORMAS TIPOGRÁFICAS (prática alinhada à ABNT para apresentações):
+//    - Títulos de slides : 28 pt (mín. 24 pt)
+//    - Corpo do texto    : 18–24 pt (nunca abaixo de 18 pt)
+//    - Máximo ~6 linhas por bloco, ~7 palavras por linha (regra 6×7)
+//    - Fonte sem serifa (Arial), alto contraste, frases curtas
+// ============================================================================
+
+#import "@preview/cetz:0.4.1"
+
+// ---------------------------------------------------------------------------
+// ❱❱❱ Identidade visual UnB
+// ---------------------------------------------------------------------------
+
+// Azul e verde institucionais (do template de relatório)
+#let unb-azul  = rgb("#003366")      // blue.darken(30%)
+#let unb-verde  = rgb("#1a5c2e")      // green.darken(30%)
+
+// ❱❱❱ Logo UnB
+#let logo-unb = cetz.canvas({
+    import cetz.draw: *
+
+    let half = {
+        let bzr = ((0, 1.84), (2, 0.9), (1.3, 0.817), (1.55, 0.92))
+
+        merge-path(fill: unb-azul, stroke: 0pt, {
+            bezier(..bzr)
+            line((), (2, 2), (0, 2), (0, 1.84))
+        })
+
+        let bzr = bzr.map(pt => (pt.at(0), pt.at(1) - 0.12))
+        bzr.at(0).at(1) = 1.7
+
+        merge-path(fill: unb-verde, stroke: 0pt, {
+            bezier(..bzr)
+            line((), (2, 0), (0, 0), (0, 1.7))
+        })
+    }
+
+    half
+    set-origin((4.12, 0))
+    scale(x: -1)
+    half
+})
+
+// ---------------------------------------------------------------------------
+// ❱❱❱ Parâmetros tipográficos (norma brasileira para slides)
+// ---------------------------------------------------------------------------
+
+#let fonte-principal = ("Liberation Sans") // sem serifa — ABNT
+#let tamanho-titulo  = 28pt   // título do slide (mínimo 24 pt)
+#let tamanho-corpo   = 20pt   // texto corrido (faixa recomendada 18–24 pt)
+#let tamanho-secao   = 36pt   // slide de seção
+#let tamanho-capa-t  = 32pt   // título da capa
+
+// ---------------------------------------------------------------------------
+// ❱❱❱ Função principal
+// ---------------------------------------------------------------------------
+
+#let unb-slides(
+    título: "Título da Apresentação",
+    subtítulo: none,
+    autor: none,
+    departamento: "DEPARTAMENTO DE ENGENHARIA CIVIL E AMBIENTAL",
+    faculdade: "FACULDADE DE TECNOLOGIA",
+    universidade: "UNIVERSIDADE DE BRASÍLIA",
+    data: datetime.today(),
+    aspecto: "4-3",           // "4-3" (tradicional) ou "16-9" (widescreen)
+    numeração: true,
+    corpo,
+) = {
+    // ----- Formato tradicional de PowerPoint -----
+    let (largura, altura) = if aspecto == "16-9" {
+        (13.333in, 7.5in)          // 16:9 widescreen (padrão atual do PowerPoint)
+    } else {
+        (10in, 7.5in)              // 4:3 — formato tradicional do PowerPoint
+    }
+
+    set page(
+        width: largura,
+        height: altura,
+        margin: (top: 18mm, bottom: 16mm, left: 20mm, right: 20mm),
+        fill: white,
+    )
+
+    // ----- Tipografia base (norma brasileira) -----
+    set text(font: fonte-principal, size: tamanho-corpo, fill: rgb("#1a1a1a"))
+    set par(leading: 1.15em, justify: false)
+
+    // ----- Cabeçalhos enumerados como "títulos de slide" -----
+    show heading.where(level: 1): it => block(width: 100%)[
+        #set text(size: tamanho-titulo, weight: "bold", fill: unb-azul)
+        #it.body
+        #v(2mm)
+        #line(length: 100%, stroke: 1.5pt + unb-verde)
+        #v(4mm)
+    ]
+
+    show heading.where(level: 2): it => block[
+        #set text(size: 22pt, weight: "bold", fill: unb-verde)
+        #it.body
+        #v(2mm)
+    ]
+
+    // ----- Numeração de slides -----
+    if numeração {
+        set page(footer: context [
+            #set text(size: 12pt, fill: gray.darken(20%))
+            #set align(right)
+            #counter(page).display()
+        ])
+    }
+
+    // ----- Rodapé institucional -----
+    set page(footer: context [
+        #place(dy: -8mm, dx: -20mm,
+            line(length: 100% + 40mm, stroke: 0.5pt + gray.lighten(50%)))
+        #grid(columns: (1fr, auto),
+            align(left)[
+                #set text(size: 9pt, fill: gray)
+                #upper[#universidade · #faculdade]
+            ],
+            align(right)[
+                #set text(size: 11pt, fill: gray.darken(20%))
+                #if numeração { counter(page).display() }
+            ]
+        )
+    ])
+
+    // ❱❱❱ CAPA (slide 1)
+    [
+        #place(box(scale(logo-unb, x: 45mm, y: 27mm, reflow: true)), dx: -15mm, dy: -15mm)
+        #place(rect(width: 100% + 40mm, height: 8mm, fill: unb-azul),
+               dx: -20mm, dy: altura - 24mm)
+        #place(rect(width: 100% + 40mm, height: 3mm, fill: unb-verde),
+               dx: -20mm, dy: altura - 16mm)
+
+        #v(3.2cm)
+
+        #align(center)[
+            #text(size: tamanho-capa-t, weight: "bold", fill: unb-azul,
+                  upper(título))
+            #if subtítulo != none {
+                v(6mm)
+                text(size: 22pt, fill: unb-verde, upper(subtítulo))
+            }
+        ]
+
+        #v(1cm)
+
+        #align(center)[
+            #text(size: 20pt, weight: "bold", upper(autor))
+            #v(4mm)
+            #text(size: 14pt, fill: gray.darken(30%), upper(departamento))
+            #v(1mm)
+            #text(size: 14pt, weight: "bold", fill: unb-azul, upper(universidade))
+        ]
+
+        #v(1fr)
+
+        #align(center)[
+            #text(size: 14pt, fill: gray.darken(30%))[
+                BRASÍLIA/DF · #data.display("[month]/[year]")
+            ]
+        ]
+    ]
+
+    pagebreak(weak: true)
+
+    corpo
+}
+
+// ---------------------------------------------------------------------------
+// ❱❱❱ Slide de seção (divisor)
+// ---------------------------------------------------------------------------
+
+#let slide-seção(título, subtítulo: none) = {
+    pagebreak(weak: true)
+    v(30%)
+    align(center)[
+        #text(size: tamanho-secao, weight: "bold", fill: unb-azul, upper(título))
+        #if subtítulo != none {
+            v(5mm)
+            text(size: 20pt, fill: unb-verde, upper(subtítulo))
+        }
+    ]
+    v(10mm)
+    align(center, line(length: 40%, stroke: 2pt + unb-verde))
+}
+
+// ---------------------------------------------------------------------------
+// ❱❱❱ Slide comum (wrapper semântico)
+// ---------------------------------------------------------------------------
+
+#let slide(title, body) = {
+    pagebreak(weak: true)
+    if (title != none) {
+      [= #title]
+    }
+    body
+    
+}
+
+// ---------------------------------------------------------------------------
+// ❱❱❱ Slide de duas colunas
+// ---------------------------------------------------------------------------
+
+#let slide-duas-colunas(título, esquerda, direita, proporção: (1fr, 1fr)) = {
+    pagebreak(weak: true)
+    [= #título]
+    grid(columns: proporção, gutter: 8mm,
+        align(left, esquerda),
+        align(left, direita))
+}
+
+// ---------------------------------------------------------------------------
+// ❱❱❱ Slide de encerramento (agradecimentos / perguntas)
+// ---------------------------------------------------------------------------
+
+#let slide-final(mensagem: "Obrigado!", contato: none) = {
+    pagebreak(weak: true)
+    v(35%)
+    align(center)[
+        #text(size: tamanho-secao, weight: "bold", fill: unb-azul, upper(mensagem))
+        #if contato != none {
+            v(8mm)
+            text(size: 18pt, fill: gray.darken(30%), contato)
+        }
+    ]
+    v(8mm)
+    align(center, line(length: 30%, stroke: 2pt + unb-verde))
+}
+filename=report/unb-templante.typ
+#import "@preview/cetz:0.4.1"
+
+
+// ❱❱❱ Logo UnB
+#let logo = cetz.canvas({
+    import cetz.draw: *
+
+    let half = {
+        let bzr = ((0, 1.84), (2,0.9), (1.3,0.817), (1.55, 0.92))
+
+        merge-path(fill: blue.darken(30%), stroke:0pt, {
+            bezier(..bzr)
+            line((), (2,2), (0,2), (0,1.84))
+        })
+
+        let bzr = bzr.map( pt => (pt.at(0), pt.at(1)-0.12))
+        bzr.at(0).at(1) = 1.7
+
+        merge-path(fill: green.darken(30%), stroke:0pt, {
+            bezier(..bzr)
+            line((), (2,0), (0,0), (0,1.7) )
+        })
+    }
+
+    half
+    set-origin((4.12, 0))
+    scale(x:-1)
+    half
+})
+
+
+// ❱❱❱ Função principal do template
+#let relatório(
+    lingua: "pt",
+    título: "Título",
+    subtítulo: auto,
+    tipo: auto,
+    programa: none,
+    departamento: none,
+    faculdade: none,
+    orientador: none,
+    coorientador: none,
+    membros-internos: (),
+    membros-externos: (),
+    autor: none,
+    nivel: none,
+    ano: none,
+    resumo-ing: none,
+    resumo-pt: none,
+    agradecimentos: none,
+    publicação: none,
+    data: datetime(day:1, month:1, year:2024),
+    bibliografia: none,
+    estilo: none,
+    corpo,
+) = {
+
+    set page(
+        paper: "a4",
+        margin: (top:25mm, bottom:25mm, left:25mm, right:25mm),
+        header: context {
+        },
+
+    )
+
+    show outline: set block(above: 1.2em)
+    show outline.entry.where(level: 1): set block(above: 1.5em)
+
+    show outline: it => {
+        show heading: set align(center)
+        show heading: h => upper(h)
+        it
+    }
+    
+    let tipo = tipo
+    assert(tipo in ("Tese", "Dissertação", "TCC", "Seminário"),
+        message: "O tipo deve ser 'Tese', 'Dissertação', 'TCC' ou 'Seminário'.")
+
+    [
+        #place(box(scale(logo, x:211mm, y:120mm, reflow:true)), dx:-25mm, dy:-25mm)
+        #place(rect(width: 211mm, height: 100mm, fill:blue.darken(30%)), dx:-25mm, dy:175mm)
+
+        #v(10.5cm)
+
+        #align(center, upper(text(size:19pt, weight:"bold")[
+            #título
+        ]))
+
+        #v(7mm)
+
+        #align(center, upper(text(size:16pt, weight:"bold")[
+            #autor
+        ]))
+
+        #v(7mm)
+
+        #align(center, upper(text(size:16pt, weight: "bold")[
+            
+            #departamento
+        ]))
+
+        // #v(5cm)
+        #v(1fr)
+
+        #align(center, upper(text(size:20pt, weight: "bold")[
+            #faculdade
+        ]))
+        #v(2mm)
+        #align(center, upper(text(size:24pt, weight: "bold")[
+            UNIVERSIDADE DE BRASÍLIA
+        ]))
+        #v(0cm)
+    ]
+
+    
+    pagebreak(weak:true)
+
+    // ❱❱❱ Folha de rosto
+    
+    align(center, upper(text(size:14pt, weight:"bold")[
+        UNIVERSIDADE DE BRASÍLIA \
+        FACULDADE DE TECNOLOGIA \
+        DEPARTAMENTO DE ENGENHARIA CIVIL E AMBIENTAL 
+    ]))
+
+    v(4cm)
+
+    align(center, upper(text(size:18pt, weight:"bold")[
+        #título
+    ]))
+
+    v(3cm)
+    
+    align(center, upper(text(size:18pt, weight:"bold")[
+        #autor
+    ]))
+
+    v(2cm)
+
+    align(center, upper(text(size:18pt, weight:"regular")[
+        ORIENTADOR: #orientador
+    ]))
+
+    v(2cm)
+
+    align(center, upper(text(size:14pt)[
+        #subtítulo \
+        #if (publicação != none) {
+            [PUBLICAÇÃO: #publicação]
+        }
+    ]))
+    
+    v(1cm)
+
+    align(center, upper(text(size:14pt)[
+        BRASÍLIA/DF: #data.month()/#data.year()
+    ]))
+
+    pagebreak()
+
+
+    if tipo in ("Dissertação", "Dissertation", "Tese", "Thesis") {
+
+        // ❱❱❱ Folha de assinaturas
+
+        align(center, upper(text(size:14pt, weight:"bold")[
+            UNIVERSIDADE DE BRASÍLIA \
+            FACULDADE DE TECNOLOGIA \
+            DEPARTAMENTO DE ENGENHARIA CIVIL E AMBIENTAL 
+        ]))
+
+        v(8mm)
+
+        align(center, upper(text(size:14pt, weight:"regular")[
+            #título
+        ]))
+
+        v(8mm)
+        
+        align(center, upper(text(size:18pt, weight:"bold")[
+            #autor
+        ]))
+
+        v(1cm)
+
+        par(justify: true,
+        upper(text(size:13pt)[
+            #tipo SUBMETIDA AO DEPARTAMENTO DE ENGENHARIA
+            CIVIL E AMBIENTAL DA FACULDADE DE TECNOLOGIA DA UNIVERSIDADE DE
+            BRASÍLIA COMO PARTE DOS REQUISITOS NECESSÁRIOS PARA A OBTENÇÃO
+            DO GRAU DE DOUTOR.
+        ]))
+
+        v(0.5cm)
+
+        upper(text(size:12pt)[
+            APROVADA POR:
+            #v(1cm)
+            #line(length: 50%)
+            #orientador \
+            (Orientador) \
+            #v(5mm)
+            #if coorientador != none [
+                #line(length: 50%)
+                #coorientador \
+                (Coorientador) \
+                #v(5mm)
+            ]
+            
+            #for membro in membros-internos [
+                #line(length: 50%)
+                #membro \
+                (Examinador Interno) \
+                #v(5mm)
+            ]
+
+            #for membro in membros-externos [
+                #line(length: 50%)
+                #membro \
+                (Examinador Externo) \
+                #v(5mm)
+            ]
+        ])
+
+        v(1cm)
+
+        align(center, upper(text(size:14pt)[
+            DATA: BRASÍLIA/DF, #data.day()/#data.month()/#data.year()
+        ]))
+
+
+        pagebreak()
+
+        // ❱❱❱ Ficha catalográfica
+        align(center, upper(text(size:18pt, weight:"bold")[
+            FICHA CATALOGRÁFICA
+        ]))
+        pagebreak()
+        // ❱❱❱ Dedicatoria
+        pagebreak()
+        // ❱❱❱ Agradecimentos
+        pagebreak()
+        // ❱❱❱ Resumo em português
+        pagebreak()
+        // ❱❱❱ Abstract in English
+        pagebreak()
+        // ❱❱❱ Sumário
+        pagebreak()
+        // ❱❱❱ Lista de Figuras
+        pagebreak()
+        // ❱❱❱ Lista de Tabelas
+        pagebreak()
+        // ❱❱❱ Lista de Abreviaturas e Siglas
+        pagebreak()
+    } else {
+        //  ❱❱❱ Sumário
+        outline(title: "Sumário", )
+        pagebreak()
+    }
+
+
+    set page(
+    header: context {
+    },
+    footer: context [
+        #set align(right)
+        #counter(page).display(
+        "1/1",
+        both: true,
+        )
+    ],
+    )
+
+    set text(size: 12pt)
+    set par(leading: 0.8em, first-line-indent: (amount:2em), justify: true )
+    counter(page).update(1)
+    set heading(numbering: "1.1.", supplement: "Seção")
+    show heading: it => {
+        if it.level == 1 { return it }
+        block(sticky: true)[
+            #set text(size:13pt)
+            #v(0.8em)
+            // set block(spacing: 1em)
+            #it
+            #v(0.8em)
+        ]
+    }
+
+    show heading.where(level:1): it => { 
+        pagebreak(weak: true)
+        counter(math.equation).update(0)
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(figure.where(kind: raw)).update(0)
+
+        block(sticky: true)[
+            #set text(14pt, weight:"bold")
+            #let num = counter(heading).display()
+            #if it.numbering==none { upper(it.body) } else {
+                upper[#num~#upper(it.body)]
+            }
+            #v(0.5em)
+        ] 
+    }
+
+    set math.equation(supplement: "Eq.",numbering: num =>
+        numbering("(1.1)", counter(heading).get().first(), num)
+    )
+
+    show figure.where(kind: table): set figure(supplement: "Tabela")
+    show figure.where(kind: table): set figure.caption(position: top)
+    show figure.where(kind: image): set figure(supplement: "Figura")
+
+    set figure(numbering: num =>
+        numbering("1.1", counter(heading).get().first(), num)
+    )
+
+    corpo
+
+    // ❱❱❱ Bibliografia
+    // set heading(numbering: none)
+    show heading.where(level:1): it => { 
+        it 
+    }
+    bibliography(bibliografia, style: estilo, title: "Referências Bibliográficas")
+}
+
+
+// ❱❱❱ Função para apêndices e anexos
+#let adendos(corpo) = {
+    counter(heading).update( (0, 0) )
+    set heading(numbering: "A.1.", supplement: "Apêndice")
+    corpo
+}
+
