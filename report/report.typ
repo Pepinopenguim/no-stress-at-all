@@ -6,12 +6,12 @@
 #show: relatório.with(
     título: "Modelagem Numérica da Punção em Lajes de Concreto Armado usando Elementos Finitos",
     subtítulo: "MONOGRAFIA DE PROJETO FINAL EM ENGENHARIA CIVIL 1",
-    tipo: "TCC", // "Tese", "Dissertação", "TCC", "Seminário"
+    tipo: "TCC",
     programa: "Programa de Pós-Graduação em Estruturas e Construção Civil",
     departamento: "Departamento de Engenharia Civil e Ambiental",
     faculdade: "Faculdade de Tecnologia",
     autor: "Vítor Luís Costa Azevedo",
-    orientador: "Raul Durand",
+    orientador: "Raul Durand Farfan",
     coorientador: none,
     data: datetime(day:3, month:12, year:2026),
     bibliografia: "ref.bib",
