@@ -773,8 +773,8 @@
   import cetz.draw: *
  
   // ---- View and geometry ----
-  let yaw = 35deg
-  let pitch = 18deg
+  let yaw = 22deg
+  let pitch = 23deg
   let width = 1.4     // drawn thickness of the cohesive element
   let height = 3.2    // distance from each tet apex to its interface face
  

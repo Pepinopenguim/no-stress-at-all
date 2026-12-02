@@ -37,8 +37,8 @@
   place(top + left, dx: -14mm, dy: -11mm, rect(width: 9mm, height: 7.5in, fill: unb-azul))
   place(top + left, dx: -5mm, dy: -11mm, rect(width: 2.5mm, height: 7.5in, fill: unb-verde))
   pad(left: 8mm)[
-    #box(scale(logo-unb, x: 40%, y: 40%, reflow: true))
-    #v(2.2cm)
+    #box(scale(logo-unb, x: 200%, y: 200%, reflow: true))
+    #v(1.6cm)
     #text(size: 34pt, weight: "bold", fill: unb-azul, título)
     #v(5mm)
     #text(size: 17pt, fill: suave)[Projeto Final em Engenharia Civil 1]
@@ -80,8 +80,8 @@
 ]
 
 // Frase de fechamento do slide
-#let mensagem(corpo) = block(
-  width: 100%, inset: (x: 4mm, y: 3mm), fill: laranja-claro,
+#let mensagem(corpo, color: laranja-claro, destaque: destaque) = block(
+  width: 100%, inset: (x: 4mm, y: 3mm), fill: color,
   stroke: (left: 4pt + destaque),
   text(size: 16pt, corpo),
 )
@@ -111,7 +111,7 @@
   })))
 }
 
-#let note(pos, body, width: 4, text-size: 12pt, color: suave, anchor: "center", align-to: center, angle: 0deg) = {
+#let note(pos, body, width: 4, text-size: 14pt, color: suave, anchor: "center", align-to: center, angle: 0deg) = {
   cetz.draw.content(pos, anchor: anchor, angle: angle,
     box(width: width * 1cm, align(align-to, text(size: text-size, fill: color, body))))
 }

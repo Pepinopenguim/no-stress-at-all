@@ -62,7 +62,7 @@
   #grid(columns: (1fr,) * 3, column-gutter: 4mm,
     cartão("Sem aviso", altura: 3.2cm)[Ruptura súbita, com pouca ou nenhuma ductilidade.],
     cartão("Efeito em cadeia", altura: 3.2cm)[A redistribuição de esforços pode levar ao colapso progressivo.],
-    cartão("Difícil de prever", altura: 3.2cm)[Concreto não linear e estado triaxial de tensões na ligação.],
+    cartão("Imprevisibilidade", altura: 3.2cm)[Concreto não linear e estado triaxial de tensões na ligação.],
   )
 ]
  
@@ -88,7 +88,7 @@
 ]
 #slide("Justificativa", [Elementos coesivos: Discretização da descontinuidade])[
   #place(center, figure(
-    caption: [Representação das fissuras por (a) modelo distribuido @Palhares_2022 e (b) Modelo discreto @Durand_2021_3D.],
+    caption: [Representação das fissuras por (a) modelo distribuido – sob punção @Palhares_2022 e (b) Modelo discreto – Flexão em Viga @Durand_2021_3D.],
     grid(
     columns: (1fr, 1fr), column-gutter: 2mm,
       image("../figuras/dano_representacao.png", width: 80%),
@@ -100,19 +100,23 @@
 
  
 // ============================================================ 3. Lacuna
-#slide("Estado da arte", highlight()[Na punção, predominam os modelos contínuos])[
+#slide("Estado da arte", [Na punção, predominam os modelos contínuos])[
+  #let h1text(body) = {
+    text(weight: "bold", size: 16pt)[#body]
+  }
   #diagram({
-  node("continuum", (3.4, 7.0), (6.8, 3.6), color: suave, fill: papel,
-    [*Punção + dano contínuo* \ CDP (ABAQUS) e banda de fissuras (ATENA) \ _ex._: #prose(<Genikomsou_2015>)#[;] #prose(<Milligan_2020>)])
-  node("cohesive", (3.4, 1.8), (6.8, 3.6), color: suave, fill: papel,
-    [*Elementos coesivos* \ interfaces, aderência e fratura em vigas \ _ex.: Xu; Liu; Gudžulić_])
-  node("ours", (16.9, 4.4), (11.4, 3.6), color: unb-verde, fill: verde-claro, text-size: 17pt,
-    [*Este trabalho* \ coesivos para formar a própria fissura diagonal de punção \ + interface barra-sólido, sem compatibilizar malhas])
+  node("continuum", (3.4, 7.0), (8.5, 4.1), color: suave, fill: papel,
+    [#h1text[Punção + dano contínuo] \ CDP (ABAQUS) e banda de fissuras (ATENA) \ _p. ex._: #prose(<Genikomsou_2015>)#[;] #prose(<Milligan_2020>)])
+  node("cohesive", (3.4, 1.8), (8.5, 4.1), color: suave, fill: papel,
+    [#h1text[Elementos coesivos] \ interfaces, aderência e fratura em vigas \ _p. ex._: #prose(<Xu_2025>); #prose(<Liu_2026>); #prose(<Gudzulic_2025>)])
+  node("ours", (16.9, 4.4), (11.4, 4.6), color: unb-verde, fill: verde-claro, text-size: 17pt,
+    [#h1text[Este trabalho] \ _Coesivos_ para formar a própria fissura diagonal de *punção* \ + _interface barra-sólido_, sem compatibilizar malhas])
   arrow("continuum.east", (9.2, 7.0), (9.2, 4.9), (11.2, 4.9))
   arrow("cohesive.east", (9.2, 1.8), (9.2, 3.9), (11.2, 3.9))
 })
   #v(4mm)
-  #mensagem[Nos estudos revisados, ochas coesivos aparecem em geral em interfaces específicas, não para modelar a fissura diagonal da punção.]
+  #mensagem[Nos estudos revisados, os elementos coesivos aparecem em geral em *interfaces específicas*, não para modelar a fissura diagonal da punção.]
+  #mensagem(color: unb-azul.lighten(80%), destaque: unb-azul)[Não há estudos recentes sobre aplicação de elementos coesivos no volume para analisar especificamente a *fissuração de lajes em punção*]
 ]
 
 
@@ -120,74 +124,45 @@
 #slide("Metodologia", [Avaliar a eficiência do método e definir parâmetros para próximas simulações])[
   #set text(size: 15pt)
   #align(center + horizon)[
-    #table(
-      columns: (0.35fr, 1.15fr, 2.15fr, 1.55fr),
-      align: (center, left, left, left),
-      inset: 5pt,
-      stroke: none,
-      table.hline(),
-      table.header(
-        [*Obj.*], [*Foco*], [*Casos / variáveis*], [*Justificativa*],
-      ),
-      table.hline(stroke: 0.8pt),
+    #figure(
+      caption: [Análises a serem realizadas pela pesquisa],
+      table(
+        columns: (0.35fr, 1.15fr, 2.15fr, 1.55fr),
+        align: (center, left, left, left),
+        inset: 5pt,
+        stroke: none,
+        table.hline(),
+        table.header(
+          [*Obj.*], [*Foco*], [*Casos / variáveis*], [*Justificativa*],
+        ),
+        table.hline(stroke: 0.8pt),
 
-      text(weight: "bold")[I],
-      [Convergência da malha],
-      [M100/M200 × R3/R5/R7],
-      [A curva carga-deslocamento, a carga de pico e o deslocamento no pico convergem?],
-      table.hline(stroke: 0.4pt),
+        text(weight: "bold")[I],
+        [Convergência da malha],
+        [M100/M200 × R3/R5/R7],
+        [A curva carga-deslocamento, a carga de pico e o deslocamento no pico convergem?],
+        table.hline(stroke: 0.4pt),
 
-      text(weight: "bold")[II],
-      [Fissuração],
-      [Modelo de referência + variantes da etapa II],
-      [O modelo reproduz a evolução das fissuras, a fissura diagonal e o tronco de punção?],
-      table.hline(stroke: 0.4pt),
+        text(weight: "bold")[II],
+        [Fissuração],
+        [Modelo de referência + variantes da etapa II],
+        [O modelo reproduz a evolução das fissuras, a fissura diagonal e o tronco de punção?],
+        table.hline(stroke: 0.4pt),
 
-      text(weight: "bold")[III],
-      [Armadura e aderência],
-      [Modelo de referência],
-      [As tensões axiais são compatíveis com os resultados experimentais?],
-      table.hline(stroke: 0.4pt),
+        text(weight: "bold")[III],
+        [Armadura e aderência],
+        [Modelo de referência],
+        [As tensões axiais são compatíveis com os resultados experimentais?],
+        table.hline(stroke: 0.4pt),
 
-      text(weight: "bold")[IV],
-      [Sensibilidade],
-      [$f_t$, $G_F$, $phi$ e $zeta$ em torno da referência, com malha da etapa I],
-      [Qual a influência dos parâmetros ($f_t$, $G_F$, $phi$ e $zeta$) nos resultados?],
-      table.hline(),
+        text(weight: "bold")[IV],
+        [Sensibilidade],
+        [$f_t$, $G_F$, $phi$ e $zeta$ em torno da referência, com malha da etapa I],
+        [Qual a influência dos parâmetros ($f_t$, $G_F$, $phi$ e $zeta$) nos resultados?],
+        table.hline(),
+      )
     )
   ]
-]
- 
-// ============================================================ 5. Estratégia
-#slide("Metodologia", [Quatro etapas, cada uma respondendo a um objetivo])[
-  #diagram({
-  let stages = (
-    ("s1", 2.35, [*I. Convergência* \ 6 malhas], [malha adotada nas etapas seguintes]),
-    ("s2", 8.3, [*II. Fissuras* \ comparação com ensaios], [mapas de abertura e ângulo da fissura]),
-    ("s3", 14.25, [*III. Armadura* \ tensões e aderência], [campos de tensão nas barras]),
-    ("s4", 20.2, [*IV. Sensibilidade* \ $f_t$, $G_F$, $phi$, $zeta$], [ranking dos parâmetros]),
-  )
-  for (name, x, body, output) in stages {
-    node(name, (x, 4.5), (4.7, 3.0), body)
-    arrow(name + ".south", (x, 1.7))
-    note((x, 1.5), output, width: 4.7, text-size: 13pt, anchor: "north")
-  }
-  for (a, b) in (("s1", "s2"), ("s2", "s3"), ("s3", "s4")) {
-    arrow(a + ".east", b + ".west")
-  }
-})
-  #v(3mm)
-  #text(weight: "bold", fill: unb-azul)[Como os dados são usados]
-  #diagram({
-  node("calibration", (3.3, 0), (6.6, 2.5), color: unb-verde, fill: verde-claro,
-    [*Calibração* \ ensaios de materiais e diretrizes de Durand])
-  node("validation", (11.3, 0), (6.6, 2.5), color: destaque, fill: laranja-claro,
-    [*Validação* \ sem novo ajuste de parâmetros])
-  node("sensitivity", (19.3, 0), (6.6, 2.5), color: unb-verde, fill: verde-claro,
-    [*Sensibilidade* \ variações em torno do modelo calibrado])
-  arrow("calibration.east", "validation.west")
-  arrow("validation.east", "sensitivity.west")
-})
 ]
  
 // ============================================================ 6. Objeto de estudo
@@ -240,30 +215,30 @@
   #let box_size = (7.5, 3.5)
   #diagram({
   node("geometry", (3.2, 6.8), box_size, [
-    #h1text()[Geometria] \ 
+    #h1text[Geometria] \ 
     Blocos e caminhos de armadura 
     `GeoModel` (Serendip)
   ])
   node("mesh", (11.3, 6.8),  box_size, [
-    #h1text()[Malha de volume] \
+    #h1text[Malha de volume] \
     
     Gmsh + OpenCASCADE \
     Refino na ligação
     ])
   node("interfaces", (19.4, 6.8),  box_size, color: destaque, fill: laranja-claro,
-    [#h1text()[Elementos coesivos] \
+    [#h1text[Elementos coesivos] \
     
     Aplicado entre todos os volumes adjacentes])
   node("analysis", (19.4, 2.0),  box_size, [
-    #h1text()[Análise não linear] \ 
+    #h1text[Análise não linear] \ 
     Serendip \ Controle de deslocamento
   ])
   node("viewer", (11.3, 2.0),  box_size, [
-    #h1text()[Visualização] \
+    #h1text[Visualização] \
     ParaView (`.vtu`) \ Deslocamento, Tensão, Dano
   ])
   node("compare", (3.2, 2.0),  box_size, color: unb-verde, fill: verde-claro,
-    [#h1text()[Análise e Comparação] \ Pós-processamento  \ Comparação c/ pesquisas de referência])
+    [#h1text[Análise e Comparação] \ Pós-processamento  \ Comparação c/ pesquisas de referência])
   let flow = ("geometry.east", "mesh.west", "mesh.east", "interfaces.west",
     "interfaces.south", "analysis.north", "analysis.west", "viewer.east", "viewer.west", "compare.east")
   for (a, b) in flow.chunks(2) {
@@ -277,8 +252,8 @@
 // ============================================================ 8. Materiais
 #slide("Modelos constitutivos", [A não linearidade do concreto fica concentrada nas interfaces])[
   #diagram({
-  node("cohesive", (11.3, 4.45), (6.8, 2.7), color: destaque, fill: laranja-claro, text-size: 16pt,
-    [*Elemento coesivo* \ Mohr-Coulomb com amolecimento (Hordijk)])
+  node("cohesive", (11.3, 4.45), (6.8, 3.3), color: destaque, fill: laranja-claro, text-size: 16pt,
+    [*Elemento coesivo* \ Mohr-Coulomb com amolecimento @Hordijk1992])
   node("bulk", (3.1, 7.7), (6.2, 2.4), [*Concreto (volume)* \ elástico linear])
   node("plates", (19.5, 7.7), (6.2, 2.4), [*Placas de carga* \ elásticas, $E = 900$ GPa])
   node("rebar", (3.1, 1.2), (6.2, 2.4), [*Armadura* \ Von Mises, elastoplástico perfeito])
@@ -289,29 +264,42 @@
   note((11.3, 1.6), [ligada ao concreto por], width: 6)
 })
   #v(4mm)
-  #mensagem[Volume elástico + fratura discreta evita *contar a não linearidade duas vezes*.]
+  #mensagem[Volume elástico + fratura discreta $->$ *evita contar a não linearidade duas vezes*.]
 ]
  
 // ============================================================ 9. Lei coesiva
-#slide("Elemento coesivo 3D", [A fissura abre quando as tensões atingem Mohr-Coulomb])[
+#slide("Elemento coesivo", [A fissura abre quando as tensões atingem Mohr-Coulomb])[
+  // Origem lógica em coords do diagram (onde σ_n e τ_max se cruzam)
+  #let O = (7.4, 1.5)
+  #let t(x, y) = (O.at(0) + x, O.at(1) + y)
+  #import "../conteúdo/helpers.typ": cohesive-figure
   #grid(columns: (11cm, 1fr), column-gutter: 5mm,
-    diagram({
-      //axis
-      arrow((0.4, 1.5), (10.6, 1.5), color: tinta)
-      arrow((7.4, 1.0), (7.4, 8.0), color: tinta)
-      note((10.5, 1.05), [$sigma_n$], width: 1, text-size: 16pt)
-      note((7.6, 8.0), [$sqrt(tau_s^2 + tau_t^2)$], width: 3.2, text-size: 15pt, anchor: "west", align-to: left)
-      
+    figure(
+      caption: [Representação do modelo bidimensional ],
+      diagram({
+      // eixos cruzando em t(0, 0)
+      arrow(t(-7.0, 0),   t(3.2, 0),   color: tinta)
+      arrow(t(0,   -5.0), t(0,   6.5), color: tinta)
+      note(t(3.1, -.45), [$sigma_n$], width: 1, text-size: 16pt)
+      note(t(0.2,  6.5),  [$τ_n$],   width: 3.2, text-size: 15pt,
+           anchor: "west", align-to: left)
+
       // inclinação = tan 55° ≈ 1,43
-      edge((5.31, 7.5), (9.5, 1.5), color: unb-azul, thickness: 2.5pt)
-      edge((3.21, 7.5), (7.4, 1.5), color: destaque, thickness: 2pt, dashed: true)
-      arrow((8.2, 3.9), (6.2, 3.9), color: destaque)
-      note((9.5, 1.05), [$sigma_"máx"$], width: 1.2, text-size: 14pt, color: unb-azul)
-      note((2.05, 5.9), [fissura aberta: \ $sigma_"máx" -> 0$], width: 3.5, text-size: 14pt, color: destaque)
-      note((5.4, 0.3), [Esquema: a superfície translada com o dano], width: 10)
-    }),
-    place(bottom)[
-      $ f(sigma, sigma_max, tau_max) = tau_max + (sigma_n - sigma_"máx") tan phi = 0 $
+      edge(t(-4.09,  6.0), t(2.0, 0), color: unb-azul, thickness: 2.5pt)
+      edge(t(-4.09, -6.0), t(2.0, 0), color: unb-azul, thickness: 2.5pt)
+      edge(t(-6.19,  6.0), t(0,   0), color: destaque, thickness: 2pt, dashed: true)
+      edge(t(-6.19,  -6.0), t(0,   0), color: destaque, thickness: 2pt, dashed: true)
+      arrow(t( -0.8,  2.4), t(-2.2, 2.4), color: destaque)
+
+      note(t(2.1, 0.85), [$sigma_max$], width: 1.2,
+           text-size: 14pt, color: unb-azul)
+      note(t(-5.35, 3.2), [fissura aberta: \ $sigma_"máx" -> 0$],
+           width: 3.5, text-size: 14pt, color: destaque)
+
+    })
+    ),
+    place(top, dy: 5mm)[
+      $ f(bold(sigma)_tr, σ_max) = tau_max + (sigma_n - sigma_"máx") tan phi = 0 $
       #v(3mm)
       #set text(size: 15pt)
       #table(columns: (1fr, auto), stroke: (x: none, y: 0.5pt + borda), inset: 2.6mm,
@@ -322,6 +310,11 @@
       )
       #v(3mm)
       $sigma_"máx"$ parte de $f_t$ e cai conforme cresce a abertura plástica $u_p$.
+
+      #figure(
+        caption: [Representação do elemento coesivo ()],
+        cohesive-figure()
+      )
     ],
   )
 ]
@@ -330,14 +323,26 @@
 #slide("Propriedades", [Parâmetros do modelo de referência])[
   #set text(size: 23pt)
   #let tab(..c) = table(columns: (1fr, auto), stroke: (x: none, y: 0.5pt + borda), inset: 2.4mm, ..c)
+  #v(2cm)
   #grid(columns: (1fr, 1fr), gutter: 5mm,
-    cartão("Concreto (volume)", altura: 4.6cm, tab([$E_c$], [21,551 GPa], [$nu$], [0,2])),
-    cartão("Armadura", altura: 4.6cm, tab(
-      [ϕ16: $E_s$ | $f_y$], [196,9 GPa | 549 MPa],
-      [ϕ10: $E_s$ | $f_y$], [126,6 GPa | 515 MPa],
-    )),
-    cartão("Aderência: tensões", altura: 5.4cm, tab([$tau_(b,"máx")$], [13,7 MPa], [$tau_(b f)$], [5,5 MPa], [$alpha$], [0,58])),
-    cartão("Aderência: deslizamentos", altura: 5.4cm, tab([$s_1$], [1 mm], [$s_2$], [1,1 mm], [$s_3$], [16 mm])),
+    cartão("Concreto (volume)", altura: 4.6cm, {
+      [_Elementos Tetrahétricos - Linear Elástico_]
+      tab([$E_c$], [21,551 GPa], [$nu$], [0,2])}),
+    cartão("Armadura", altura: 4.6cm, {
+      [_Elementos de Treliça - Von Mises_]
+      tab(
+        [ϕ16: $E_s$ | $f_y$], [196,9 GPa | 549 MPa],
+        [ϕ10: $E_s$ | $f_y$], [126,6 GPa | 515 MPa],
+      )
+    }),
+    cartão("Aderência: tensões", altura: 5.4cm, {
+      [_Modelo apresentado pelo FIB Model Code _ #ref(<fib2020modelcode>)]
+      tab([$tau_(b,"máx")$], [13,7 MPa], [$tau_(b f)$], [5,5 MPa], [$alpha$], [0,58])
+    }),
+    cartão("Aderência: deslizamentos", altura: 5.4cm, {
+      [_Modelo apresentado pelo FIB Model Code _ #ref(<fib2020modelcode>)]
+      tab([$s_1$], [1 mm], [$s_2$], [1,1 mm], [$s_3$], [16 mm])
+    }),
   )
 ]
  
@@ -376,16 +381,41 @@
  
 // ============================================================ 12. Contorno
 #slide("Condições de contorno", [O modelo repete as restrições do ensaio])[
-  #grid(columns: (1fr, 1fr), gutter: 5mm,
-    cartão("Base do pilar", altura: 4.4cm)[$u_x = u_y = u_z = 0$ \ Fixação na mesa de ensaio.],
-    cartão("Topo do pilar", altura: 4.4cm)[$u_x = u_y = 0$ \ Quadro de reação. $u_z$ livre, diferente de Palhares (2022).],
-    cartão("Planos de simetria", altura: 4.4cm)[$u_x = 0$ em $x = 0$ \ $u_y = 0$ em $y = 0$],
-    cartão("Placas de carga", cor: destaque, fundo: laranja-claro, altura: 4.4cm)[$u_z = -25$ mm, incremental \ Permite capturar o ramo descendente.],
-  )
+  #grid(columns: 2, gutter: 2cm)[
+    #v(3cm)
+    #figure(placement: none,
+    caption: [Condições de contorno e carregamento adotados na simulação.],
+      table(
+        columns: (1fr, 1fr),
+        align: (center, center, left),
+        stroke: none,
+        table.hline(),
+        table.header(
+          [*Região*], [*Condição*], [*Descrição*]
+        ),
+        table.hline(stroke: 0.8pt),
+        
+        [Base do pilar], [$u_x = u_y = u_z = 0$], 
+        [Topo do pilar ], [$u_x = u_y = 0$],
+        [Planos de simetria], [$u_x = 0$ em $x = 0$ \ $u_y = 0$ em $y = 0$],
+        [Placas de carregamento], [$u_z = -25$ mm \ (incremental)],
+        
+        table.hline(),
+      )
+    
+  )<tab:cc>
+  ][
+    #import "../conteúdo/helpers.typ": bc-figure
+    #figure(
+      caption: [Condições de Contorno para a viga em simetria.],
+      bc-figure(0.008cm)
+    )
+  ]
 ]
  
 // ============================================================ 13. Malhas
 #slide("Estudo de convergência", [Seis malhas separam o efeito global do refino local])[
+  #v(3cm)
   #grid(columns: (1fr, 10cm), column-gutter: 5mm,
     [
       #set text(size: 15pt)
@@ -405,7 +435,8 @@
 ]
  
 // ============================================================ 14. Esperado: global
-#slide("Resultados esperados", [Esperamos pico estável antes de o pós-pico convergir])[
+#slide("Resultados esperados", [Espera-se pico estável antes de o pós-pico convergir])[
+  #v(2cm)
   #grid(columns: (1fr, 1fr), gutter: 5mm,
     cartão("I · Malha", altura: 5.2cm)[
       - $K_0$ pouco sensível ao refino
@@ -430,13 +461,17 @@
 // ============================================================ 15. Limitações
 #slide("Limitações", [Limitações])[
   #set text(size: 16pt)
-  #table(columns: (1fr, 1.2fr), inset: 4mm, stroke: (x: none, y: 0.6pt + borda),
-    table.header(text(weight: "bold", fill: unb-azul)[Simplificação], text(weight: "bold", fill: unb-azul)[Consequência]),
-    [Volume elástico em compressão], [Efeito esperado mínimo],
-    [Concreto homogêneo e isotrópico], [Heterogeneidade não representada],
-    [Barras sem efeito de pino explícito], [Elementos de viga seriam alternativa, com risco de rigidez artificial],
-    [Aderência sem variação do confinamento], [Pode ter impacto relevante na resposta],
-    [Parâmetros do concreto da literatura], [Sem calibração específica para este caso],
+  #v(2cm)
+  #figure(
+    caption: [Limitações Esperadas],
+    table(columns: (1fr, 1.2fr), inset: 4mm, stroke: (x: none, y: 0.6pt + borda),
+      table.header(text(weight: "bold", fill: unb-azul)[Simplificação], text(weight: "bold", fill: unb-azul)[Consequência]),
+      [Volume elástico em compressão], [Efeito esperado mínimo],
+      [Concreto homogêneo e isotrópico], [Heterogeneidade não representada],
+      [Barras sem efeito de pino explícito], [Elementos de viga seriam alternativa, com risco de rigidez artificial],
+      [Aderência sem variação do confinamento], [Pode ter impacto relevante na resposta],
+      [Parâmetros do concreto da literatura], [Sem calibração específica para este caso],
+    )
   )
 ]
  
@@ -447,7 +482,6 @@
   #v(1fr)
   #align(center)[
     #text(size: 38pt, weight: "bold", fill: unb-azul)[Obrigado!] \
-    #text(size: 18pt, fill: suave)[Perguntas?]
   ]
   #v(1fr)
 ]
